@@ -638,10 +638,30 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 .prio .when{font:500 12.5px/1.4 'DM Mono',ui-monospace,monospace;color:var(--ink)}
 .call{display:inline-block;white-space:nowrap;font:500 12px/1 'DM Mono',ui-monospace,monospace;padding:6px 9px;border-radius:999px;background:var(--sunk);color:var(--ink-soft)}
 .call.r1{background:#FA4A7B;color:#fff}
+.call.kept{background:none;border:1.5px solid #FA4A7B;color:#B03355}
+.ex{display:inline-block;margin-left:6px;font:500 10.5px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 7px;vertical-align:2px}
 .hard{margin:22px 0 0}
 .hard b{color:#B03355;font-weight:600}
 .metrics{list-style:none;padding:0;margin:20px 0 0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .metrics li{margin:0}
+.next-tests{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
+.next-tests li{margin:0;display:flex;gap:14px;align-items:flex-start}
+.next-tests p{margin:0}
+.next-tests b{font-weight:600}
+.prio.ec{margin-top:36px}
+.prio.ec td:first-child{white-space:normal;width:34%}
+.prio.ec td:nth-child(2){white-space:normal}
+#learnings .card h3{margin:0 0 6px}
+/* alignment */
+.prio.mt td:nth-child(2){color:var(--ink-soft)}
+.prio.mt td:nth-child(3){white-space:normal;color:var(--ink)}
+.prio.mt td:nth-child(4){white-space:normal;color:var(--ink-soft)}
+#metrics .core{margin-bottom:8px}
+.prio.pt td:first-child{white-space:normal;width:20%}
+.prio.pt td:nth-child(2){width:36%;color:var(--ink);font:500 15.5px/1.5 var(--head)}
+.prio.pt td:nth-child(3){white-space:normal;color:var(--ink-soft)}
+.card .cs-n{display:inline-block;margin-bottom:12px}
+.st-h{margin:0 0 6px}
 /* principles + features */
 .princ{list-style:none;padding:0;margin:20px 0 8px;max-width:none;display:flex;flex-wrap:wrap;gap:8px}
 .princ li{margin:0;font:500 14px/1.2 var(--body);padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
@@ -685,15 +705,19 @@ html body main :is(h1,h2){text-wrap:pretty !important}
     <li class="group">Discover</li>
     <li><a href="#research">Research</a></li>
     <li><a href="#insights">Insights</a></li>
-    <li><a href="#buyers">Two buyers</a></li>
+    <li><a href="#buyers">Who we design for</a></li>
     <li><a href="#jobs">Jobs to be done</a></li>
     <li class="group">Decide</li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#priorities">Prioritization</a></li>
+    <li><a href="#metrics">Measuring success</a></li>
+    <li><a href="#alignment">Alignment</a></li>
     <li class="group">Design</li>
     <li><a href="#design">Release one</a></li>
     <li class="group">Wrap-up</li>
-    <li><a href="#impact">Impact</a></li>
+    <li><a href="#impact">Results</a></li>
+    <li><a href="#limits">Edge cases &amp; limits</a></li>
+    <li><a href="#learnings">Learnings</a></li>
   </ol>
 </nav>
 
@@ -709,7 +733,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
     <div><dt>Role</dt><dd>Product owner, product manager &amp; designer</dd></div>
     <div><dt>Timeline</dt><dd>8 weeks · Feb–Mar 2026</dd></div>
     <div><dt>Team</dt><dd>Me + a senior UX researcher</dd></div>
-    <div class="span2"><dt>Deliverables</dt><dd>Research synthesis, phased roadmap, release-one scope and success metrics, IA, high-fidelity flows</dd></div>
+    <div class="span2"><dt>Deliverables</dt><dd>Research synthesis, phased roadmap, release-one scope and success metrics, high-fidelity flows</dd></div>
     <div><dt>Tools</dt><dd>Figma, Google Workspace</dd></div>
   </dl>
   <!-- TODO: the two test figures below are placeholders until the prototype test is run -->
@@ -723,8 +747,8 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <div class="deck-grid four">
     <div class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="label">Discovery</span><p>Ran 21 interviews, an end-to-end platform audit and competitive benchmarking.</p></div>
     <div class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg></span><span class="label">Strategy</span><p>Framed the problem around the real constraint: grow direct sales without channel conflict.</p></div>
-    <div class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><span class="label">Roadmap &amp; scope</span><p>Planned a three-phase roadmap and prioritized three features for release one: adaptive discovery, smart filtering and specialist handoff.</p></div>
-    <div class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><span class="label">Design &amp; dev handoff</span><p>Owned the IA, flows and high-fidelity screens, tested the prototype with buyers and handed specs to development.</p></div>
+    <div class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><span class="label">Roadmap &amp; scope</span><p>Planned a three-phase roadmap and prioritized three new features for release one: adaptive discovery, smart filtering and specialist handoff.</p></div>
+    <div class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><span class="label">Design &amp; dev handoff</span><p>Owned the user flows and high-fidelity screens, tested the prototype with buyers and handed specs to development.</p></div>
   </div>
 </section>
 
@@ -756,8 +780,8 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <h2>21 conversations across the buying chain</h2>
   <p>We mapped how industrial buying really works, from the boardroom to the shop floor.</p>
   <div class="deck-grid four">
-    <div class="card box"><span class="ico ico-stake" aria-hidden="true"></span><div class="rs-h"><span class="big">8</span><h3>Stakeholder interviews</h3></div><p>Leadership, sales, operations and customer support</p></div>
-    <div class="card box"><span class="ico ico-users" aria-hidden="true"></span><div class="rs-h"><span class="big">13</span><h3>User interviews</h3></div><p>Distributors, technical consultants, engineers and small manufacturers</p></div>
+    <div class="card box"><span class="ico ico-stake" aria-hidden="true"></span><div class="rs-h"><span class="big">8</span><h3>Stakeholder interviews</h3></div><p>C-suite, sales, ERP &amp; integrations, operations and customer support</p></div>
+    <div class="card box"><span class="ico ico-users" aria-hidden="true"></span><div class="rs-h"><span class="big">13</span><h3>User interviews</h3></div><p>Distributors, technical consultants, engineers, mom-and-pop shops, engineering students and hobbyists</p></div>
     <div class="card box"><span class="ico ico-audit" aria-hidden="true"></span><div class="rs-h"><span class="big">E2E</span><h3>Platform audit</h3></div><p>Every step of the current purchase journey</p></div>
     <div class="card box"><span class="ico ico-bench" aria-hidden="true"></span><div class="rs-h"><span class="big">5</span><h3>Competitors benchmarked</h3></div><p>Leading industrial commerce platforms, studied and analyzed</p></div>
   </div>
@@ -769,16 +793,16 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <h2>Four insights shaped the product</h2>
   <ol class="ins">
     <li><span class="n">01</span><div><h3>The pieces existed, but in silos</h3><p>Compatibility, CAD, specs and saved items lived in separate workflows, so buyers needed a person to connect them.</p></div></li>
-    <li><span class="n">02</span><div><h3>Two buyers, opposite needs</h3><p>Experts search by part number and want speed. Occasional buyers need guidance from machine to solution.</p></div></li>
+    <li><span class="n">02</span><div><h3>One rigid flow, full of cracks</h3><p>Every buyer was pushed through the same steps. Experts were slowed down, newcomers got lost, and both dropped off or picked up the phone.</p></div></li>
     <li><span class="n">03</span><div><h3>Discovery stopped too early</h3><p>Pricing, stock, customization and ordering all still needed a sales rep.</p></div></li>
-    <li><span class="n">04</span><div><h3>Growth can’t mean displacement</h3><p>With ~95% of sales through distributors, channel conflict is a direct revenue risk.</p></div></li>
+    <li><span class="n">04</span><div><h3>Growth can’t mean displacement</h3><p>Sales and distributors both feared being bypassed. A direct channel had to grow alongside them, not around them.</p></div></li>
   </ol>
 </section>
 
 <!-- ========== Buyers ========== -->
 <section id="buyers">
-  <span class="kicker">two buyers</span>
-  <h2>Two buying modes, one platform</h2>
+  <span class="kicker">who we’re designing for</span>
+  <h2>The expert who knows the part, and the newcomer who knows the goal</h2>
   <p>Distributors and new direct buyers both need to close the loop online. They just start from different places.</p>
   <div class="deck-grid">
     <div class="card box mode">
@@ -793,7 +817,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
     <div class="card box mode">
       <div class="mode-h"><span class="ico ico-light" role="img" aria-label="Person puzzling over pieces that don’t fit yet"></span><div><span class="label">The new D2C customer</span><h3>Light user</h3></div></div>
       <dl>
-        <dt>Who</dt><dd>Local dealers, hobbyists, engineering students</dd>
+        <dt>Who</dt><dd>Mom-and-pop shops, hobbyists, engineering students</dd>
         <dt>Knows</dt><dd>The goal, not the right tools or parts</dd>
         <dt>Needs</dt><dd>Guidance, compatibility, confidence</dd>
         <dt>Today</dt><dd class="today">Browse → get overwhelmed → call a specialist</dd>
@@ -824,7 +848,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 <!-- ========== Roadmap ========== -->
 <section id="roadmap">
   <span class="kicker">strategy &amp; roadmap</span>
-  <h2>Build for today, lay the foundation for D2C</h2>
+  <h2>Built for today, laying the foundation for the future of e-commerce with AI-assisted buying</h2>
   <p>Full self-serve wasn’t realistic yet. Pricing, compatibility and stock still leaned on sales, and product data was too fragmented for reliable AI. So I phased the features.</p>
   <div class="jm" id="jm">
     <p class="jm-hint">Hover or tap a stop for details.</p>
@@ -845,19 +869,51 @@ html body main :is(h1,h2){text-wrap:pretty !important}
       <tr><td>Adaptive discovery</td><td>Gives both buyer types a starting point that matches what they know</td><td><span class="call r1">Release 1</span></td><td><span class="when">Months 0–6</span></td></tr>
       <tr><td>Smart filtering</td><td>Replaces a one-size Tool Finder and cuts steps for experts</td><td><span class="call r1">Release 1</span></td><td><span class="when">Months 0–6</span></td></tr>
       <tr><td>Specialist handoff</td><td>Keeps people in the loop where stakes are high and keeps distributors in the deal</td><td><span class="call r1">Release 1</span></td><td><span class="when">Months 0–6</span></td></tr>
-      <tr><td>Distributor login</td><td>An existing feature, carried into release one. Distributors sign in to see their lower price and live stock counts, while everyone else sees the D2C price and availability, so direct sales never undercut the channel.</td><td><span class="call r1">Release 1</span></td><td><span class="when">Months 0–6</span></td></tr>
+      <tr><td>Distributor login <span class="ex">existing</span></td><td>Not a new build. We carry it forward because it gatekeeps pricing and stock: distributors sign in for their lower price and live stock counts, and everyone else sees the D2C price and availability.</td><td><span class="call kept">Carried forward</span></td><td><span class="when">Months 0–6</span></td></tr>
       <tr><td>Configuration console</td><td>A workspace that saves machine setups so buyers never re-enter them, suggests what to add next, and keeps every configuration in one place. Needs unified spec and compatibility data first.</td><td><span class="call">Phase 2</span></td><td><span class="when">Months 6–12</span></td></tr>
-      <tr><td>AI copilot</td><td>A chat and voice assistant that finds, configures, quotes and places orders, the way buying is heading. Needs a year or two of buying data before its answers are trustworthy enough to place orders.</td><td><span class="call">Phase 3</span></td><td><span class="when">Year 2+</span></td></tr>
+      <tr><td>AI copilot</td><td>A chat and voice assistant that finds, configures, quotes and places orders. Needs a year or two of buying data first.</td><td><span class="call">Phase 3</span></td><td><span class="when">Months 12–24</span></td></tr>
     </tbody>
   </table>
   <p class="hard"><b>The hardest call:</b> holding back the AI copilot. It’s the most exciting idea on the roadmap, but it needs a year or two of clean buying data before it can be trusted to place orders without errors. Release one starts collecting that data, so the copilot waits for Phase 3.</p>
-  <h3 style="margin-top:40px">How release one is measured</h3>
-  <ul class="metrics">
-    <li class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="label">North star</span><p>Share of orders placed self-serve</p></li>
-    <li class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="label">Supporting</span><p>Specialist calls per order</p></li>
-    <li class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M10 2h4"/></svg></span><span class="label">Supporting</span><p>Time to a validated cart</p></li>
-    <li class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="label">Guardrail</span><p>Distributor-attributed revenue holds steady</p></li>
-  </ul>
+</section>
+
+<!-- ========== Measuring success ========== -->
+<section id="metrics">
+  <span class="kicker">measuring success</span>
+  <h2>One north star, a few metrics per feature, and guardrails</h2>
+  <p>Before design started, I tied every release-one feature to the goal it serves and two metrics that would prove it works. Guardrails watch for side effects, especially on the distributor channel.</p>
+  <div class="core"><p><b>North star</b> Share of orders placed online without a phone call</p></div>
+  <table class="prio mt">
+    <thead><tr><th>Feature</th><th>Goal</th><th>Primary metrics</th><th>Guardrail</th></tr></thead>
+    <tbody>
+      <tr><td>Adaptive discovery</td><td>Every buyer finds a starting point</td><td>Entry-to-product-page rate<br>Time to first relevant result</td><td>Homepage bounce rate</td></tr>
+      <tr><td>Smart filtering</td><td>Confirm fit without help</td><td>Time to a validated cart<br>Filter-to-cart conversion</td><td>Wrong-part returns</td></tr>
+      <tr><td>Specialist handoff</td><td>Get help without starting over</td><td>Specialist calls per order<br>Handoff-to-order rate</td><td>Specialist time per session</td></tr>
+      <tr><td>Distributor login <span class="ex">existing</span></td><td>Grow direct without hurting the channel</td><td>Online orders by distributors<br>Distributor sign-ins</td><td>Distributor revenue holds steady</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ========== Alignment ========== -->
+<section id="alignment">
+  <span class="kicker">alignment</span>
+  <h2>Getting competing interests behind one roadmap</h2>
+  <p>Every stakeholder group had a stake in this, and they didn’t want the same things. The interviews showed who thought what. My job was to turn that into one plan everyone could back.</p>
+  <table class="prio pt">
+    <thead><tr><th>Who</th><th>Pushback</th><th>How I handled it</th></tr></thead>
+    <tbody>
+      <tr><td>ERP &amp; integrations lead</td><td>“Selling direct is going to be a blunder.” Bypassing distributors would break the channel.</td><td>Kept distributor login, with their lower pricing and live stock, at the center of release one. The phased plan meant nothing bypassed the channel overnight, and they backed it.</td></tr>
+      <tr><td>Head of sales</td><td>“We can’t bypass distributors. This has to be strategic.”</td><td>Specialist handoff keeps people in complex deals, and a guardrail metric tracks distributor revenue from day one.</td></tr>
+      <tr><td>Leadership</td><td>“Get to the AI chatbot faster. A year of collecting data is a roadblock.”</td><td>Showed that a copilot without enough data would make ordering errors, and made release one the data collector. They agreed to the pace.</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:40px">How I brought everyone along</h3>
+  <div class="deck-grid three">
+    <div class="card box"><span class="cs-n">01</span><h3 class="st-h">Listen</h3><p>Stakeholder interviews to learn what each person wanted and feared.</p></div>
+    <div class="card box"><span class="cs-n">02</span><h3 class="st-h">Reflect every view</h3><p>An alignment deck that mapped each person’s view to what we learned and what we did about it.</p></div>
+    <div class="card box"><span class="cs-n">03</span><h3 class="st-h">Keep it moving</h3><p>A leadership readout, then regular check-ins as the roadmap took shape.</p></div>
+  </div>
+  <p class="hard"><b>Outcome:</b> leadership approved the roadmap and all three phases.</p>
 </section>
 
 <!-- ========== Design ========== -->
@@ -905,7 +961,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 
 <!-- ========== Impact ========== -->
 <section id="impact">
-  <span class="kicker">impact</span>
+  <span class="kicker">validation &amp; results</span>
   <h2>Early signal from prototype testing</h2>
   <!-- TODO: placeholders until the prototype test is run; replace with real results -->
   <p>Release one isn’t live yet. In moderated tests, buyers ran the same task on the current site and on the release-one prototype: find a milling head that fits a Haas VF-2 and add it to the cart.</p>
@@ -913,13 +969,53 @@ html body main :is(h1,h2){text-wrap:pretty !important}
     <div class="ig-m"><b class="mb-n ig-n" data-count="5" data-from="2" data-prefix="2 → " data-suffix=" of 6">2 → 5 of 6</b><span class="ig-l">Buyers who checked out without help</span></div>
     <div class="ig-m"><b class="mb-n ig-n" data-count="40" data-prefix="~" data-suffix="%">~40%</b><span class="ig-l">Faster to a validated cart</span></div>
   </div>
-  <ul class="outcomes" id="outList">
-    <li><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg>A phased path from self-serve to AI-assisted ordering</li>
-    <li><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg>Three features prioritized for release one, with success metrics and a distributor guardrail</li>
-    <li><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg>IA and high-fidelity flows for both buyer modes</li>
+  <h3 style="margin-top:40px">Testing still to come before launch</h3>
+  <ol class="next-tests">
+    <li><span class="cs-n">01</span><p><b>Distributor usability round</b> on the signed-in flow: their pricing, live stock and ordering.</p></li>
+    <li><span class="cs-n">02</span><p><b>Unmoderated test</b> of the new entry points with first-time buyers.</p></li>
+    <li><span class="cs-n">03</span><p><b>Pilot</b> with a handful of distributors and direct buyers on live data.</p></li>
+    <li><span class="cs-n">04</span><p><b>Staged rollout</b>, running new discovery beside the old Tool Finder and comparing them on the north star and guardrails.</p></li>
+  </ol>
+</section>
+
+<!-- ========== Edge cases & limitations ========== -->
+<section id="limits">
+  <span class="kicker">edge cases &amp; limitations</span>
+  <h2>What could go wrong, and what this doesn’t prove yet</h2>
+  <table class="prio ec" style="margin-top:24px">
+    <thead><tr><th>Edge case</th><th>How the design handles it</th></tr></thead>
+    <tbody>
+      <tr><td>The buyer’s machine isn’t listed</td><td>Fall back to search by spec, with a one-tap route to a specialist.</td></tr>
+      <tr><td>The part needs customization</td><td>Marked as quote-only and routed to a specialist instead of the cart.</td></tr>
+      <tr><td>Out of stock or long lead time</td><td>Lead time shows up front, with in-stock alternatives that fit.</td></tr>
+      <tr><td>A legacy or discontinued part number</td><td>Search returns the current replacement instead of a dead end.</td></tr>
+      <tr><td>No specialist available after hours</td><td>The buyer books a callback, and their configuration is saved for the specialist.</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:40px">Limitations</h3>
+  <div class="deck-grid three open-row lim">
+    <div class="card"><span class="label">Not launched</span><p>Results come from prototype tests, not live traffic.</p></div>
+    <div class="card"><span class="label">Small sample</span><p>Six buyers show direction, not statistical proof.</p></div>
+    <div class="card"><span class="label">Depends on data</span><p>Live pricing and stock rely on the ERP sync, and product data still needs cleanup.</p></div>
+  </div>
+  <p class="dims-lead">Beyond the three phases, the next opportunities on the list:</p>
+  <ul class="dims">
+    <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span>Competitor part cross-reference</span></li>
+    <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span>“Complete the setup” suggestions</span></li>
+    <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span>Online quotes routed to the buyer’s distributor</span></li>
+    <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span>One-click reorder from order history</span></li>
   </ul>
-  <h3 style="margin-top:40px">What I learned</h3>
-  <p class="prose">In B2B, the channel is part of the product. The strongest roadmap moved buyers toward self-serve without asking distributors to lose.</p>
+</section>
+
+<!-- ========== Learnings ========== -->
+<section id="learnings">
+  <span class="kicker">learnings</span>
+  <h2>What I’d take into the next product</h2>
+  <div class="deck-grid three">
+    <div class="card box"><h3>The channel is part of the product</h3><p>In B2B, the best roadmap moved buyers toward self-serve without asking distributors to lose.</p></div>
+    <div class="card box"><h3>Phase the change, not just the build</h3><p>Buyers and stakeholders both need time to adopt. Small steps beat a 180.</p></div>
+    <div class="card box"><h3>Data is a feature</h3><p>The AI future depends on what release one starts collecting today.</p></div>
+  </div>
 </section>
 
 </main>
@@ -1013,7 +1109,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
         ${st('sup',785,200,785,230,'middle','sup')}${tail}` },
       { tag:'Phase 2 · Months 6–12', name:'Assist.', text:'A configuration console that remembers each buyer’s machines and suggests what to add next.', h:140,
         svg:`<text class="who" x="0" y="104">Both buyers</text>${line('M120,100 H960')}${pod('con','Configuration console · hands-on &amp; visual')}${tail}` },
-      { tag:'Phase 3 · Year 2+', name:'Orchestrate.', text:'An AI copilot runs the same journey by chat or voice, from need to order, once there’s enough data to trust it.', h:140,
+      { tag:'Phase 3 · Months 12–24', name:'Orchestrate.', text:'An AI copilot runs the same journey by chat or voice, from need to order, once there’s enough data to trust it.', h:140,
         svg:`<text class="who" x="0" y="104">Both buyers</text>${line('M120,100 H960')}${pod('cop','AI copilot · chat &amp; voice')}${tail}` }
     ];
     host.innerHTML = P.map(p=>`<div class="ph"><p class="ph-h"><span class="label">${p.tag}</span><b>${p.name}</b> ${p.text}</p><div class="jm-scroll"><svg viewBox="0 0 1000 ${p.h}" role="group" aria-label="${p.tag} journey">${p.svg}</svg></div><div class="tip" role="tooltip"></div></div>`).join('');
@@ -1047,7 +1143,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 
   /* ---- Outcomes tick-in ---- */
   const out = document.getElementById('outList');
-  if('IntersectionObserver' in window){
+  if(!out){} else if('IntersectionObserver' in window){
     new IntersectionObserver((es,ob)=>{ es.forEach(e=>{ if(e.isIntersecting){ out.classList.add('seen'); ob.disconnect(); } }); },{threshold:.4}).observe(out);
   } else out.classList.add('seen');
 
