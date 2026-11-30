@@ -26,10 +26,5 @@ html body .rd-big[style*="#2f8a57"]{background:#2D8453!important}
 /* Ayurveda: steps not in focus were dimmed to 40%, which drops body text to ~2:1 */
 html body .orig .callout:not(.on){opacity:.8}
 
-/* About: the "see how it works" hint peaked at 55% opacity. The page's own flowerHint
-   keyframes come later in the document, so swap in a renamed copy instead of redefining it. */
-html body span[style*="flowerHint"]{animation-name:a11yFlowerHint!important}
-@keyframes a11yFlowerHint{0%{opacity:0}5%,95%{opacity:.9}100%{opacity:0;visibility:hidden}}
-
 /* Visually hidden, still read by screen readers */
 .a11y-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
