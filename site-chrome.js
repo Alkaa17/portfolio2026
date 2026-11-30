@@ -29,6 +29,7 @@
     '.sc-logo{display:flex;align-items:center}.sc-logo img{height:44px;width:auto;display:block;transition:height 320ms cubic-bezier(.22,.61,.36,1)}' +
     '.sc-links{display:flex;align-items:center;gap:6px}' +
     '.sc-link{padding:9px 16px;border-radius:999px;font:500 15px/1 var(--font-display,sans-serif);color:var(--ink-700,#5E3847);text-decoration:none;transition:background 140ms}' +
+    '.sc-link{white-space:nowrap}@media (min-width:900px) and (max-width:1099px){.sc-links{gap:0}.sc-link{padding:9px 10px}.sc-cta{margin-left:6px}}' +
     '.sc-link:hover{color:var(--ink-700,#5E3847)}' +
     '.sc-link[aria-current="page"]{color:var(--pink-700,#B03355);background:var(--pink-100,#FFE3EA)}' +
     '.sc-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;height:20px;padding:0 10px;margin-left:10px;border-radius:999px;border:2px solid var(--brand,#FA4A7B);background:var(--brand,#FA4A7B);color:#fff;font:600 13px/1 var(--font-display,sans-serif);letter-spacing:.01em;cursor:pointer;transition:transform 220ms ' + EASE + ',background 140ms}' +
@@ -61,7 +62,7 @@
     '.sc-tag{margin:0;font:600 18px/1.4 var(--font-display,sans-serif)}.sc-tag span{color:var(--maize,#FFF184)}';
   document.head.appendChild(css);
 
-  var mq = matchMedia('(max-width: 767px)');
+  var mq = matchMedia('(max-width: 899px)');
   var isHome = function () { return /(^|\/)(index\.html)?$/.test(location.pathname); };
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var go = function (url) { if (window.AMGo) window.AMGo(url); else location.href = url; };
@@ -75,7 +76,7 @@
       if (this._built) return; this._built = true;
       this.innerHTML =
         '<nav class="sc-nav" aria-label="Main"><a class="sc-logo" href="' + HOME + '" data-k="home"><img src="' + (window.__res ? __res('./assets/ds/logo-script.png') : './assets/ds/logo-script.png') + '" alt="alka mahapatra"></a>' +
-        '<div class="sc-links">' + LINKS.map(function (l) { return '<a class="sc-link" data-k="' + l.key + '" href="' + l.href + '">' + l.label + '</a>'; }).join('') +
+        '<div class="sc-links">' + LINKS.map(function (l) { return '<a class="sc-link" data-k="' + l.key + '" href="' + l.href + '">' + l.label + '</a>' + (l.key === 'resume' ? '<a class="sc-link" href="https://www.linkedin.com/in/alka-mahapatra" target="_blank" rel="noopener" aria-label="linkedin (opens in a new tab)">linkedin</a>' : ''); }).join('') +
         '<a class="sc-cta" href="' + RESUME + '" download="Alka-Mahapatra-Resume.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>resume</a></div>' +
         '<button type="button" class="sc-burger" aria-label="Open menu" aria-expanded="false"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>';
       this.addEventListener('click', this.onClick.bind(this));
