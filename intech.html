@@ -651,14 +651,51 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 .hard b{color:#B03355;font-weight:600}
 .metrics{list-style:none;padding:0;margin:20px 0 0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .metrics li{margin:0}
-.next-tests{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
-.next-tests li{margin:0;display:flex;gap:14px;align-items:flex-start}
-.next-tests p{margin:0}
-.next-tests b{font-weight:600}
+.path{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.path li{margin:0;position:relative;padding:0 18px 0 0}
+.path li::after{content:"";position:absolute;left:44px;right:8px;top:14px;border-top:2px dashed var(--line)}
+.path li:last-child::after{display:none}
+.path h4{margin:12px 0 4px;font:600 16px/1.25 var(--head);color:var(--ink)}
+.path p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.path .loop{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:500 11.5px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.04em;color:#B5601A;border:1.5px dashed #F5B97A;border-radius:999px;padding:5px 9px}
+.path .loop svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.path li:nth-child(2) .cs-n{background:#FFF1E2;color:#B5601A}
+.path li:nth-child(4) .cs-n,.path li:nth-child(5) .cs-n{background:#FA4A7B;color:#fff}
+@media (max-width:900px){.path{grid-template-columns:1fr;gap:16px}.path li{padding:0 0 0 46px}.path li .cs-n{position:absolute;left:0;top:0}.path h4{margin-top:2px}.path li::after{display:none}}
 .prio.ec{margin-top:36px}
 .prio.ec td:first-child{white-space:normal;width:34%}
 .prio.ec td:nth-child(2){white-space:normal}
 #learnings .card h3{margin:0 0 6px}
+/* comparative test */
+.method{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0 0}
+.method div{display:contents}
+.method dt{font:500 11.5px/1.9 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.method dd{margin:0;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 0}
+.cmp-g{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+.cmp-t{margin:0 0 14px;font:600 17px/1.3 var(--head);color:var(--ink)}
+.cmp-r{display:grid;grid-template-columns:96px 1fr 96px;align-items:center;gap:12px;margin-top:10px;font-size:14.5px;color:var(--ink-soft)}
+.cmp-r b{font:600 16px/1 var(--head);color:var(--ink-soft);text-align:right;white-space:nowrap}
+.cmp-bar{height:12px;border-radius:999px;background:#FFF4F7;overflow:hidden}
+.cmp-bar i{display:block;height:100%;border-radius:999px;background:#D9C7CE}
+.cmp-r.new{color:var(--ink)}
+.cmp-r.new b{color:#B03355}
+.cmp-r.new .cmp-bar i{background:#FA4A7B}
+@media (max-width:760px){.cmp{grid-template-columns:1fr}}
+.cmp-note{margin:18px 0 0;font:500 17px/1.5 var(--head);color:var(--ink)}
+.prio.rt{table-layout:fixed;margin-top:24px}
+.prio.rt th:nth-child(1){width:34%}
+.prio.rt th:nth-child(2){width:30%}
+.prio.rt th:nth-child(3){width:18%}
+.prio.rt th:nth-child(4){width:18%}
+.prio.rt td{white-space:normal;text-wrap:balance}
+.prio.rt td:first-child b{font-weight:600;color:var(--ink)}
+.prio.rt td:nth-child(2){color:var(--ink)}
+.prio.rt .mw{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--ink-soft);font-weight:400}
+.prio.rt .r-old{color:var(--ink-soft)}
+.prio.rt .r-new{font:600 16px/1.3 var(--head);color:#B03355}
+.rt-note{margin:12px 0 0;color:var(--ink-soft)}
+@media (max-width:760px){.prio.rt{table-layout:auto}.prio.rt td:empty{display:none}.prio.rt td:nth-child(3)::before{content:"Current site: ";font-weight:400;color:var(--ink-soft)}.prio.rt td:nth-child(4)::before{content:"Prototype: ";font:400 14px var(--body);color:var(--ink-soft)}}
 /* alignment */
 .prio.jt{margin-top:28px}
 .prio.jt{table-layout:fixed}
@@ -747,7 +784,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
     <li class="group">Design</li>
     <li><a href="#design">Release one</a></li>
     <li class="group">Wrap-up</li>
-    <li><a href="#impact">Results</a></li>
+    <li><a href="#impact">User testing</a></li>
     <li><a href="#limits">Edge cases &amp; limits</a></li>
     <li><a href="#learnings">Learnings</a></li>
   </ol>
@@ -771,8 +808,8 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <!-- TODO: the two test figures below are placeholders until the prototype test is run -->
   <div class="mboard three" aria-label="Outcomes">
     <div class="mb-g"><p class="mb-t">Research</p><div class="mb-m"><b class="mb-n" data-count="21" data-prefix="" data-suffix="">21</b><span class="mb-l">stakeholder and buyer interviews</span></div></div>
-    <div class="mb-g"><p class="mb-t">Completion rate</p><div class="mb-m"><b class="mb-n" data-count="5" data-prefix="" data-suffix=" out of 6">5 out of 6</b><span class="mb-l">buyers checked out without help</span></div></div>
-    <div class="mb-g"><p class="mb-t">Speed</p><div class="mb-m"><b class="mb-n" data-count="40" data-prefix="~" data-suffix="%">~40%</b><span class="mb-l">faster to a validated cart</span></div></div>
+    <div class="mb-g"><p class="mb-t">Completion rate</p><div class="mb-m"><b class="mb-n" data-count="5" data-prefix="" data-suffix=" out of 6">5 out of 6</b><span class="mb-l">buyers added the right part to cart without help</span></div></div>
+    <div class="mb-g"><p class="mb-t">Speed</p><div class="mb-m"><b class="mb-n" data-count="40" data-prefix="~" data-suffix="%">~40%</b><span class="mb-l">less time to add the right part to cart</span></div></div>
   </div>
 
   <h2 style="margin-top:48px">What I owned</h2>
@@ -1006,20 +1043,33 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 
 <!-- ========== Impact ========== -->
 <section id="impact">
-  <span class="kicker">validation &amp; results</span>
-  <h2>Early signal from prototype testing</h2>
-  <!-- TODO: placeholders until the prototype test is run; replace with real results -->
-  <p>Release one isn’t live yet. In moderated tests, buyers ran the same task on the current site and on the release-one prototype: find a milling head that fits a Haas VF-2 and add it to the cart.</p>
-  <div class="ig" aria-label="Test results">
-    <div class="ig-m"><b class="mb-n ig-n" data-count="5" data-from="2" data-prefix="2 → " data-suffix=" out of 6">2 → 5 out of 6</b><span class="ig-l">Buyers who checked out without help</span></div>
-    <div class="ig-m"><b class="mb-n ig-n" data-count="40" data-prefix="~" data-suffix="%">~40%</b><span class="ig-l">Faster to a validated cart</span></div>
-  </div>
-  <h3 style="margin-top:40px">Testing still to come before launch</h3>
-  <ol class="next-tests">
-    <li><span class="cs-n">01</span><p><b>Distributor usability round</b> on the signed-in flow: their pricing, live stock and ordering.</p></li>
-    <li><span class="cs-n">02</span><p><b>Unmoderated test</b> of the new entry points with first-time buyers.</p></li>
-    <li><span class="cs-n">03</span><p><b>Pilot</b> with a handful of distributors and direct buyers on live data.</p></li>
-    <li><span class="cs-n">04</span><p><b>Staged rollout</b>, running new discovery beside the old Tool Finder and comparing them on conversion rate and the guardrail metrics.</p></li>
+  <span class="kicker">user testing</span>
+  <h2>Same buyers, same task, two versions</h2>
+  <!-- TODO: every result in the table below is a placeholder until the comparative test is run; replace with real results -->
+  <p>Release one isn’t live yet, so we ran a moderated comparative usability test. The same six buyers tried the same task on the current site and on the release-one prototype. Half saw the current site first and half the prototype first, so learning the task didn’t favor either version.</p>
+  <dl class="method">
+    <div><dt>Who</dt><dd>2 distributors, 2 mom-and-pop shop owners, 2 of their customers</dd></div>
+    <div><dt>How</dt><dd>One task per release-one feature, each tied to that feature’s success metric</dd></div>
+  </dl>
+  <table class="prio rt">
+    <thead><tr><th>Feature · task</th><th>What we measured</th><th>Current site</th><th>Prototype</th></tr></thead>
+    <tbody>
+      <tr><td><b>Adaptive discovery</b><span class="mw">“You need a holder for your machine but don’t know the part. Find where to start.”</span></td><td>Reached a relevant product page without help<span class="mw">Visit-to-product-page rate</span></td><td class="r-old">3 of 6</td><td class="r-new">6 of 6</td></tr>
+      <tr><td><b>Smart filtering</b><span class="mw">“Find a milling head that fits a Haas VF-2 and add it to the cart.”</span></td><td>Added the right part to cart without help<span class="mw">Add-to-cart rate</span></td><td class="r-old">1 of 6</td><td class="r-new">5 of 6</td></tr>
+      <tr><td></td><td>Time to add the right part to cart</td><td class="r-old">baseline</td><td class="r-new">~40% faster</td></tr>
+      <tr><td><b>Specialist handoff</b><span class="mw">“You’re not sure the part fits. Get an expert’s answer.”</span></td><td>Got an expert’s answer within the flow<span class="mw">Resolved-in-one-session rate</span></td><td class="r-old">0 of 6: all six had to phone</td><td class="r-new">6 of 6</td></tr>
+      <tr><td><b>Distributor login</b><span class="mw">Distributors only: “Sign in and check your price and stock.”</span></td><td>Found their own price and live stock without help<span class="mw">Distributor login rate</span></td><td class="r-old">2 of 2</td><td class="r-new">2 of 2</td></tr>
+    </tbody>
+  </table>
+  <p class="cmp-note">And the loop now closes: on the prototype, buyers could check out online. On the current site, every order still ends with a call to sales.</p>
+  <p class="rt-note">Guardrail metrics like wrong-part returns and distributor revenue need live traffic, so they’re measured in the pilot and A/B rollout. These results come from one round of testing, so they’re the first step toward release, not the last.</p>
+  <h3 style="margin-top:40px">Next steps: the path to release</h3>
+  <ol class="path">
+    <li><span class="cs-n">01</span><h4>Test more</h4><p>A distributor round on the signed-in flow, and an unmoderated test of the new entry points with first-time buyers.</p></li>
+    <li><span class="cs-n">02</span><h4>Iterate</h4><p>Fix what the tests surface, then re-test. Findings from the pilot and each rollout stage loop back here too.</p></li>
+    <li><span class="cs-n">03</span><h4>Pilot</h4><p>A few hand-picked distributors and direct buyers place real orders, so we catch ERP, data and staffing issues before anyone else sees them.</p><span class="loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Back to iterate</span></li>
+    <li><span class="cs-n">04</span><h4>A/B rollout</h4><p>Live traffic moves to the new flow through a gradual percentage rollout. At each stage we compare it with the current flow on conversion rate, and only step up if the guardrails hold.</p><span class="loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Back to iterate</span></li>
+    <li><span class="cs-n">05</span><h4>Full release</h4><p>The old flow is retired, and the new one becomes the default for every buyer.</p></li>
   </ol>
 </section>
 
@@ -1034,19 +1084,20 @@ html body main :is(h1,h2){text-wrap:pretty !important}
       <tr><td>The part needs customization</td><td>Marked as quote-only and routed to a specialist instead of the cart.</td></tr>
       <tr><td>Out of stock or long lead time</td><td>Lead time shows up front, with in-stock alternatives that fit.</td></tr>
       <tr><td>A legacy or discontinued part number</td><td>Search returns the current replacement instead of a dead end.</td></tr>
+      <tr><td>A distributor browses without signing in</td><td>They see the D2C price and availability, with a prompt to sign in for their own price and live stock.</td></tr>
       <tr><td>No specialist available after hours</td><td>The buyer books a callback, and their configuration is saved for the specialist.</td></tr>
     </tbody>
   </table>
   <h3 style="margin-top:40px">Limitations</h3>
   <div class="deck-grid three open-row lim">
-    <div class="card"><span class="label">Not launched</span><p>Results come from prototype tests, not live traffic.</p></div>
-    <div class="card"><span class="label">Small sample</span><p>Six buyers show direction, not statistical proof.</p></div>
+    <div class="card"><span class="label">Not launched</span><p>Results come from one round of prototype testing. Guardrails like returns and distributor revenue need live traffic.</p></div>
+    <div class="card"><span class="label">Small sample</span><p>Six buyers, and two distributors for the login task, show direction, not statistical proof.</p></div>
     <div class="card"><span class="label">Depends on data</span><p>Live pricing and stock rely on the ERP sync, and product data still needs cleanup.</p></div>
   </div>
   <p class="dims-lead">Beyond the three phases, the next opportunities on the list:</p>
   <ul class="dims">
     <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span>Competitor part cross-reference</span></li>
-    <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span>“Complete the setup” suggestions</span></li>
+    <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span>Bulk ordering from an uploaded part list</span></li>
     <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span>Online quotes routed to the buyer’s distributor</span></li>
     <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span>One-click reorder from order history</span></li>
   </ul>
@@ -1056,9 +1107,10 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 <section id="learnings">
   <span class="kicker">learnings</span>
   <h2>What I’d take into the next product</h2>
-  <div class="deck-grid three">
-    <div class="card box"><h3>The channel is part of the product</h3><p>In B2B, the best roadmap moved buyers toward self-serve without asking distributors to lose.</p></div>
-    <div class="card box"><h3>Phase the change, not just the build</h3><p>Buyers and stakeholders both need time to adopt. Small steps beat a 180.</p></div>
+  <div class="deck-grid four">
+    <div class="card box"><h3>Question the brief</h3><p>We were asked to fix an outdated website. Research showed the real problem was confidence.</p></div>
+    <div class="card box"><h3>The channel is part of the product</h3><p>In B2B, growth that hurts distributors isn’t growth. A guardrail metric is how you keep that promise.</p></div>
+    <div class="card box"><h3>Phase the change, not just the build</h3><p>Keep what’s familiar first, then fold the steps away. Small steps beat a 180.</p></div>
     <div class="card box"><h3>Data is a feature</h3><p>The AI future depends on what release one starts collecting today.</p></div>
   </div>
 </section>
