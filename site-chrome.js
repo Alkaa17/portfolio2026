@@ -65,6 +65,12 @@
   var mq = matchMedia('(max-width: 899px)');
   var isHome = function () { return /(^|\/)(index\.html)?$/.test(location.pathname); };
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.AMCopyEmail = function () {
+    if (navigator.clipboard) return navigator.clipboard.writeText(EMAIL).catch(fallback);
+    return Promise.resolve(fallback());
+    function fallback() { var ta = document.createElement('textarea'); ta.value = EMAIL; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
+  };
+  window.AMEmail = EMAIL;
   var go = function (url) { if (window.AMGo) window.AMGo(url); else location.href = url; };
 
   class SiteHeader extends HTMLElement {
@@ -80,7 +86,8 @@
         '<a class="sc-cta" href="' + RESUME + '" download="Alka-Mahapatra-Resume.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>resume</a></div>' +
         '<button type="button" class="sc-burger" aria-label="Open menu" aria-expanded="false"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>';
       this.addEventListener('click', this.onClick.bind(this));
-      if (!document.querySelector('.sc-fab')) {
+      window.AMOpenChat = this.openChat.bind(this);
+      if (!isHome() && !document.querySelector('.sc-fab')) {
         var fab = document.createElement('button');
         fab.type = 'button'; fab.className = 'sc-fab'; fab.setAttribute('aria-label', 'let\u2019s chat'); fab.title = 'let\u2019s chat';
         fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>';
@@ -131,10 +138,10 @@
       e.preventDefault(); go(a.getAttribute('href'));
     }
     openChat() {
-      if (this._dlg) return; if (this.setMenu) this.setMenu(false);
+      if (this._dlg) return; if (this.setMenu) this.setMenu(false); this._ret = document.activeElement;
       var d = document.createElement('div');
       d.className = 'sc-scrim';
-      d.innerHTML = '<div class="sc-dialog" role="dialog" aria-modal="true" aria-label="let\u2019s chat"><button class="sc-close" aria-label="close">\u00d7</button><h3>let\u2019s <span>chat</span></h3><p>Grab a time that works for you \u2661</p><iframe src="' + CAL + '" title="Book a chat with Alka"></iframe></div>';
+      d.innerHTML = '<div class="sc-dialog" role="dialog" aria-modal="true" aria-label="grab a virtual coffee"><button class="sc-close" aria-label="close">\u00d7</button><h3>grab a virtual <span>coffee</span></h3><p>Grab a time that works for you \u2661</p><iframe src="' + CAL + '" title="Book a chat with Alka"></iframe></div>';
       var self = this;
       d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.sc-close')) self.closeChat(); });
       this._esc = function (e) { if (e.key === 'Escape') self.closeChat(); };
@@ -146,7 +153,7 @@
       if (!this._dlg) return;
       this._dlg.remove(); this._dlg = null;
       document.removeEventListener('keydown', this._esc);
-      if (this._fab) this._fab.focus();
+      var r = this._ret || this._fab; this._ret = null; if (r && r.focus) r.focus();
     }
   }
 
