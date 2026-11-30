@@ -344,19 +344,17 @@ h1,h2,h3,h4{text-wrap-style:balance}
           </a>
         </sc-for>
         <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
-        <a href="https://www.alkamahapatra.space/more-projects" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:24px;text-decoration:none;color:var(--ink-900)" style-hover="color:var(--ink-900)">
-          <div style="position:relative;transition:transform var(--dur-base) var(--ease-bouncy)" style-hover="transform:translateY(-4px)">
-          <div style="position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200);transition:box-shadow var(--dur-base);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center" style-hover="box-shadow:0 0 0 2px var(--pink-500),4px 4px 0 2px var(--pink-500)">
-            <span style="font:500 13px/1.4 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700)">Keep exploring</span>
-            <span style="font:400 clamp(32px,3vw,44px)/1 var(--font-script);color:var(--pink-500)">archive</span>
-            <span aria-hidden="true" style="display:grid;place-items:center;width:52px;height:52px;border-radius:999px;background:var(--pink-500);color:#fff;font:600 22px/1 var(--font-display)">→</span>
-          </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px;padding:0 8px">
-            <p style="margin:0;font:500 13px/1.4 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700)">Visual design · Fashion · Styling</p>
-            <h3 style="margin:0;font:600 clamp(20px,1.9vw,24px)/1.25 var(--font-display);text-wrap:pretty">Where it all started: my undergrad years</h3>
-            <p style="margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--ink-700);text-wrap:pretty">Projects from 2017–2020 that shaped my eye for visual design.</p>
-          </div>
+        <a href="https://www.alkamahapatra.space/more-projects" target="_blank" rel="noopener" class="archive-bar" style="grid-column:1 / -1;display:flex;align-items:center;gap:clamp(20px,3vw,40px);padding:clamp(16px,1.6vw,22px) clamp(20px,2.4vw,32px);border-radius:20px;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200);text-decoration:none;color:var(--ink-900);transition:transform var(--dur-base) var(--ease-bouncy),box-shadow var(--dur-base)" style-hover="color:var(--ink-900);transform:translateY(-3px);box-shadow:0 0 0 2px var(--pink-500),4px 4px 0 2px var(--pink-500)">
+          <span style="flex:none;display:flex;align-items:baseline;gap:12px;white-space:nowrap">
+            <span style="font:500 12px/1 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700)">Keep exploring</span>
+            <span style="font:400 clamp(28px,2.4vw,36px)/1 var(--font-script);color:var(--pink-500)">archive</span>
+          </span>
+          <span aria-hidden="true" style="flex:none;width:2px;align-self:stretch;background:var(--pink-200);border-radius:2px"></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <span style="font:600 clamp(17px,1.4vw,20px)/1.25 var(--font-display)">Where it all started: my undergrad years</span>
+            <span style="font-size:15px;line-height:1.45;color:var(--ink-700)">Visual design, fashion and styling projects from 2017–2020 that shaped my eye.</span>
+          </span>
+          <span aria-hidden="true" style="flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--pink-500);color:#fff;font:600 20px/1 var(--font-display)">→</span>
         </a>
         </sc-if>
       </div>
@@ -540,6 +538,8 @@ const RESEARCH = [
   { desktopOnly: true, external: true, org: 'Visual design · Micro-interactions · AI prototyping', orgOneLine: true, year: '2026', href: '/cafe-n', badge: 'New · Café · Live site ↗', photo: __res('./assets/covers/cafe-n-cover.jpg'), coverAlt: 'Laptop on a sunlit desk showing the Café N homepage with a teal chai cup and the headline A corner of South Asia, a home in Bradford', title: 'Bringing a brick-and-mortar café online in less than 24 hours', desc: 'As web designer, I turned the café’s existing brand into a live website with Claude, designing the layout, ordering flows and micro-animations.' }
 ];
 const WORK = [
+  // TODO: switch href to '/intech' (drop external) once the new case study is built; test figures in desc are placeholders until the prototype test is run
+  { first: true, external: true, org: 'Product strategy · Roadmap · UX research & design', orgOneLine: true, year: '2026', href: 'https://www.alkamahapatra.com/intech', badge: 'B2B · Industrial manufacturing', badgeMobile: 'B2B · Industrial', photo: __res('./assets/covers/intech-cover.jpg'), coverAlt: 'Engineer in a machining workshop at a laptop showing the redesigned InTech tooling store with filters, compatibility checks and a talk-to-a-specialist panel', title: 'Growing direct digital sales in a 95% distributor-led business', desc: 'As product owner and designer, I turned 21 interviews into a three-phase roadmap. In testing, 5 of 6 buyers checked out without help, about 40% faster.' },
   { first: true, org: 'CRO strategy · CX/UX & visual design · Team lead', orgOneLine: true, year: '2022–24', href: '/ayurveda', badge: 'E-commerce · Beauty & Wellness', badgeMobile: 'E-commerce', url: 'theayurvedaexperience.com', photo: __res('./assets/covers/tae-cover.webp'), logo: './assets/tae-logo.png', coverAlt: 'Hand holding a phone showing a Citrenis skin-buffing gelly launch email from The Ayurveda Experience', title: 'Helping shoppers buy with confidence to grow e-commerce conversion', desc: 'As UX designer, then UX manager of 5 designers, I redesigned landing pages, checkout and the app. Conversion rose 10.6% and WCAG compliance 35%.' },
   { first: true, org: 'Mixed-method UX research', year: '2025', href: '/poe', badge: 'AI · Consumer tech', photo: __res('./assets/covers/poe-cover.webp'), logo: './assets/poe-logo.png', coverAlt: 'Person at a sunlit desk holding a phone showing the Poe app home screen, with lavender in a purple vase behind', title: 'Helping first-time users find their way in an AI app to reduce early drop-off', desc: 'As UX researcher, I ran heuristic and usability testing and led synthesis. Issues turned up in 60% of tasks and became prioritized fixes for onboarding and discovery.' },
   { org: 'Website redesign · IA · Visual design', year: '3 months', href: '/ncci', badge: 'Nonprofit · Conservation', badgeMobile: 'Conservation', url: 'conservingcentralindia.org', photo: __res('./assets/covers/ncci-cover.webp'), coverAlt: 'Desktop monitor showing the redesigned NCCI homepage with a sunset over a central Indian lake and a Latest Updates section', title: 'Making conservation research easy to find and easy to publish', desc: 'As end-to-end designer, I rebuilt the navigation, visual system and page templates. Accessibility went from 42 to 94 and mobile speed from 31 to 86 on Lighthouse.' },
