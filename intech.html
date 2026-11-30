@@ -540,10 +540,11 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 .card.need p{font:500 17px/1.5 var(--head);color:var(--ink)}
 /* original site */
 .orig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0 0}
-.orig figure{margin:0}
+.orig-wrap{margin:28px 0 0}
+.orig-wrap .orig{margin:0}
 .orig img{width:100%;border-radius:14px;border:1px solid var(--line)}
-.orig figcaption{margin-top:10px}
-.orig figcaption b{color:#3B1D2A;font-weight:600}
+.orig-wrap figcaption{margin-top:12px}
+.orig-wrap figcaption b{color:#3B1D2A;font-weight:600}
 @media (max-width:760px){.orig{grid-template-columns:1fr}}
 /* insights */
 .ins{list-style:none;padding:0;margin:24px 0 0;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -576,7 +577,8 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 /* jobs to be done */
 .core{background:#FFF4F7;border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:24px 0 0}
 .core p{font:500 19px/1.5 var(--head);color:var(--ink);margin:0}
-.core b,.job b{font:500 11.5px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#B03355;margin-right:4px}
+.core .label{margin-bottom:6px}
+.core em{font-style:normal;color:#B03355;font-weight:600}
 .jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 0}
 .job{display:flex;flex-direction:column}
 .job p{font-size:15px;line-height:1.6;color:var(--ink);margin:0 0 6px}
@@ -592,6 +594,8 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 @media (max-width:860px){.jobs{grid-template-columns:1fr}}
 /* roadmap */
 .pull{font:500 20px/1.5 var(--head);color:#B03355;margin:28px 0 0}
+.turn{font:500 18px/1.5 var(--head);color:var(--ink)}
+.nw{white-space:nowrap}
 .why-phase{margin:12px 0 0;color:var(--ink-soft)}
 .feat img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
 /* journey map */
@@ -618,13 +622,16 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 .jm .st:focus-visible circle.dot{stroke:#3B1D2A}
 .jm .st.pod-st:is(:hover,:focus-visible,.on) .pod{fill:#FCC6D3}
 .jm-hint{margin:0 0 4px;font-size:13px;color:var(--ink-soft)}
-.ph{position:relative;padding:24px 0;transition:opacity .3s,filter .3s}
+.ph{position:relative;padding:24px 0 92px;transition:opacity .3s,filter .3s}
+.ph:last-child{padding-bottom:84px}
 .ph + .ph{border-top:1px solid var(--line)}
 .ph-h{margin:0 0 4px}
 .ph-h .label{display:inline;margin-right:10px}
 .ph-h b{font-weight:600}
+.ph-h .mode{display:inline-block;font:500 11px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#B03355;border:1px solid #FCA5B5;border-radius:999px;padding:5px 9px;vertical-align:1px}
 .jm.dim .ph:not(.act){opacity:.35;filter:grayscale(1)}
-.tip{position:absolute;z-index:5;left:0;top:0;width:max-content;max-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.45;color:var(--ink);box-shadow:0 12px 28px -12px rgba(59,29,42,.35);pointer-events:none;transform:translate(-50%,calc(-100% - 12px));opacity:0;transition:opacity .15s}
+.tip{position:absolute;z-index:5;left:0;top:0;width:max-content;max-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.45;color:var(--ink);box-shadow:0 12px 28px -12px rgba(59,29,42,.35);pointer-events:none;transform:translate(-50%,8px);opacity:0;transition:opacity .15s,transform .15s}
+.tip.on{transform:translate(-50%,0)}
 .tip.on{opacity:1}
 .tip b{display:block;font-weight:600;color:#B03355;margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){.jm .flow{animation:none;display:none}}
@@ -653,6 +660,18 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 .prio.ec td:nth-child(2){white-space:normal}
 #learnings .card h3{margin:0 0 6px}
 /* alignment */
+.prio.jt{margin-top:28px}
+.prio.jt{table-layout:fixed}
+.prio.jt td{white-space:normal;text-wrap:balance;font-size:14.5px}
+.prio.jt th:nth-child(1){width:15%}
+.prio.jt th:nth-child(2){width:22%}
+.prio.jt th:nth-child(3){width:25%}
+.prio.jt th:nth-child(4){width:20%}
+.prio.jt th:nth-child(5){width:18%}
+.prio.jt td:nth-child(n+2):not(:last-child){color:var(--ink)}
+.prio.jt td:last-child{white-space:normal}
+.prio.jt .ans-f{font:600 15px/1.35 var(--head);color:#B03355}
+@media (max-width:760px){.prio.jt{table-layout:auto}}
 .prio.mt td:nth-child(2){color:var(--ink-soft)}
 .prio.mt td:nth-child(3){white-space:normal;color:var(--ink)}
 .prio.mt td:nth-child(4){white-space:normal;color:var(--ink-soft)}
@@ -701,12 +720,13 @@ html body main :is(h1,h2){text-wrap:pretty !important}
     </svg>
     <li class="group">Context</li>
     <li><a href="#overview">Overview</a></li>
-    <li><a href="#challenge">The challenge</a></li>
+    <li><a href="#brief">The brief</a></li>
     <li class="group">Discover</li>
     <li><a href="#research">Research</a></li>
-    <li><a href="#insights">Insights</a></li>
+    <li><a href="#findings">What we found</a></li>
     <li><a href="#buyers">Who we design for</a></li>
     <li><a href="#jobs">Jobs to be done</a></li>
+    <li><a href="#problem">The real problem</a></li>
     <li class="group">Decide</li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#priorities">Prioritization</a></li>
@@ -727,9 +747,9 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 <section id="overview" class="hero">
   <span class="kicker">the future of commerce</span>
   <h1>Fixing industrial B2B buying today, with a roadmap to AI copilots</h1>
-  <p class="lede">Engineers still buy precision tooling the old way: by phone. Meanwhile, how people search and buy is shifting fast toward self-serve, chat and voice. For a tooling manufacturer whose distributors drive ~95% of revenue, I led the product from research to roadmap. I designed and tested release one to fix today’s broken journey and open direct sales without undercutting distributors, then mapped the phases that lead to AI-assisted buying.</p>
+  <p class="lede">Engineers still buy precision tooling the old way: by phone. Meanwhile, how people search and buy is shifting fast toward self-serve, chat and voice. For a tooling manufacturer whose distributors drive ~95% of revenue, I led the product end to end, from research and roadmap to design, testing and dev handoff. Release one fixes today’s broken journey and opens direct sales without undercutting distributors, and the phases after it lead to AI-assisted buying.</p>
   <dl class="meta cs-details">
-    <div class="full"><dt>Company</dt><dd>InTech sells tool holders, collets and adaptors for CNC machines through a distributor network.</dd></div>
+    <div class="full"><dt>Company</dt><dd>InTech sells tool holders, collets and adaptors for CNC machines through a distributor network, serving aerospace, automotive, medical, defense and other manufacturing industries.</dd></div>
     <div><dt>Role</dt><dd>Product owner, product manager &amp; designer</dd></div>
     <div><dt>Timeline</dt><dd>8 weeks · Feb–Mar 2026</dd></div>
     <div><dt>Team</dt><dd>Me + a senior UX researcher</dd></div>
@@ -739,7 +759,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <!-- TODO: the two test figures below are placeholders until the prototype test is run -->
   <div class="mboard three" aria-label="Outcomes">
     <div class="mb-g"><p class="mb-t">Research</p><div class="mb-m"><b class="mb-n" data-count="21" data-prefix="" data-suffix="">21</b><span class="mb-l">stakeholder and buyer interviews</span></div></div>
-    <div class="mb-g"><p class="mb-t">Completion</p><div class="mb-m"><b class="mb-n" data-count="5" data-prefix="" data-suffix=" of 6">5 of 6</b><span class="mb-l">buyers checked out without help</span></div></div>
+    <div class="mb-g"><p class="mb-t">Completion rate</p><div class="mb-m"><b class="mb-n" data-count="5" data-prefix="" data-suffix=" out of 6">5 out of 6</b><span class="mb-l">buyers checked out without help</span></div></div>
     <div class="mb-g"><p class="mb-t">Speed</p><div class="mb-m"><b class="mb-n" data-count="40" data-prefix="~" data-suffix="%">~40%</b><span class="mb-l">faster to a validated cart</span></div></div>
   </div>
 
@@ -752,26 +772,11 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   </div>
 </section>
 
-<!-- ========== Challenge ========== -->
-<section id="challenge">
-  <span class="kicker">the challenge</span>
-  <h2>Buyers could find a part. They couldn’t buy it with confidence.</h2>
-  <p>Every order ended on a phone call. Less technical buyers couldn’t tell whether a part would fit their machine. Even experts who knew exactly what they needed still had to call to confirm fit, price and stock. The loop never closed online.</p>
-  <div class="orig">
-    <figure><button class="zoom" data-zoom><img data-wix="10fad5_09eeb1fdf0c94c57b73d5c2f9b224e54~mv2.png" data-w="1200" alt="Original InTech homepage with separate boxes for part-number search, quick search, guided help, contact details and a saved list around a product category grid"></button><figcaption><b>Original homepage.</b> Part search, quick search, guided help, contact and saved items sit in separate boxes, so buyers stitch them together.</figcaption></figure>
-    <figure><button class="zoom" data-zoom><img data-wix="10fad5_a8f70ccbfec54ca0a5451194dcf54d05~mv2.png" data-w="1200" alt="Original Tool Finder on step 2 of 5, asking for the machine model after the manufacturer"></button><figcaption><b>Original Tool Finder.</b> Every buyer walks the same five steps, from manufacturer to output interface, even when they already know the part.</figcaption></figure>
-  </div>
-  <p class="pull">“Help me find the right tooling, confirm it will work and move forward without a sales call.”</p>
-  <h3 style="margin-top:36px">Designing for three sides</h3>
-  <div class="deck-grid three open-row">
-    <div class="card"><span class="label">InTech · the business</span><h3>Growth without channel conflict</h3><p>Grow direct digital sales and lay the D2C foundation without bypassing distributors who drive ~95% of revenue.</p></div>
-    <div class="card"><span class="label">Distributor · today’s customer</span><h3>Speed and certainty</h3><p>Confirm fit, price and stock, then place the order without picking up the phone.</p></div>
-    <div class="card"><span class="label">Direct buyer · the new D2C customer</span><h3>Guidance and confidence</h3><p>Know a part will fit before buying, without needing deep technical knowledge.</p></div>
-  </div>
-  <div class="hmw">
-    <span class="script" style="display:block">How might we</span>
-    <p>help every buyer, expert or not, choose the right tooling with confidence and complete the order online, while protecting distributor relationships?</p>
-  </div>
+<!-- ========== Brief ========== -->
+<section id="brief">
+  <span class="kicker">the brief</span>
+  <h2>We were asked to fix an outdated website. The real problem was bigger.</h2>
+  <p>Distributors brought in about 95% of revenue. Leadership wanted more self-service buying, a path to direct-to-customer sales and AI-assisted product discovery. The starting assumption was simple: the website looked outdated and needed a refresh.</p>
 </section>
 
 <!-- ========== Research ========== -->
@@ -787,10 +792,21 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   </div>
 </section>
 
-<!-- ========== Insights ========== -->
-<section id="insights">
-  <span class="kicker">insights</span>
-  <h2>Four insights shaped the product</h2>
+<!-- ========== What we found ========== -->
+<section id="findings">
+  <span class="kicker">what we found</span>
+  <h2>Buyers could find a part. They couldn’t buy it with confidence.</h2>
+  <p class="turn">The research overturned the brief. An outdated look wasn’t what stopped buyers. A lack of confidence was.</p>
+  <p>Every order ended on a phone call. Less technical buyers couldn’t tell whether a part would fit their machine. Even experts who knew exactly what they needed still had to call to confirm fit, price and stock. The loop never closed online.</p>
+  <figure class="orig-wrap">
+    <div class="orig">
+      <button class="zoom" data-zoom><img data-wix="10fad5_09eeb1fdf0c94c57b73d5c2f9b224e54~mv2.png" data-w="1200" alt="Original Tool Finder start page with separate boxes for part-number search, quick search, guided help, contact details and a saved list around a product category grid"></button>
+      <button class="zoom" data-zoom><img data-wix="10fad5_a8f70ccbfec54ca0a5451194dcf54d05~mv2.png" data-w="1200" alt="Original Tool Finder guided search on step 2 of 5, asking for the machine model after the manufacturer"></button>
+    </div>
+    <figcaption><b>The original Tool Finder.</b> Part search, quick search, guided help and saved items sit in separate boxes, and the guided search walks every buyer through the same five steps, even when they already know the part.</figcaption>
+  </figure>
+  <p class="pull">“Help me find the right tooling, confirm it will work and move forward.”</p>
+  <h3 style="margin-top:44px">Four insights shaped the product</h3>
   <ol class="ins">
     <li><span class="n">01</span><div><h3>The pieces existed, but in silos</h3><p>Compatibility, CAD, specs and saved items lived in separate workflows, so buyers needed a person to connect them.</p></div></li>
     <li><span class="n">02</span><div><h3>One rigid flow, full of cracks</h3><p>Every buyer was pushed through the same steps. Experts were slowed down, newcomers got lost, and both dropped off or picked up the phone.</p></div></li>
@@ -831,12 +847,15 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <span class="kicker">jobs to be done</span>
   <h2>What buyers hire InTech to do</h2>
   <p>I reframed the research as jobs to be done: the progress buyers want to make, whoever they are. Each job became a release-one feature.</p>
-  <div class="core"><p><b>Core job</b> When a machine needs new tooling, I want a part I’m sure will fit, so I can order it and keep production moving without waiting on a call.</p></div>
-  <div class="jobs open-row">
-    <div class="card job"><span class="label">Job 1 · I know the part</span><p><b>When</b> I have a part number or spec,</p><p><b>I want to</b> confirm fit, price and stock in one place,</p><p><b>so I can</b> order without calling InTech.</p><p class="ans">Answered by <strong>smart filtering</strong></p></div>
-    <div class="card job"><span class="label">Job 2 · I know the goal</span><p><b>When</b> I know what I need to machine but not which tool,</p><p><b>I want to</b> be guided from my machine to a compatible part,</p><p><b>so I can</b> buy with confidence.</p><p class="ans">Answered by <strong>adaptive discovery</strong></p></div>
-    <div class="card job"><span class="label">Job 3 · I’m not sure</span><p><b>When</b> I can’t tell if a part will work,</p><p><b>I want to</b> reach an expert who already sees what I’m looking at,</p><p><b>so I can</b> get an answer without starting over.</p><p class="ans">Answered by <strong>specialist handoff</strong></p></div>
-  </div>
+  <div class="core"><span class="label">Core job</span><p><em>When</em> a machine needs new tooling, <em>I want</em> a part I’m sure will fit, <em>so I can</em> order it and keep production moving.</p></div>
+  <table class="prio jt">
+    <thead><tr><th>Job</th><th>When</th><th>I want to</th><th>So I can</th><th>Answered by</th></tr></thead>
+    <tbody>
+      <tr><td>I know the part</td><td>I have a part number or spec</td><td>confirm fit, price and stock in one place</td><td>order right away</td><td><span class="ans-f">Smart filtering</span></td></tr>
+      <tr><td>I know the goal</td><td>I know what I need to machine but not which tool</td><td>be guided from my machine to a compatible part</td><td>buy with confidence</td><td><span class="ans-f">Adaptive discovery</span></td></tr>
+      <tr><td>I’m not sure</td><td>I can’t tell if a part will work</td><td>reach an expert who already sees what I’m looking at</td><td>get an answer without starting over</td><td><span class="ans-f">Specialist handoff</span></td></tr>
+    </tbody>
+  </table>
   <p class="dims-lead">Every job covers all three sides of the core job:</p>
   <ul class="dims">
     <li><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.8 3.8 7.2-7.6"/></svg><span><b>Functional</b> Get the right part the first time</span></li>
@@ -845,13 +864,27 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   </ul>
 </section>
 
+<!-- ========== The real problem ========== -->
+<section id="problem">
+  <span class="kicker">the real problem</span>
+  <h2>Not an outdated website: one journey, three sides to solve it for</h2>
+  <div class="deck-grid three open-row">
+    <div class="card"><span class="label">InTech · the business</span><h3>Growth without channel conflict</h3><p>Establish and grow direct digital sales without bypassing distributors who drive ~95% of revenue.</p></div>
+    <div class="card"><span class="label">Distributor · today’s customer</span><h3>Speed and certainty</h3><p>Confirm fit, price and stock, then place the order in one go.</p></div>
+    <div class="card"><span class="label">Direct buyer · the new D2C customer</span><h3>Guidance and confidence</h3><p>Know a part will fit before buying, without needing deep technical knowledge.</p></div>
+  </div>
+  <div class="hmw">
+    <span class="script" style="display:block">How might we</span>
+    <p>help every buyer, expert or not, choose the right tooling with confidence and complete the order online, while protecting distributor relationships?</p>
+  </div>
+</section>
+
 <!-- ========== Roadmap ========== -->
 <section id="roadmap">
   <span class="kicker">strategy &amp; roadmap</span>
-  <h2>Built for today, laying the foundation for the future of e-commerce with AI-assisted buying</h2>
-  <p>Full self-serve wasn’t realistic yet. Pricing, compatibility and stock still leaned on sales, and product data was too fragmented for reliable AI. So I phased the features.</p>
+  <h2>Built for today, laying the foundation for the future of <span class="nw">e-commerce</span> with AI-assisted buying</h2>
+  <p>Full self-serve wasn’t realistic yet. Pricing, compatibility and stock still leaned on sales, and product data was too fragmented for reliable AI. So I phased the features. Release one keeps today’s familiar step-by-step flow so no one gets lost, and later phases fold those steps into one workspace, then one conversation.</p>
   <div class="jm" id="jm">
-    <p class="jm-hint">Hover or tap a stop for details.</p>
     <div id="jmPhases"></div>
   </div>
   <p class="pull">“The goal isn’t to remove human expertise. It’s to close the cracks that push buyers out of the flow, so they move forward with confidence instead of dropping off.”</p>
@@ -882,7 +915,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <span class="kicker">measuring success</span>
   <h2>One north star, a few metrics per feature, and guardrails</h2>
   <p>Before design started, I tied every release-one feature to the goal it serves and two metrics that would prove it works. Guardrails watch for side effects, especially on the distributor channel.</p>
-  <div class="core"><p><b>North star</b> Share of orders placed online without a phone call</p></div>
+  <div class="core"><span class="label">North star</span><p>Share of orders placed online without a phone call</p></div>
   <table class="prio mt">
     <thead><tr><th>Feature</th><th>Goal</th><th>Primary metrics</th><th>Guardrail</th></tr></thead>
     <tbody>
@@ -966,7 +999,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <!-- TODO: placeholders until the prototype test is run; replace with real results -->
   <p>Release one isn’t live yet. In moderated tests, buyers ran the same task on the current site and on the release-one prototype: find a milling head that fits a Haas VF-2 and add it to the cart.</p>
   <div class="ig" aria-label="Test results">
-    <div class="ig-m"><b class="mb-n ig-n" data-count="5" data-from="2" data-prefix="2 → " data-suffix=" of 6">2 → 5 of 6</b><span class="ig-l">Buyers who checked out without help</span></div>
+    <div class="ig-m"><b class="mb-n ig-n" data-count="5" data-from="2" data-prefix="2 → " data-suffix=" out of 6">2 → 5 out of 6</b><span class="ig-l">Buyers who checked out without help</span></div>
     <div class="ig-m"><b class="mb-n ig-n" data-count="40" data-prefix="~" data-suffix="%">~40%</b><span class="ig-l">Faster to a validated cart</span></div>
   </div>
   <h3 style="margin-top:40px">Testing still to come before launch</h3>
@@ -1099,7 +1132,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
     const tail = `${st('rev',850,100,850,78)}${st('ord',960,100,975,78,'end','end')}`;
     const line = d => `<path class="ln" d="${d}"/><path class="flow" d="${d}"/>`;
     const P = [
-      { tag:'Phase 1 · Months 0–6', name:'Connect.', text:'Two entry points merge into one journey, with a specialist one step away at every stage. This is release one.', h:250,
+      { tag:'Phase 1 · Months 0–6', mode:'Step by step', name:'Connect.', text:'The familiar step-by-step flow stays, but the silos are connected and the gaps closed, with a specialist one step away. This is release one.', h:250,
         svg:`<text class="who" x="0" y="64">Power user</text><text class="who" x="0" y="144">Light user</text>
         ${line('M100,60 H190 C250,60 250,100 300,100 H960')}${line('M100,140 H190 C250,140 250,100 300,100')}
         <path class="sp" d="M360,108 V200 M480,108 V200 M600,108 V200 M720,108 V200 M360,200 H785 C830,200 850,170 850,108"/>
@@ -1107,12 +1140,12 @@ html body main :is(h1,h2){text-wrap:pretty !important}
         ${st('part',190,60,190,38)}${st('filt',190,140,190,170)}
         ${st('disc',360,100,360,78)}${st('val',480,100,480,78)}${st('conf',600,100,600,78)}${st('com',720,100,720,78)}
         ${st('sup',785,200,785,230,'middle','sup')}${tail}` },
-      { tag:'Phase 2 · Months 6–12', name:'Assist.', text:'A configuration console that remembers each buyer’s machines and suggests what to add next.', h:140,
+      { tag:'Phase 2 · Months 6–12', mode:'One workspace', name:'Assist.', text:'The steps collapse into one console that remembers each buyer’s machines and suggests what to add next.', h:140,
         svg:`<text class="who" x="0" y="104">Both buyers</text>${line('M120,100 H960')}${pod('con','Configuration console · hands-on &amp; visual')}${tail}` },
-      { tag:'Phase 3 · Months 12–24', name:'Orchestrate.', text:'An AI copilot runs the same journey by chat or voice, from need to order, once there’s enough data to trust it.', h:140,
+      { tag:'Phase 3 · Months 12–24', mode:'One conversation', name:'Orchestrate.', text:'The whole journey becomes one chat or voice conversation, from need to order, once there’s enough data to trust it.', h:140,
         svg:`<text class="who" x="0" y="104">Both buyers</text>${line('M120,100 H960')}${pod('cop','AI copilot · chat &amp; voice')}${tail}` }
     ];
-    host.innerHTML = P.map(p=>`<div class="ph"><p class="ph-h"><span class="label">${p.tag}</span><b>${p.name}</b> ${p.text}</p><div class="jm-scroll"><svg viewBox="0 0 1000 ${p.h}" role="group" aria-label="${p.tag} journey">${p.svg}</svg></div><div class="tip" role="tooltip"></div></div>`).join('');
+    host.innerHTML = P.map(p=>`<div class="ph"><p class="ph-h"><span class="label">${p.tag}</span><span class="mode">${p.mode}</span><br><b>${p.name}</b> ${p.text}</p><div class="jm-scroll"><svg viewBox="0 0 1000 ${p.h}" role="group" aria-label="${p.tag} journey">${p.svg}</svg></div><div class="tip" role="tooltip"></div></div>`).join('');
     const phs = [...host.querySelectorAll('.ph')];
     const focusPh = ph => { jm.classList.toggle('dim', !!ph); phs.forEach(x=>x.classList.toggle('act', x===ph)); };
     phs.forEach(ph=>{
@@ -1128,7 +1161,8 @@ html body main :is(h1,h2){text-wrap:pretty !important}
         const anchor = (g.querySelector('.pod') || g.querySelector('.dot')).getBoundingClientRect(), box = ph.getBoundingClientRect();
         const half = Math.min(125, tip.offsetWidth/2 || 125);
         const x = Math.max(half, Math.min(box.width - half, anchor.left + anchor.width/2 - box.left));
-        tip.style.left = x + 'px'; tip.style.top = (anchor.top - box.top) + 'px'; tip.classList.add('on');
+        const flow = ph.querySelector('.jm-scroll').getBoundingClientRect();
+        tip.style.left = x + 'px'; tip.style.top = (flow.bottom - box.top + 10) + 'px'; tip.classList.add('on');
       }
       ph.querySelectorAll('.st').forEach(g=>{
         g.addEventListener('mouseenter', ()=>show(g));
