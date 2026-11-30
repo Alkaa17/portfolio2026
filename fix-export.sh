@@ -143,7 +143,7 @@ python3 - <<'PY'
 import glob, re
 css = open('a11y.css').read().strip()
 block = '<!-- a11y: see a11y.css / a11y.js -->\n<style>\n' + css + '\n</style>\n<script src="./a11y.js" defer></script>\n<!-- /a11y -->\n'
-for f in ['index.html', 'about.html', 'playground.html', 'poe.html', 'frontier.html', 'ayurveda.html', 'ncci.html']:
+for f in ['index.html', 'about.html', 'playground.html', 'poe.html', 'frontier.html', 'ayurveda.html', 'ncci.html', 'intech.html']:
     s = open(f).read()
     # Update in place when present so styles linked after it (case-study.css) keep their order.
     if '<!-- a11y: ' in s:
