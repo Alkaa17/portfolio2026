@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<title>InTech — B2B Commerce Transformation | Alka Mahapatra</title>
-<meta name="description" content="Product ownership case study: research, a three-phase roadmap and release-one design for an industrial tooling company growing direct digital sales without cutting out its distributors.">
+<title>From phone calls to AI copilots — B2B Commerce | Alka Mahapatra</title>
+<meta name="description" content="Product case study: a phased roadmap that takes industrial buying from phone calls to self-serve and AI-assisted ordering, opening direct sales without undercutting distributors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -538,6 +538,13 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 .label{display:block;font:500 11.5px/1.4 'DM Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dusk);margin:0 0 8px}
 .big{font:600 clamp(28px,3vw,36px)/1 var(--head);color:var(--ink);display:block;margin:0 0 8px}
 .card.need p{font:500 17px/1.5 var(--head);color:var(--ink)}
+/* original site */
+.orig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0 0}
+.orig figure{margin:0}
+.orig img{width:100%;border-radius:14px;border:1px solid var(--line)}
+.orig figcaption{margin-top:10px}
+.orig figcaption b{color:#3B1D2A;font-weight:600}
+@media (max-width:760px){.orig{grid-template-columns:1fr}}
 /* insights */
 .ins{list-style:none;padding:0;margin:24px 0 0;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ins li{margin:0;display:flex;gap:14px;align-items:flex-start}
@@ -585,6 +592,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 @media (max-width:860px){.jobs{grid-template-columns:1fr}}
 /* roadmap */
 .pull{font:500 20px/1.5 var(--head);color:#B03355;margin:28px 0 0}
+.why-phase{margin:12px 0 0;color:var(--ink-soft)}
 .feat img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
 /* journey map */
 .jm{margin:28px 0 0}
@@ -626,8 +634,12 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 .prio td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
 .prio td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
 .prio td:nth-child(2){color:var(--ink-soft)}
+.prio td:nth-child(n+3){white-space:nowrap}
+.prio .when{font:500 12.5px/1.4 'DM Mono',ui-monospace,monospace;color:var(--ink)}
 .call{display:inline-block;white-space:nowrap;font:500 12px/1 'DM Mono',ui-monospace,monospace;padding:6px 9px;border-radius:999px;background:var(--sunk);color:var(--ink-soft)}
 .call.r1{background:#FA4A7B;color:#fff}
+.hard{margin:22px 0 0}
+.hard b{color:#B03355;font-weight:600}
 .metrics{list-style:none;padding:0;margin:20px 0 0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .metrics li{margin:0}
 /* principles + features */
@@ -690,9 +702,9 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 
 <!-- ========== Overview ========== -->
 <section id="overview" class="hero">
-  <span class="kicker">B2B commerce, made self-serve</span>
-  <h1>InTech: growing direct digital sales without cutting out distributors</h1>
-  <p class="lede">InTech makes high-precision tooling for aerospace, automotive, medical and defense manufacturers. Distributors bring in about 95% of its revenue. Leadership wanted self-service buying and a foundation for direct-to-customer sales. I owned the product from research to roadmap to release-one design.</p>
+  <span class="kicker">the future of commerce</span>
+  <h1>Taking industrial B2B buying from phone calls to AI copilots</h1>
+  <p class="lede">Engineers still buy precision tooling the old way: by phone. Meanwhile, how people search and buy is shifting fast toward self-serve, chat and voice. For a tooling manufacturer whose distributors drive ~95% of revenue, I led the product from research to roadmap: fix today’s broken journey, open direct sales without undercutting distributors, and lay the data foundation for AI-assisted buying.</p>
   <dl class="meta cs-details">
     <div class="full"><dt>Company</dt><dd>InTech sells tool holders, collets and adaptors for CNC machines through a distributor network.</dd></div>
     <div><dt>Role</dt><dd>Product owner, product manager &amp; designer</dd></div>
@@ -722,6 +734,10 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <span class="kicker">the challenge</span>
   <h2>Buyers could find a part. They couldn’t buy it with confidence.</h2>
   <p>Every order ended on a phone call. Less technical buyers couldn’t tell whether a part would fit their machine. Even experts who knew exactly what they needed still had to call to confirm fit, price and stock. The loop never closed online.</p>
+  <div class="orig">
+    <figure><button class="zoom" data-zoom><img data-wix="10fad5_09eeb1fdf0c94c57b73d5c2f9b224e54~mv2.png" data-w="1200" alt="Original InTech homepage with separate boxes for part-number search, quick search, guided help, contact details and a saved list around a product category grid"></button><figcaption><b>Original homepage.</b> Part search, quick search, guided help, contact and saved items sit in separate boxes, so buyers stitch them together.</figcaption></figure>
+    <figure><button class="zoom" data-zoom><img data-wix="10fad5_a8f70ccbfec54ca0a5451194dcf54d05~mv2.png" data-w="1200" alt="Original Tool Finder on step 2 of 5, asking for the machine model after the manufacturer"></button><figcaption><b>Original Tool Finder.</b> Every buyer walks the same five steps, from manufacturer to output interface, even when they already know the part.</figcaption></figure>
+  </div>
   <p class="pull">“Help me find the right tooling, confirm it will work and move forward without a sales call.”</p>
   <h3 style="margin-top:36px">Designing for three sides</h3>
   <div class="deck-grid three open-row">
@@ -815,7 +831,8 @@ html body main :is(h1,h2){text-wrap:pretty !important}
     <p class="jm-hint">Hover or tap a stop for details.</p>
     <div id="jmPhases"></div>
   </div>
-  <p class="pull">“The goal isn’t to remove human expertise. It’s to steadily remove the reasons buyers need to call.”</p>
+  <p class="pull">“The goal isn’t to remove human expertise. It’s to close the cracks that push buyers out of the flow, so they move forward with confidence instead of dropping off.”</p>
+  <p class="why-phase">Today the platform keeps throwing buyers out of the journey. Some never call, and some call but never order. A sudden 180-degree redesign would swap one kind of friction for another and make long-time buyers relearn everything. Phasing lets buyers grow into each change step by step, shows us where drop-offs still happen, and builds the data the copilot will need.</p>
 </section>
 
 <!-- ========== Prioritization ========== -->
@@ -824,15 +841,17 @@ html body main :is(h1,h2){text-wrap:pretty !important}
   <h2>What made release one, and what waited</h2>
   <p>I scored each feature on buyer value, business value, data readiness and channel risk.</p>
   <table class="prio">
-    <thead><tr><th>Feature</th><th>Why</th><th>Call</th></tr></thead>
+    <thead><tr><th>Feature</th><th>Why</th><th>Call</th><th>Timeline</th></tr></thead>
     <tbody>
-      <tr><td>Adaptive discovery</td><td>Gives both buyer types a starting point that matches what they know</td><td><span class="call r1">Release 1</span></td></tr>
-      <tr><td>Smart filtering</td><td>Replaces a one-size Tool Finder and cuts steps for experts</td><td><span class="call r1">Release 1</span></td></tr>
-      <tr><td>Specialist handoff</td><td>Keeps people in the loop where stakes are high and keeps distributors in the deal</td><td><span class="call r1">Release 1</span></td></tr>
-      <tr><td>Configuration console</td><td>Needs unified spec and compatibility data first</td><td><span class="call">Phase 2</span></td></tr>
-      <tr><td>AI quotes &amp; ordering</td><td>Data isn’t reliable enough to trust yet, and it raises channel risk</td><td><span class="call">Phase 3</span></td></tr>
+      <tr><td>Adaptive discovery</td><td>Gives both buyer types a starting point that matches what they know</td><td><span class="call r1">Release 1</span></td><td><span class="when">Months 0–6</span></td></tr>
+      <tr><td>Smart filtering</td><td>Replaces a one-size Tool Finder and cuts steps for experts</td><td><span class="call r1">Release 1</span></td><td><span class="when">Months 0–6</span></td></tr>
+      <tr><td>Specialist handoff</td><td>Keeps people in the loop where stakes are high and keeps distributors in the deal</td><td><span class="call r1">Release 1</span></td><td><span class="when">Months 0–6</span></td></tr>
+      <tr><td>Distributor login</td><td>An existing feature, carried into release one. Distributors sign in to see their lower price and live stock counts, while everyone else sees the D2C price and availability, so direct sales never undercut the channel.</td><td><span class="call r1">Release 1</span></td><td><span class="when">Months 0–6</span></td></tr>
+      <tr><td>Configuration console</td><td>A workspace that saves machine setups so buyers never re-enter them, suggests what to add next, and keeps every configuration in one place. Needs unified spec and compatibility data first.</td><td><span class="call">Phase 2</span></td><td><span class="when">Months 6–12</span></td></tr>
+      <tr><td>AI copilot</td><td>A chat and voice assistant that finds, configures, quotes and places orders, the way buying is heading. Needs a year or two of buying data before its answers are trustworthy enough to place orders.</td><td><span class="call">Phase 3</span></td><td><span class="when">Year 2+</span></td></tr>
     </tbody>
   </table>
+  <p class="hard"><b>The hardest call:</b> holding back the AI copilot. It’s the most exciting idea on the roadmap, but it needs a year or two of clean buying data before it can be trusted to place orders without errors. Release one starts collecting that data, so the copilot waits for Phase 3.</p>
   <h3 style="margin-top:40px">How release one is measured</h3>
   <ul class="metrics">
     <li class="card box"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="label">North star</span><p>Share of orders placed self-serve</p></li>
@@ -973,19 +992,19 @@ html body main :is(h1,h2){text-wrap:pretty !important}
       disc:['Discover','Compatible options for the buyer’s machine, in one place.'],
       val:['Validate','Check fit with specs, drawings and CAD before committing.'],
       conf:['Configure','Choose interfaces, adapters and coolant options.'],
-      com:['Commercial check','See price, stock and lead time. Distributors sign in for their own pricing.'],
+      com:['Commercial check','Everyone sees the D2C price and availability. Distributors sign in for their lower price and live stock counts.'],
       sup:['Specialist support','A specialist can join from any step with the buyer’s search and configuration already loaded.'],
       rev:['Review','Confirm the full configuration before ordering.'],
       ord:['Order placed','The loop closes online, without a phone call.'],
-      con:['Configuration console','One hands-on, visual workspace for discovering, validating, configuring and checking price and stock.'],
-      cop:['Engineering copilot','A conversational copilot that finds, validates, configures and quotes in one chat.']
+      con:['Configuration console','A workspace that saves machine setups, suggests what to add next and keeps every configuration in one place.'],
+      cop:['AI copilot','Buyers find, configure, quote and order by chat or voice. Arrives once there’s enough buying data to trust its answers.']
     };
     const st = (k,x,y,lx,ly,anchor,cls) => `<g class="st ${cls||''}" tabindex="0" role="button" data-k="${k}" aria-label="${esc(D[k][0])}: ${esc(D[k][1])}"><circle class="hit" cx="${x}" cy="${y}" r="20"/><circle class="dot" cx="${x}" cy="${y}" r="${cls==='end'?10:7}"/><text x="${lx}" y="${ly}" text-anchor="${anchor||'middle'}">${esc(D[k][0])}</text></g>`;
     const pod = (k,label) => `<g class="st pod-st" tabindex="0" role="button" data-k="${k}" aria-label="${esc(D[k][0])}: ${esc(D[k][1])}"><text class="podl" x="460" y="66" text-anchor="middle">${label}</text><rect class="pod" x="200" y="80" width="520" height="40" rx="20"/><text x="460" y="105" text-anchor="middle">Discover · Validate · Configure · Commercial check</text></g>`;
     const tail = `${st('rev',850,100,850,78)}${st('ord',960,100,975,78,'end','end')}`;
     const line = d => `<path class="ln" d="${d}"/><path class="flow" d="${d}"/>`;
     const P = [
-      { tag:'Phase 1 · Now', name:'Connect.', text:'Two entry points merge into one journey, with a specialist one step away at every stage. This is release one.', h:250,
+      { tag:'Phase 1 · Months 0–6', name:'Connect.', text:'Two entry points merge into one journey, with a specialist one step away at every stage. This is release one.', h:250,
         svg:`<text class="who" x="0" y="64">Power user</text><text class="who" x="0" y="144">Light user</text>
         ${line('M100,60 H190 C250,60 250,100 300,100 H960')}${line('M100,140 H190 C250,140 250,100 300,100')}
         <path class="sp" d="M360,108 V200 M480,108 V200 M600,108 V200 M720,108 V200 M360,200 H785 C830,200 850,170 850,108"/>
@@ -993,10 +1012,10 @@ html body main :is(h1,h2){text-wrap:pretty !important}
         ${st('part',190,60,190,38)}${st('filt',190,140,190,170)}
         ${st('disc',360,100,360,78)}${st('val',480,100,480,78)}${st('conf',600,100,600,78)}${st('com',720,100,720,78)}
         ${st('sup',785,200,785,230,'middle','sup')}${tail}` },
-      { tag:'Phase 2 · Next', name:'Assist.', text:'Search becomes a hands-on configuration console, so buyers validate technical fit themselves.', h:140,
+      { tag:'Phase 2 · Months 6–12', name:'Assist.', text:'A configuration console that remembers each buyer’s machines and suggests what to add next.', h:140,
         svg:`<text class="who" x="0" y="104">Both buyers</text>${line('M120,100 H960')}${pod('con','Configuration console · hands-on &amp; visual')}${tail}` },
-      { tag:'Phase 3 · Later', name:'Orchestrate.', text:'An engineering copilot runs the same journey as a conversation, from need to quote to order.', h:140,
-        svg:`<text class="who" x="0" y="104">Both buyers</text>${line('M120,100 H960')}${pod('cop','Engineering copilot · conversational')}${tail}` }
+      { tag:'Phase 3 · Year 2+', name:'Orchestrate.', text:'An AI copilot runs the same journey by chat or voice, from need to order, once there’s enough data to trust it.', h:140,
+        svg:`<text class="who" x="0" y="104">Both buyers</text>${line('M120,100 H960')}${pod('cop','AI copilot · chat &amp; voice')}${tail}` }
     ];
     host.innerHTML = P.map(p=>`<div class="ph"><p class="ph-h"><span class="label">${p.tag}</span><b>${p.name}</b> ${p.text}</p><div class="jm-scroll"><svg viewBox="0 0 1000 ${p.h}" role="group" aria-label="${p.tag} journey">${p.svg}</svg></div><div class="tip" role="tooltip"></div></div>`).join('');
     const phs = [...host.querySelectorAll('.ph')];
