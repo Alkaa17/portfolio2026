@@ -672,10 +672,22 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 .prio.jt td:last-child{white-space:normal}
 .prio.jt .ans-f{font:600 15px/1.35 var(--head);color:#B03355}
 @media (max-width:760px){.prio.jt{table-layout:auto}}
+.prio.mt{table-layout:fixed}
+.prio.mt th:nth-child(1){width:19%}
+.prio.mt th:nth-child(2){width:20%}
+.prio.mt th:nth-child(3){width:39%}
+.prio.mt th:nth-child(4){width:22%}
+.prio.mt td{white-space:normal;text-wrap:balance}
 .prio.mt td:nth-child(2){color:var(--ink-soft)}
+@media (max-width:760px){.prio.mt{table-layout:auto}}
 .prio.mt td:nth-child(3){white-space:normal;color:var(--ink)}
 .prio.mt td:nth-child(4){white-space:normal;color:var(--ink-soft)}
 #metrics .core{margin-bottom:8px}
+.prio.mt .m{display:flex;gap:6px;align-items:baseline}
+.prio.mt .m + .m{margin-top:12px}
+.prio.mt .mn{display:block;color:var(--ink);font-weight:500}
+.prio.mt .mw{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.prio.mt .up{flex:none;color:#2D8453;font-weight:700}
 .prio.pt td:first-child{white-space:normal;width:20%}
 .prio.pt td:nth-child(2){width:36%;color:var(--ink);font:500 15.5px/1.5 var(--head)}
 .prio.pt td:nth-child(3){white-space:normal;color:var(--ink-soft)}
@@ -913,16 +925,16 @@ html body main :is(h1,h2){text-wrap:pretty !important}
 <!-- ========== Measuring success ========== -->
 <section id="metrics">
   <span class="kicker">measuring success</span>
-  <h2>One north star, a few metrics per feature, and guardrails</h2>
-  <p>Before design started, I tied every release-one feature to the goal it serves and two metrics that would prove it works. Guardrails watch for side effects, especially on the distributor channel.</p>
-  <div class="core"><span class="label">North star</span><p>Share of orders placed online without a phone call</p></div>
+  <h2>How we’ll know release one is working</h2>
+  <p>We set one North Star metric for the whole release. Each feature then got two success metrics to show it’s working, and one guardrail metric to catch side effects.</p>
+  <div class="core"><span class="label">North Star metric</span><p>Online conversion rate: the percentage of buyers who complete a purchase on the site</p></div>
   <table class="prio mt">
-    <thead><tr><th>Feature</th><th>Goal</th><th>Primary metrics</th><th>Guardrail</th></tr></thead>
+    <thead><tr><th>Feature</th><th>Goal</th><th>Success metrics · what they tell us</th><th>Guardrail metric · what it protects</th></tr></thead>
     <tbody>
-      <tr><td>Adaptive discovery</td><td>Every buyer finds a starting point</td><td>Entry-to-product-page rate<br>Time to first relevant result</td><td>Homepage bounce rate</td></tr>
-      <tr><td>Smart filtering</td><td>Confirm fit without help</td><td>Time to a validated cart<br>Filter-to-cart conversion</td><td>Wrong-part returns</td></tr>
-      <tr><td>Specialist handoff</td><td>Get help without starting over</td><td>Specialist calls per order<br>Handoff-to-order rate</td><td>Specialist time per session</td></tr>
-      <tr><td>Distributor login <span class="ex">existing</span></td><td>Grow direct without hurting the channel</td><td>Online orders by distributors<br>Distributor sign-ins</td><td>Distributor revenue holds steady</td></tr>
+      <tr><td>Adaptive discovery</td><td>Every buyer finds a starting point</td><td><span class="m"><span class="up" aria-hidden="true">↑</span><span><span class="mn">Visit-to-product-page rate</span><span class="mw">Buyers reach a relevant part instead of getting lost.</span></span></span><span class="m"><span class="up" aria-hidden="true">↑</span><span><span class="mn">Guided-search completion rate</span><span class="mw">Newcomers finish the guided path instead of quitting midway.</span></span></span></td><td><span class="mn">Entry-page bounce rate must not rise</span><span class="mw">More ways in shouldn’t confuse people into leaving.</span></td></tr>
+      <tr><td>Smart filtering</td><td>Confirm fit without help</td><td><span class="m"><span class="up" aria-hidden="true">↑</span><span><span class="mn">Add-to-cart rate</span><span class="mw">Buyers trust the fit enough to commit.</span></span></span><span class="m"><span class="up" aria-hidden="true">↑</span><span><span class="mn">Cart-to-checkout conversion rate</span><span class="mw">Clear price and stock carry them through to purchase.</span></span></span></td><td><span class="mn">Wrong-part return rate must not rise</span><span class="mw">Faster buying must not mean buying the wrong part.</span></td></tr>
+      <tr><td>Specialist handoff</td><td>Get help without starting over</td><td><span class="m"><span class="up" aria-hidden="true">↑</span><span><span class="mn">Handoff-to-order conversion rate</span><span class="mw">Help turns into a sale instead of a dead end.</span></span></span><span class="m"><span class="up" aria-hidden="true">↑</span><span><span class="mn">Resolved-in-one-session rate</span><span class="mw">Buyers don’t have to repeat themselves or call back.</span></span></span></td><td><span class="mn">Specialist time per session must not rise</span><span class="mw">Handoffs stay efficient as volume grows.</span></td></tr>
+      <tr><td>Distributor login <span class="ex">existing</span></td><td>Grow direct without hurting the channel</td><td><span class="m"><span class="up" aria-hidden="true">↑</span><span><span class="mn">Share of distributor orders placed online</span><span class="mw">Distributors are moving their buying online.</span></span></span><span class="m"><span class="up" aria-hidden="true">↑</span><span><span class="mn">Monthly distributor login rate</span><span class="mw">Distributors find the portal worth coming back to.</span></span></span></td><td><span class="mn">Distributor revenue must hold or grow</span><span class="mw">Direct sales grow alongside the channel, not at its expense.</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -1007,7 +1019,7 @@ html body main :is(h1,h2){text-wrap:pretty !important}
     <li><span class="cs-n">01</span><p><b>Distributor usability round</b> on the signed-in flow: their pricing, live stock and ordering.</p></li>
     <li><span class="cs-n">02</span><p><b>Unmoderated test</b> of the new entry points with first-time buyers.</p></li>
     <li><span class="cs-n">03</span><p><b>Pilot</b> with a handful of distributors and direct buyers on live data.</p></li>
-    <li><span class="cs-n">04</span><p><b>Staged rollout</b>, running new discovery beside the old Tool Finder and comparing them on the north star and guardrails.</p></li>
+    <li><span class="cs-n">04</span><p><b>Staged rollout</b>, running new discovery beside the old Tool Finder and comparing them on conversion rate and the guardrail metrics.</p></li>
   </ol>
 </section>
 
