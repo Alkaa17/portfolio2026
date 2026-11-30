@@ -34,11 +34,6 @@
     '.sc-link[aria-current="page"]{color:var(--pink-700,#B03355);background:var(--pink-100,#FFE3EA)}' +
     '.sc-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;height:20px;padding:0 10px;margin-left:10px;border-radius:999px;border:2px solid var(--brand,#FA4A7B);background:var(--brand,#FA4A7B);color:#fff;font:600 13px/1 var(--font-display,sans-serif);letter-spacing:.01em;cursor:pointer;transition:transform 220ms ' + EASE + ',background 140ms}' +
     '.sc-cta:hover{background:var(--pink-600,#D6085D);border-color:var(--pink-600,#D6085D);color:#fff;transform:translateY(-2px)}.sc-cta:active{transform:translate(2px,2px) scale(.97)}' +
-    '.sc-fab{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:900;display:grid;place-items:center;width:56px;height:56px;padding:0;border-radius:50%;border:0;background:var(--pink-100,#FFE3EA);color:var(--pink-700,#B03355);box-shadow:0 0 0 1px rgba(176,51,85,.12),0 10px 24px -10px rgba(59,29,42,.35);cursor:pointer;transition:transform 220ms ' + EASE + ',box-shadow 220ms ' + EASE + ',background 140ms,border-color 140ms}' +
-    '.sc-fab svg{width:26px;height:26px}' +
-    '.sc-fab:hover{background:var(--pink-200,#FCC6D3);transform:translateY(-2px);box-shadow:0 0 0 1px rgba(176,51,85,.18),0 14px 28px -10px rgba(59,29,42,.4)}.sc-fab:active{transform:scale(.94)}' +
-    '@media (max-width:767px){.sc-fab{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:50px;height:50px}.sc-fab svg{width:24px;height:24px}}' +
-    '@media print{.sc-fab{display:none}}' +
     
     '.sc-scrim{position:fixed;inset:0;background:rgba(59,29,42,.35);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:1000;padding:24px}' +
     '.sc-dialog{position:relative;width:100%;max-width:760px;background:var(--cream,#FFFCF5);border-radius:36px;border:2px solid var(--ink-900,#3B1D2A);box-shadow:6px 6px 0 var(--pink-500,#FA4A7B);padding:32px}' +
@@ -87,13 +82,6 @@
         '<button type="button" class="sc-burger" aria-label="Open menu" aria-expanded="false"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>';
       this.addEventListener('click', this.onClick.bind(this));
       window.AMOpenChat = this.openChat.bind(this);
-      if (!isHome() && !document.querySelector('.sc-fab')) {
-        var fab = document.createElement('button');
-        fab.type = 'button'; fab.className = 'sc-fab'; fab.setAttribute('aria-label', 'let\u2019s chat'); fab.title = 'let\u2019s chat';
-        fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>';
-        fab.addEventListener('click', this.openChat.bind(this));
-        document.body.appendChild(fab); this._fab = fab;
-      }
       var hdr = this, burger = this.querySelector('.sc-burger');
       this.setMenu = function (open) { hdr.classList.toggle('sc-open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
       burger.addEventListener('click', function () { hdr.setMenu(!hdr.classList.contains('sc-open')); });
@@ -114,7 +102,7 @@
         setH(); window.addEventListener('load', setH);
       }
     }
-    disconnectedCallback() { if (this._mq) mq.removeEventListener('change', this._mq); this.closeChat(); if (this._fab) { this._fab.remove(); this._fab = null; } }
+    disconnectedCallback() { if (this._mq) mq.removeEventListener('change', this._mq); this.closeChat(); }
     paint() {
       if (!this._built) return;
       var a = this.active, m = mq.matches;
@@ -153,7 +141,7 @@
       if (!this._dlg) return;
       this._dlg.remove(); this._dlg = null;
       document.removeEventListener('keydown', this._esc);
-      var r = this._ret || this._fab; this._ret = null; if (r && r.focus) r.focus();
+      var r = this._ret; this._ret = null; if (r && r.focus) r.focus();
     }
   }
 
