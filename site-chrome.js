@@ -4,7 +4,7 @@
   // Role pages (built by build-roles.mjs) carry <meta name="am-role">. The role is kept for the tab
   // so case studies link "work" and "about me" back to that role's pages; the main home/about clear it.
   // resume: that role's PDF in assets/ (null = use the main resume). Bump ?v= when replacing a PDF so browsers fetch the new one.
-  var ROLES = { ecommerce: { resume: null } };
+  var ROLES = { ecommerce: { resume: '/assets/Alka-Mahapatra-Resume-ecommerce.pdf?v=2026-12-04' } };
   var role = (function () {
     try {
       var m = document.querySelector('meta[name="am-role"]');
