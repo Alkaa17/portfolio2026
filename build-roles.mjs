@@ -41,6 +41,7 @@ const ROLES = [
       ["desc: 'As product owner and designer, I turned 21 interviews", "desc: 'As UX designer and product owner, I turned 21 interviews", 1]
     ],
     aboutH1: 'UX/CX Designer',
+    hideJourney: true,
     // About bio: one intro line, then bullet points (HTML allowed, <strong> for emphasis)
     aboutIntro: 'I’m a <strong>UX designer</strong> with <strong>5+ years</strong> in e-commerce and digital products.',
     aboutPoints: [
@@ -106,6 +107,8 @@ for (const r of ROLES) {
   t(ABOUT_H1, `>${r.aboutH1}</span></h1>`, 1);
   t(ABOUT_BIO, `<div class="am-bio"><p>${r.aboutIntro}</p><ul>${r.aboutPoints.map(p => `<li>${p}</li>`).join('')}</ul></div>`, 1);
   t('.am-bio strong{', '.am-bio p{margin:0 0 10px}.am-bio ul{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}.am-bio li::marker{color:var(--brand)}\n.am-bio strong{', 1);
+  // Drop the "my journey" education & experience timeline
+  if (r.hideJourney) t(/\n *<section aria-labelledby="jr-h"[\s\S]*?\n    <\/section>\n/g, '\n', 1);
   for (const [from, to, n] of r.aboutSwaps || []) t(from, to, n);
   writeFileSync(`aboutme-${r.slug}.html`, a);
 
