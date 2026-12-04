@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<title>Alka Mahapatra · UX/CX Designer</title>
+<meta name="robots" content="noindex">
+<meta name="am-role" content="ecommerce">
+<meta name="color-scheme" content="light">
+<meta name="view-transition" content="same-origin">
+<!-- perf:preload -->
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preload" as="script" href="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous">
+<link rel="preload" as="script" href="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous">
+<link rel="preload" as="image" href="./assets/alka-walk-1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/ds/logo-script.png">
+<link rel="preload" as="font" type="font/woff2" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/fonts/Fredoka-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/fonts/Figtree-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/fonts/Pacifico-400.woff2" crossorigin>
+<style>html,body{background:#FFFCF5;color-scheme:light}@view-transition{navigation:auto}</style>
+<meta name="ext-resource-dependency" content="./assets/ds/cat-graduate-sm.png" data-resource-id="r0">
+<meta name="ext-resource-dependency" content="./assets/ds/cat-detective-sm.png" data-resource-id="r1">
+<meta name="ext-resource-dependency" content="./assets/ds/cat-artist-sm.png" data-resource-id="r2">
+<meta name="ext-resource-dependency" content="./assets/ds/cat-coffee-sm.png" data-resource-id="r3">
+<meta name="ext-resource-dependency" content="./assets/covers/thryve-pitch2win.png" data-resource-id="r4">
+<meta name="ext-resource-dependency" content="./assets/covers/poe-cover.webp" data-resource-id="r5">
+<meta name="ext-resource-dependency" content="./assets/frontier-plane.png" data-resource-id="r7">
+<meta name="ext-resource-dependency" content="./assets/alka-walk-1.webp" data-resource-id="r8">
+<meta name="ext-resource-dependency" content="./assets/alka-walk-2.webp" data-resource-id="r9">
+<meta name="ext-resource-dependency" content="./assets/icons/milkis.png" data-resource-id="r10">
+<meta name="ext-resource-dependency" content="./assets/icons/figma.png" data-resource-id="r11">
+<meta name="ext-resource-dependency" content="./assets/icons/chatgpt.png" data-resource-id="r12">
+<meta name="ext-resource-dependency" content="./assets/icons/shopify.png" data-resource-id="r13">
+<meta name="ext-resource-dependency" content="./assets/icons/claude.png" data-resource-id="r14">
+<meta name="ext-resource-dependency" content="./assets/icons/twix.png" data-resource-id="r15">
+<meta name="ext-resource-dependency" content="./assets/icons/pigcasso.png" data-resource-id="r16">
+<meta name="ext-resource-dependency" content="./assets/icons/illustrator.png" data-resource-id="r17">
+<meta name="ext-resource-dependency" content="./assets/icons/photoshop.png" data-resource-id="r18">
+<meta name="ext-resource-dependency" content="./assets/icons/toast.png" data-resource-id="r19">
+<meta name="ext-resource-dependency" content="./assets/icons/accessibility.png" data-resource-id="r20">
+<meta name="ext-resource-dependency" content="./assets/icons/michigan.png" data-resource-id="r21">
+<meta name="ext-resource-dependency" content="./assets/ds/logo-script.png" data-resource-id="r22">
+<meta name="ext-resource-dependency" content=".image-slots.state.json" data-resource-id="r24">
+<script>window.__res=function(p){var m=document.querySelector('meta[name="ext-resource-dependency"][content="'+p+'"]');var r=window.__resources;return (m&&r&&r[m.getAttribute('data-resource-id')])||(p==='.image-slots.state.json'?'.image-slots.home.json':p);};</script>
+<style>x-dc{display:none!important}</style><script src="./support.js" defer></script>
+<template id="__bundler_thumbnail" data-bg-color="#FFE3EA"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#FFE3EA"/><text x="50" y="64" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="44" fill="#FA4A7B">am</text><path d="M78 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FA4A7B"/></svg></template>
+<script src="/clarity.js" async></script>
+<!-- a11y: see a11y.css / a11y.js -->
+<style>
+/* Accessibility overrides (WCAG 2.1 AA contrast). fix-export.sh inlines this into every
+   page's <head>, so it survives a fresh Claude Design export. Rules are prefixed with
+   `html body` to outrank the exported !important styles they replace. */
+
+/* pink-600 text on the pale pink chip is 4.3:1; pink-700 is 5.0:1 */
+html body .toggle button[aria-selected="true"],
+html body .dec-tabs button[aria-selected="true"],
+html body .dec-tabs button[aria-selected="true"] span,
+html body .tab[aria-selected="true"],
+html body .tag.bad,
+html body .pdrop,
+html body .stops a.active[aria-current]{color:#B03355}
+
+/* Frontier: darker granite green, orange feature labels, and the booking-UI mockups */
+:root:has(#psychViz){--granite:#43754A}
+html body .fnum{color:#AC5F0C}
+html body .fr-legs small,html body .fr-dl{color:#707070}
+html body .fr-chip{background:#707070}
+html body .rd-low{color:#2D8453}
+html body .rd-pb[style*="--p:#2fae74"]{--p:#268F5F!important}
+html body .rd-pb[data-c="1"].picked{background:#46805B;border-color:#46805B}
+html body .rd-card[style*="--t:#4cb37a"]{--t:#378359!important}
+html body .rd-big[style*="#12b26b"]{background:#0E8651!important}
+html body .rd-big[style*="#2f8a57"]{background:#2D8453!important}
+
+/* Ayurveda: steps not in focus were dimmed to 40%, which drops body text to ~2:1 */
+html body .orig .callout:not(.on){opacity:.8}
+
+/* About: the "see how it works" hint peaked at 55% opacity. The page's own flowerHint
+   keyframes come later in the document, so swap in a renamed copy instead of redefining it. */
+html body span[style*="flowerHint"]{animation-name:a11yFlowerHint!important}
+@keyframes a11yFlowerHint{0%{opacity:0}5%,95%{opacity:.9}100%{opacity:0;visibility:hidden}}
+
+/* Visually hidden, still read by screen readers */
+.a11y-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+<script src="./a11y.js" defer></script>
+<!-- /a11y -->
+</head>
+<body>
+<!-- hero-shell: static copy of the header + hero, painted before React boots. fix-export.sh inserts this after <body>; it removes itself once the real hero has rendered. -->
+<style>
+@font-face{font-family:"Fredoka";font-weight:400 700;font-display:swap;src:url("_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/fonts/Fredoka-400.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-weight:400 700;font-display:swap;src:url("_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/fonts/Figtree-400.woff2") format("woff2")}
+@font-face{font-family:"Pacifico";font-weight:400;font-display:swap;src:url("_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/fonts/Pacifico-400.woff2") format("woff2")}
+body{margin:0}
+#hero-shell{position:absolute;top:0;left:0;right:0;z-index:40;background:#FFFCF5;color:#3B1D2A;font-family:"Figtree","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;pointer-events:none}
+.hs-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 32px;border-bottom:2px solid #FFE3EA;background:#FFFCF5}
+.hs-nav img{height:86px;width:auto;display:block}
+.hs-links{display:flex;align-items:center;gap:6px}
+.hs-links span{padding:12px 21px;font:500 20px/1 "Fredoka",system-ui,sans-serif;color:#5E3847;white-space:nowrap}@media (min-width:900px) and (max-width:1099px){.hs-links{gap:0}.hs-links span{padding:12px 13px}.hs-links b{margin-left:6px}}@media (min-width:768px) and (max-width:899px){.hs-nav{padding:12px 16px}.hs-nav img{height:56px}.hs-links{display:none}.hs-burger{display:block}}
+.hs-links b{display:inline-flex;align-items:center;height:26px;padding:0 13px;margin-left:10px;border-radius:999px;background:#FA4A7B;color:#fff;font:600 17px/1 "Fredoka",system-ui,sans-serif;box-sizing:border-box;border:2px solid #FA4A7B}
+.hs-burger{display:none;padding:10px;width:44px;height:44px;border-radius:999px;border:2px solid #FCC6D3;background:#fff;box-sizing:border-box}
+.hs-hero{position:relative;height:calc(100vh - 120px);min-height:560px;overflow:hidden}
+.hs-check{position:absolute;inset:0;background:repeating-conic-gradient(#FFE3EA 0 25%,#FFFCF5 0 50%) 0 0/64px 64px;opacity:.5}
+.hs-pad{position:relative;height:100%;display:flex;align-items:center;padding:4px clamp(20px,5vw,56px) 36px;box-sizing:border-box}
+.hs-row{max-width:1120px;margin:0 auto;width:100%;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;column-gap:56px;row-gap:28px}
+.hs-copy{flex:0 1 auto;width:max-content;max-width:min(640px,100%);min-width:0;display:flex;flex-direction:column;gap:18px;position:relative;isolation:isolate}
+.hs-glow{position:absolute;inset:-22% -12%;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.76) 0%,rgba(255,255,255,.68) 55%,rgba(255,255,255,0) 100%)}
+.hs-copy h1{margin:0;font:600 clamp(27px,3.4vw,48px)/1.15 "Fredoka","Nunito",system-ui,sans-serif;letter-spacing:-0.01em}
+.hs-copy h1 span{display:block}.hs-copy h1 em{font:400 1.1em/1 "Pacifico","Brush Script MT",cursive;color:#FA4A7B}
+.hero-creds{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:nowrap;gap:14px 24px}.hero-creds li{display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0}@media (max-width:600px){.hero-creds{flex-wrap:wrap}}.cred-seal{width:44px;height:auto;flex:none;filter:drop-shadow(0 2px 2px rgba(59,29,42,.18))}.hero-creds li>span{display:flex;flex-direction:column;gap:3px;min-width:0;text-wrap:balance}.hero-creds b{font:700 18px/1.15 "Fredoka","Nunito",system-ui,sans-serif;color:#3B1D2A}.hero-creds small{font:600 13px/1.2 "Figtree","Helvetica Neue",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8A5A6B}.hero-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:34em;font-size:clamp(17px,1.5vw,19px);line-height:1.45;color:#5E3847}.hero-points li{position:relative;padding-left:32px;text-wrap:pretty}.hero-points li::before{content:"";position:absolute;left:0;top:.18em;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23FA4A7B'/%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}.hs-copy p{margin:0;font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:#5E3847;max-width:34em;text-wrap:pretty}.hs-ctas{display:inline-grid;grid-template-columns:auto auto;gap:14px;margin-top:6px;align-self:flex-start}.hs-ctas>*{justify-content:center}.hs-ctas>.hs-cta{padding-left:38px;padding-right:38px}.hs-ctas>.hs-cta2{min-width:224px;padding-left:28px;padding-right:28px}@media (max-width:480px){.hs-ctas{display:grid;grid-template-columns:1fr;align-self:stretch}}.hs-cta2{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;border:2px solid #FCC6D3;background:#fff;color:#B03355;font:600 18px/1 "Fredoka",system-ui,sans-serif;box-sizing:border-box;white-space:nowrap}.hs-cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:2px solid #FA4A7B;background:#FA4A7B;color:#fff;font:600 18px/1 "Fredoka",system-ui,sans-serif;box-sizing:border-box;white-space:nowrap}
+.hs-figwrap{flex:0 1 auto;display:flex;justify-content:center;padding:8px 24px}
+.hs-fig{position:relative;width:clamp(220px,26.4vw,396px);aspect-ratio:1080/1350}
+.hs-star{position:absolute;left:48%;top:42%;width:145%;aspect-ratio:5/4;transform:translate(-50%,-50%) rotate(12deg);background:#FFF184;opacity:.9;clip-path:polygon(50.0% 0.0%,53.8% 39.7%,75.7% 19.4%,59.5% 44.5%,96.3% 41.8%,60.8% 51.9%,81.2% 68.0%,57.1% 58.4%,67.1% 97.0%,50.0% 61.0%,35.6% 89.5%,42.9% 58.4%,10.2% 73.0%,39.2% 51.9%,12.6% 43.4%,40.5% 44.5%,21.7% 16.3%,46.2% 39.7%)}
+.hs-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hs-burger svg{display:block;width:20px;height:20px}
+.hs-fig svg{position:absolute;left:55%;top:11%;width:8%;height:auto;transform:rotate(-14deg);z-index:2;filter:drop-shadow(0 2px 3px rgba(59,29,42,.18))}
+@media (min-width:768px){.hs-copy{max-width:min(680px,100%)}.hs-copy h1{font-size:clamp(22px,2.95vw,38px);white-space:nowrap}}
+@media (max-width:767px){
+.hs-nav{padding:12px 16px}.hs-nav img{height:56px;max-width:calc(100vw - 96px);object-fit:contain}
+.hs-links{display:none}.hs-burger{display:block}
+.hs-hero{height:auto}.hs-pad{padding-top:40px}.hs-row{flex-wrap:wrap}.hs-fig{width:min(81.4vw,330px)}
+}
+</style>
+<div id="hero-shell" aria-hidden="true">
+  <div class="hs-nav"><img src="./assets/ds/logo-script.png" alt=""><div class="hs-links"><span>work</span><span>about me</span><span>linkedin</span><span>playground</span><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="margin-right:7px"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>resume</b></div><i class="hs-burger"><svg viewBox="0 0 24 24" fill="none" stroke="#B03355" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></i></div>
+  <div class="hs-hero"><div class="hs-check"></div><div class="hs-pad"><div class="hs-row">
+    <div class="hs-copy"><div class="hs-glow"></div><h1><span>UX/CX designer for e-commerce brands.</span><span>Hand me a funnel, <em>I’ll fix the leaks.</em></span></h1><ul class="hero-points"><li>5 years designing digital products end to end, from first click to checkout</li><li>Industries: beauty & wellness e-commerce, travel booking, B2B industrial buying, fashion retail, food & hospitality</li><li>Finding where shoppers drop off with A/B tests, heatmaps and session recordings</li><li>Redesigning landing pages, checkout and app flows so people buy with confidence</li><li>Lifted web conversion 10.6% and app conversion 50% (~$100K impact)</li></ul><div class="hs-ctas"><b class="hs-cta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2.5c-.6.8-.6 1.7 0 2.5M12 2.5c-.6.8-.6 1.7 0 2.5"/></svg>grab a virtual coffee</b><b class="hs-cta2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>copy email</b></div><ul class="hero-creds" aria-label="Education"><li><svg class="cred-seal" viewBox="0 0 40 50" aria-hidden="true"><path d="M11 28 L6 48 L12.5 44.5 L16 50 L20 33Z" fill="#FFCB05"/><path d="M29 28 L34 48 L27.5 44.5 L24 50 L20 33Z" fill="#FFCB05"/><path d="M20.0 1.0 L22.7 3.6 L26.2 2.1 L27.8 5.5 L31.6 5.2 L32.0 9.0 L35.6 10.0 L34.7 13.7 L37.7 15.9 L35.6 19.0 L37.7 22.1 L34.7 24.3 L35.6 28.0 L32.0 29.0 L31.6 32.8 L27.8 32.5 L26.2 35.9 L22.7 34.4 L20.0 37.0 L17.3 34.4 L13.8 35.9 L12.2 32.5 L8.4 32.8 L8.0 29.0 L4.4 28.0 L5.3 24.3 L2.3 22.1 L4.4 19.0 L2.3 15.9 L5.3 13.7 L4.4 10.0 L8.0 9.0 L8.4 5.2 L12.2 5.5 L13.8 2.1 L17.3 3.6Z" fill="#00274C"/><circle cx="20" cy="19" r="11.5" fill="none" stroke="#FFCB05" stroke-width="1.3"/><path d="M13.00 14.00 L17.14 14.00 L20.00 17.93 L22.86 14.00 L27.00 14.00 L27.00 16.81 L25.93 16.81 L25.93 21.19 L27.00 21.19 L27.00 24.00 L21.73 24.00 L21.73 21.19 L22.86 21.19 L22.86 18.34 L20.00 22.25 L17.14 18.34 L17.14 21.19 L18.27 21.19 L18.27 24.00 L13.00 24.00 L13.00 21.19 L14.07 21.19 L14.07 16.81 L13.00 16.81Z" fill="#FFCB05"/></svg><span><b>University of Michigan</b><small>Master of Information Science</small></span></li><li><svg class="cred-seal" viewBox="0 0 40 50" aria-hidden="true"><path d="M11 28 L6 48 L12.5 44.5 L16 50 L20 33Z" fill="#1A1A1A"/><path d="M29 28 L34 48 L27.5 44.5 L24 50 L20 33Z" fill="#1A1A1A"/><path d="M20.0 1.0 L22.7 3.6 L26.2 2.1 L27.8 5.5 L31.6 5.2 L32.0 9.0 L35.6 10.0 L34.7 13.7 L37.7 15.9 L35.6 19.0 L37.7 22.1 L34.7 24.3 L35.6 28.0 L32.0 29.0 L31.6 32.8 L27.8 32.5 L26.2 35.9 L22.7 34.4 L20.0 37.0 L17.3 34.4 L13.8 35.9 L12.2 32.5 L8.4 32.8 L8.0 29.0 L4.4 28.0 L5.3 24.3 L2.3 22.1 L4.4 19.0 L2.3 15.9 L5.3 13.7 L4.4 10.0 L8.0 9.0 L8.4 5.2 L12.2 5.5 L13.8 2.1 L17.3 3.6Z" fill="#fff" stroke="#BDBDBD" stroke-width="1"/><circle cx="20" cy="19" r="11.5" fill="none" stroke="#8C8C8C" stroke-width="1"/><image href="./assets/icons/nift.png" x="9.5" y="9.15" width="21" height="19.7"/></svg><span><b>NIFT Delhi</b><small>Bachelor of Design</small></span></li></ul></div>
+    <div class="hs-figwrap"><div class="hs-fig"><div class="hs-star"></div><img src="./assets/alka-walk-1.webp" alt="" fetchpriority="high"><svg viewBox="48 77 36 36" fill="none"><circle cx="66" cy="86" r="9" fill="#FF5C9A"/><circle cx="57" cy="93" r="8.5" fill="#FF5C9A"/><circle cx="75" cy="93" r="8.5" fill="#FF5C9A"/><circle cx="60" cy="103" r="8" fill="#F2357F"/><circle cx="72" cy="103" r="8" fill="#F2357F"/><circle cx="66" cy="96" r="6" fill="#FFF4D6"/></svg></div></div>
+  </div></div></div>
+</div>
+<script>
+(function () {
+  // Hand over once React has rendered the real header + hero (and their images have loaded,
+  // or had 3s to try). Until then the shell stays, so a slow network never shows a blank page.
+  var shell = document.getElementById('hero-shell'), seen = 0;
+  function swap() {
+    var walk = document.querySelector('#dc-root img.am-walk-1'), nav = document.querySelector('#dc-root .sc-nav img');
+    if (walk && nav && !seen) seen = Date.now();
+    if (seen && ((walk.complete && nav.complete) || Date.now() - seen > 3000)) { shell.remove(); return; }
+    requestAnimationFrame(swap);
+  }
+  requestAnimationFrame(swap);
+})();
+</script>
+<!-- /hero-shell -->
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/fonts.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/colors.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/typography.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/spacing.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/effects.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/patterns.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/styles.css"></link>
+<script src="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<script src="./transition.js"></script>
+<style>
+html{scroll-behavior:smooth}html,body{overflow-x:clip;max-width:100%}
+body{margin:0;background:var(--cream);color:var(--ink-900);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+a,button,[role=button],[role=tab]{cursor:pointer}
+a{color:var(--pink-700)}
+.hero-ctas{display:inline-grid;grid-template-columns:auto auto;gap:14px;margin-top:6px;align-self:flex-start}.hero-ctas>*{justify-content:center}.hero-ctas>.hero-cta{padding-left:38px;padding-right:38px}.hero-ctas>.hero-cta2{min-width:224px;padding-left:28px;padding-right:28px}@media (max-width:480px){.hero-ctas{display:grid;grid-template-columns:1fr;align-self:stretch}}.hero-cta2{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--pink-200);background:#fff;color:var(--pink-700);font:600 18px/1 "Fredoka",system-ui,sans-serif;box-sizing:border-box;white-space:nowrap;cursor:pointer;transition:transform 220ms cubic-bezier(.34,1.56,.64,1),border-color 140ms}.hero-cta2:hover{border-color:var(--pink-700);transform:translateY(-2px)}.hero-cta2:active{transform:translate(2px,2px) scale(.97)}.hero-cta2:focus-visible{outline:3px solid var(--ink-900);outline-offset:3px}
+.hero-creds{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:nowrap;gap:14px 24px}.hero-creds li{display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0}@media (max-width:600px){.hero-creds{flex-wrap:wrap}}.cred-seal{width:44px;height:auto;flex:none;filter:drop-shadow(0 2px 2px rgba(59,29,42,.18))}.hero-creds li>span{display:flex;flex-direction:column;gap:3px;min-width:0;text-wrap:balance}.hero-creds b{font:700 18px/1.15 "Fredoka","Nunito",system-ui,sans-serif;color:#3B1D2A}.hero-creds small{font:600 13px/1.2 "Figtree","Helvetica Neue",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8A5A6B}.hero-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:34em;font-size:clamp(17px,1.5vw,19px);line-height:1.45;color:#5E3847}.hero-points li{position:relative;padding-left:32px;text-wrap:pretty}.hero-points li::before{content:"";position:absolute;left:0;top:.18em;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23FA4A7B'/%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}.hero-cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--brand);background:var(--brand);color:#fff;font:600 18px/1 "Fredoka",system-ui,sans-serif;box-sizing:border-box;white-space:nowrap;cursor:pointer;transition:transform 220ms cubic-bezier(.34,1.56,.64,1),background 140ms,border-color 140ms}.hero-cta:hover{background:var(--pink-600);border-color:var(--pink-600);transform:translateY(-2px)}.hero-cta:active{transform:translate(2px,2px) scale(.97)}.hero-cta:focus-visible{outline:3px solid var(--ink-900);outline-offset:3px}
+a:hover{color:var(--pink-600)}
+*:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+nav img{height:86px !important}
+nav > div > a{font-size:20px !important;padding:12px 21px !important}
+nav > div > button{height:47px !important;padding:0 21px !important;font-size:17px !important}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}html{scroll-behavior:auto}}
+p,li,blockquote,figcaption,dd{text-wrap-style:pretty}
+h1,h2,h3,h4{text-wrap-style:balance}
+#work-tabs button{font-size:17px !important}
+@keyframes frontierFly{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.55,0,.75,.4)}46%{transform:translateX(150%) translateY(-3%);opacity:1}46.01%{transform:translateX(-150%) translateY(3%);opacity:0;animation-timing-function:cubic-bezier(.2,.6,.35,1)}50%{opacity:1}100%{transform:translateX(0) translateY(0);opacity:1}}
+.frontier-plane{will-change:transform}
+.rcard:hover .frontier-plane,.rcard:focus-visible .frontier-plane{animation:frontierFly 3.2s linear 1 both}
+@media (max-width:767px){.frontier-plane.fp-inview{animation:frontierFly 3.2s linear 1 both}}
+@media (prefers-reduced-motion:reduce){.rcard .frontier-plane{animation:none !important}}
+.prize-grid{position:relative;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);grid-template-areas:"head media" "body media";column-gap:clamp(56px,7vw,96px);row-gap:32px;align-items:center}
+.prize-head{grid-area:head;align-self:end;min-width:0}
+.prize-body{grid-area:body;align-self:start;min-width:0;display:flex;flex-direction:column;gap:32px}
+.prize-media{grid-area:media;position:relative;min-width:0}
+@media (max-width:899px){.prize-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "media" "body";row-gap:40px}.prize-media{width:100%;max-width:600px;margin:0 auto}}
+@keyframes alkaWalk{0%{opacity:0}50%{opacity:1}}
+@keyframes alkaWalkA{0%{opacity:1}50%{opacity:0}}
+@keyframes iconSet{0%{opacity:0;transform:scale(.3)}8%{opacity:1;transform:scale(.9)}26%{opacity:1;transform:scale(1.08)}33.33%,100%{opacity:0;transform:scale(1.14)}}
+@media (prefers-reduced-motion: reduce){.am-iconset img{animation:none !important;opacity:0}.am-iconset[data-set="0"] img{opacity:1}}
+@media (prefers-reduced-motion: reduce){img.am-walk-2{animation:none !important;opacity:0}img.am-walk-1{animation:none !important;opacity:1}}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100vh;background:var(--cream);color:var(--ink-900);font-size:16px;line-height:1.55">
+<a href="#main" style="position:absolute;left:-9999px;top:8px;z-index:100;background:var(--white);color:var(--pink-700);border:2px solid var(--pink-700);padding:8px 16px;border-radius:999px" style-focus="left:16px">Skip to main content</a>
+
+<div style="position:sticky;top:0;z-index:50">
+  <x-import component-from-global-scope="site-header" from="./site-chrome.js" active="{{ navActive }}" hint-size="100%,78px"></x-import>
+</div>
+
+<main id="main">
+
+<section id="top" data-hat="home" ref="{{ heroRef }}" aria-labelledby="hero-h" style="position:relative">
+  <div style="position:relative;height:{{ heroH }};min-height:560px;overflow:hidden;background:var(--cream)">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:var(--pattern-checker);opacity:.5"></div>
+    <div style="position:relative;height:100%;display:flex;align-items:center;padding:{{ heroPadT }} clamp(20px,5vw,56px) 36px;box-sizing:border-box">
+      <div style="max-width:1120px;margin:0 auto;width:100%;display:flex;flex-wrap:{{ heroWrap }};align-items:center;justify-content:center;column-gap:56px;row-gap:28px">
+        <div style="flex:0 1 auto;width:max-content;max-width:{{ heroCopyMax }};min-width:0;display:flex;flex-direction:column;gap:18px;position:relative;isolation:isolate">
+          <div aria-hidden="true" style="position:absolute;inset:-22% -12%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.76) 0%,rgba(255,255,255,.68) 55%,rgba(255,255,255,0) 100%)"></div>
+          <h1 id="hero-h" style="margin:0;font:600 {{ heroH1Fs }}/1.15 var(--font-display);letter-spacing:-0.01em;white-space:{{ heroH1Ws }}"><span style="display:block">UX/CX designer for e-commerce brands.</span><span style="display:block">Hand me a funnel, <span style="font:400 1.1em/1 var(--font-script);color:var(--brand)">I’ll fix the leaks.</span></span></h1>
+          <ul class="hero-points"><li>5 years designing digital products end to end, from first click to checkout</li><li>Industries: beauty & wellness e-commerce, travel booking, B2B industrial buying, fashion retail, food & hospitality</li><li>Finding where shoppers drop off with A/B tests, heatmaps and session recordings</li><li>Redesigning landing pages, checkout and app flows so people buy with confidence</li><li>Lifted web conversion 10.6% and app conversion 50% (~$100K impact)</li></ul>
+          <div class="hero-ctas"><button type="button" class="hero-cta" onClick="{{ openCoffee }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2.5c-.6.8-.6 1.7 0 2.5M12 2.5c-.6.8-.6 1.7 0 2.5"/></svg>grab a virtual coffee</button><button type="button" class="hero-cta2" onClick="{{ copyEmail }}" aria-label="{{ copyLabel }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span aria-live="polite">{{ copyText }}</span></button></div><ul class="hero-creds" aria-label="Education"><li><svg class="cred-seal" viewBox="0 0 40 50" aria-hidden="true"><path d="M11 28 L6 48 L12.5 44.5 L16 50 L20 33Z" fill="#FFCB05"/><path d="M29 28 L34 48 L27.5 44.5 L24 50 L20 33Z" fill="#FFCB05"/><path d="M20.0 1.0 L22.7 3.6 L26.2 2.1 L27.8 5.5 L31.6 5.2 L32.0 9.0 L35.6 10.0 L34.7 13.7 L37.7 15.9 L35.6 19.0 L37.7 22.1 L34.7 24.3 L35.6 28.0 L32.0 29.0 L31.6 32.8 L27.8 32.5 L26.2 35.9 L22.7 34.4 L20.0 37.0 L17.3 34.4 L13.8 35.9 L12.2 32.5 L8.4 32.8 L8.0 29.0 L4.4 28.0 L5.3 24.3 L2.3 22.1 L4.4 19.0 L2.3 15.9 L5.3 13.7 L4.4 10.0 L8.0 9.0 L8.4 5.2 L12.2 5.5 L13.8 2.1 L17.3 3.6Z" fill="#00274C"/><circle cx="20" cy="19" r="11.5" fill="none" stroke="#FFCB05" stroke-width="1.3"/><path d="M13.00 14.00 L17.14 14.00 L20.00 17.93 L22.86 14.00 L27.00 14.00 L27.00 16.81 L25.93 16.81 L25.93 21.19 L27.00 21.19 L27.00 24.00 L21.73 24.00 L21.73 21.19 L22.86 21.19 L22.86 18.34 L20.00 22.25 L17.14 18.34 L17.14 21.19 L18.27 21.19 L18.27 24.00 L13.00 24.00 L13.00 21.19 L14.07 21.19 L14.07 16.81 L13.00 16.81Z" fill="#FFCB05"/></svg><span><b>University of Michigan</b><small>Master of Information Science</small></span></li><li><svg class="cred-seal" viewBox="0 0 40 50" aria-hidden="true"><path d="M11 28 L6 48 L12.5 44.5 L16 50 L20 33Z" fill="#1A1A1A"/><path d="M29 28 L34 48 L27.5 44.5 L24 50 L20 33Z" fill="#1A1A1A"/><path d="M20.0 1.0 L22.7 3.6 L26.2 2.1 L27.8 5.5 L31.6 5.2 L32.0 9.0 L35.6 10.0 L34.7 13.7 L37.7 15.9 L35.6 19.0 L37.7 22.1 L34.7 24.3 L35.6 28.0 L32.0 29.0 L31.6 32.8 L27.8 32.5 L26.2 35.9 L22.7 34.4 L20.0 37.0 L17.3 34.4 L13.8 35.9 L12.2 32.5 L8.4 32.8 L8.0 29.0 L4.4 28.0 L5.3 24.3 L2.3 22.1 L4.4 19.0 L2.3 15.9 L5.3 13.7 L4.4 10.0 L8.0 9.0 L8.4 5.2 L12.2 5.5 L13.8 2.1 L17.3 3.6Z" fill="#fff" stroke="#BDBDBD" stroke-width="1"/><circle cx="20" cy="19" r="11.5" fill="none" stroke="#8C8C8C" stroke-width="1"/><image href="./assets/icons/nift.png" x="9.5" y="9.15" width="21" height="19.7"/></svg><span><b>NIFT Delhi</b><small>Bachelor of Design</small></span></li></ul>
+        </div>
+        <div style="flex:0 1 auto;display:flex;justify-content:center;padding:8px 24px">
+          <div style="position:relative;width:{{ figW }};aspect-ratio:1080/1350"><div aria-hidden="true" style="position:absolute;left:48%;top:42%;width:145%;aspect-ratio:5/4;transform:translate(-50%,-50%) rotate(12deg);background:var(--maize);opacity:.9;clip-path:polygon(50.0% 0.0%,53.8% 39.7%,75.7% 19.4%,59.5% 44.5%,96.3% 41.8%,60.8% 51.9%,81.2% 68.0%,57.1% 58.4%,67.1% 97.0%,50.0% 61.0%,35.6% 89.5%,42.9% 58.4%,10.2% 73.0%,39.2% 51.9%,12.6% 43.4%,40.5% 44.5%,21.7% 16.3%,46.2% 39.7%)"></div>{{ iconSets }}{{ walker }}<svg aria-hidden="true" viewBox="48 77 36 36" fill="none" style="position:absolute;left:55%;top:11%;width:8%;height:auto;transform:rotate(-14deg);z-index:2;filter:drop-shadow(0 2px 3px rgba(59,29,42,.18))"><circle cx="66" cy="86" r="9" fill="#FF5C9A"></circle><circle cx="57" cy="93" r="8.5" fill="#FF5C9A"></circle><circle cx="75" cy="93" r="8.5" fill="#FF5C9A"></circle><circle cx="60" cy="103" r="8" fill="#F2357F"></circle><circle cx="72" cy="103" r="8" fill="#F2357F"></circle><circle cx="66" cy="96" r="6" fill="#FFF4D6"></circle></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" data-hat="work" aria-labelledby="work-h" style="position:relative;background:var(--cream);padding:96px clamp(20px,4vw,48px)">
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:-20px;height:20px;background:var(--scallop-bottom);color:var(--cream)"></div>
+  <div style="max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+    <div id="work-h">
+      <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Case studies" title="take a peek at" script="my projects" hint-size="100%,80px"></x-import>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:clamp(56px,6vw,88px)">
+      <sc-for list="{{ leadProjects }}" as="p" hint-placeholder-count="1">
+        <a href="{{ p.href }}" style="display:flex;flex-direction:column;gap:28px;text-decoration:none;color:var(--ink-900)" style-hover="color:var(--ink-900)">
+          <div style="position:relative;transition:transform var(--dur-base) var(--ease-bouncy)" style-hover="transform:translateY(-4px)">
+          <div style="position:relative;aspect-ratio:{{ p.ratio }};border-radius:28px;overflow:hidden;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200);transition:transform var(--dur-base) var(--ease-bouncy),box-shadow var(--dur-base)" style-hover="box-shadow:0 0 0 2px var(--pink-500),4px 4px 0 2px var(--pink-500)">
+            <sc-if value="{{ p.hasMedia }}" hint-placeholder-val="{{ false }}">
+              {{ p.media }}
+            </sc-if>
+            <sc-if value="{{ p.noVideo }}" hint-placeholder-val="{{ true }}">
+              <image-slot id="{{ p.slot }}" shape="rect" placeholder="Project cover — GIF or image" style="width:100%;height:100%;background:var(--pink-50)"></image-slot>
+            </sc-if>
+            <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}">
+              <span style="position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:var(--pink-100);font:500 10px/1 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700);pointer-events:none">{{ p.badge }}</span>
+            </sc-if>
+          </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;padding:0 8px">
+            <p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;font:500 13px/1.4 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase"><span style="color:var(--pink-700)">{{ p.org }}</span></p>
+            <h3 style="margin:0;font:600 clamp(22px,2.2vw,28px)/1.2 var(--font-display);text-wrap:pretty">{{ p.title }}</h3>
+            <p style="margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--ink-700);text-wrap:pretty">{{ p.desc }}</p>
+          </div>
+        </a>
+      </sc-for>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,4vw,48px)">
+        <sc-for list="{{ firstProjects }}" as="p" hint-placeholder-count="1">
+          <a href="{{ p.href }}" target="{{ p.target }}" rel="noopener" style="display:flex;flex-direction:column;gap:24px;text-decoration:none;color:var(--ink-900)" style-hover="color:var(--ink-900)">
+            <div style="position:relative;transition:transform var(--dur-base) var(--ease-bouncy)" style-hover="transform:translateY(-4px)">
+            <div style="position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200);transition:box-shadow var(--dur-base)" style-hover="box-shadow:0 0 0 2px var(--pink-500),4px 4px 0 2px var(--pink-500)">
+              <sc-if value="{{ p.hasMedia }}" hint-placeholder-val="{{ false }}">
+                {{ p.media }}
+              </sc-if>
+              <sc-if value="{{ p.noVideo }}" hint-placeholder-val="{{ true }}">
+                <image-slot id="{{ p.slot }}" shape="rect" placeholder="Project cover — GIF or image" style="width:100%;height:100%;background:var(--pink-50)"></image-slot>
+              </sc-if>
+              <span style="position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:var(--pink-100);font:500 10px/1 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700);pointer-events:none">{{ p.badge }}</span>
+              <sc-if value="{{ p.hasLogo }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ p.logo }}" alt="" loading="lazy" decoding="async" style="position:absolute;right:12px;top:46px;width:clamp(48px,16.8%,70px);height:auto;opacity:.8;pointer-events:none"></img>
+              </sc-if>
+            </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;padding:0 8px;container-type:inline-size">
+              <p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;font:500 13px/1.4 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;{{ p.orgStyle }}"><span style="color:var(--pink-700)">{{ p.org }}</span></p>
+              <h3 style="margin:0;font:600 clamp(20px,1.9vw,24px)/1.25 var(--font-display);text-wrap:pretty">{{ p.title }}</h3>
+              <p style="margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--ink-700);text-wrap:pretty">{{ p.desc }}</p>
+            </div>
+          </a>
+        </sc-for>
+        <sc-for list="{{ research }}" as="r" hint-placeholder-count="2">
+          <a href="{{ r.href }}" target="{{ r.target }}" rel="noopener" class="rcard" style="display:flex;flex-direction:column;gap:24px;text-decoration:none;color:var(--ink-900)" style-hover="color:var(--ink-900)">
+            <div style="position:relative;transition:transform var(--dur-base) var(--ease-bouncy)" style-hover="transform:translateY(-4px)">
+            <div style="position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200);transition:box-shadow var(--dur-base)" style-hover="box-shadow:0 0 0 2px var(--pink-500),4px 4px 0 2px var(--pink-500)">
+              <sc-if value="{{ r.hasCover }}" hint-placeholder-val="{{ false }}">
+                <div role="img" aria-label="{{ r.coverAlt }}" ref="{{ r.coverRef }}" style="width:100%;height:100%;background:#000 center / contain no-repeat"></div>
+              </sc-if>
+              <sc-if value="{{ r.hasPhoto }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ r.photo }}" alt="{{ r.coverAlt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></img>
+              </sc-if>
+              <sc-if value="{{ r.isFrontier }}" hint-placeholder-val="{{ false }}">
+                <div role="img" aria-label="Frontier Airlines plane and logo" style="position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9%;padding:0 6%;overflow:hidden">
+                  <div style="width:92%;aspect-ratio:{{ r.planeRatio }};position:relative">{{ r.planeEl }}</div>
+                  <img src="./assets/frontier-logo.png" loading="lazy" alt="" style="width:68%;height:auto;display:block"></img>
+                </div>
+              </sc-if>
+              <sc-if value="{{ r.noCover }}" hint-placeholder-val="{{ true }}">
+                <image-slot id="{{ r.slot }}" shape="rect" placeholder="Research cover — GIF or image" style="width:100%;height:100%;background:var(--pink-50)"></image-slot>
+              </sc-if>
+              <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}">
+                <span style="position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:var(--pink-100);font:500 10px/1 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700);pointer-events:none">{{ r.badge }}</span>
+              </sc-if>
+              <sc-if value="{{ r.hasLogo }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ r.logo }}" alt="" loading="lazy" decoding="async" style="position:absolute;right:12px;top:46px;width:clamp(48px,16.8%,70px);height:auto;opacity:.8;pointer-events:none"></img>
+              </sc-if>
+            </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;padding:0 8px;container-type:inline-size">
+              <p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;font:500 13px/1.4 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;{{ r.orgStyle }}"><span style="color:var(--pink-700)">{{ r.org }}</span></p>
+              <h3 style="margin:0;font:600 clamp(20px,1.9vw,24px)/1.25 var(--font-display);text-wrap:pretty">{{ r.title }}</h3>
+              <p style="margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--ink-700);text-wrap:pretty">{{ r.desc }}</p>
+            </div>
+          </a>
+        </sc-for>
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="2">
+          <a href="{{ p.href }}" target="{{ p.target }}" rel="noopener" style="display:flex;flex-direction:column;gap:24px;text-decoration:none;color:var(--ink-900)" style-hover="color:var(--ink-900)">
+            <div style="position:relative;transition:transform var(--dur-base) var(--ease-bouncy)" style-hover="transform:translateY(-4px)">
+            <div style="position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200);transition:box-shadow var(--dur-base)" style-hover="box-shadow:0 0 0 2px var(--pink-500),4px 4px 0 2px var(--pink-500)">
+              <sc-if value="{{ p.hasMedia }}" hint-placeholder-val="{{ false }}">
+                {{ p.media }}
+              </sc-if>
+              <sc-if value="{{ p.noVideo }}" hint-placeholder-val="{{ true }}">
+                <image-slot id="{{ p.slot }}" shape="rect" placeholder="Project cover — GIF or image" style="width:100%;height:100%;background:var(--pink-50)"></image-slot>
+              </sc-if>
+              <span style="position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:var(--pink-100);font:500 10px/1 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700);pointer-events:none">{{ p.badge }}</span>
+              <sc-if value="{{ p.hasLogo }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ p.logo }}" alt="" loading="lazy" decoding="async" style="position:absolute;right:12px;top:46px;width:clamp(48px,16.8%,70px);height:auto;opacity:.8;pointer-events:none"></img>
+              </sc-if>
+            </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;padding:0 8px;container-type:inline-size">
+              <p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;font:500 13px/1.4 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;{{ p.orgStyle }}"><span style="color:var(--pink-700)">{{ p.org }}</span></p>
+              <h3 style="margin:0;font:600 clamp(20px,1.9vw,24px)/1.25 var(--font-display);text-wrap:pretty">{{ p.title }}</h3>
+              <p style="margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--ink-700);text-wrap:pretty">{{ p.desc }}</p>
+            </div>
+          </a>
+        </sc-for>
+        <sc-for list="{{ visualWork }}" as="v" hint-placeholder-count="2">
+          <a href="{{ v.href }}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:24px;text-decoration:none;color:var(--ink-900)" style-hover="color:var(--ink-900)">
+            <div style="position:relative;transition:transform var(--dur-base) var(--ease-bouncy)" style-hover="transform:translateY(-4px)">
+            <div style="position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200);transition:box-shadow var(--dur-base)" style-hover="box-shadow:0 0 0 2px var(--pink-500),4px 4px 0 2px var(--pink-500)">
+              <img src="{{ v.cover }}" alt="{{ v.coverAlt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ v.coverPos }};display:block"></img>
+              <span style="position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:var(--pink-100);font:500 10px/1 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700);pointer-events:none">{{ v.badge }}</span>
+            </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;padding:0 8px">
+              <p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;font:500 13px/1.4 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase"><span style="color:var(--pink-700)">{{ v.org }}</span></p>
+              <h3 style="margin:0;font:600 clamp(20px,1.9vw,24px)/1.25 var(--font-display);text-wrap:pretty">{{ v.title }}</h3>
+              <p style="margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--ink-700);text-wrap:pretty">{{ v.desc }}</p>
+            </div>
+          </a>
+        </sc-for>
+        <sc-if value="{{ showArchive }}" hint-placeholder-val="{{ false }}">
+        <a href="https://www.alkamahapatra.space/more-projects" target="_blank" rel="noopener" class="archive-bar" style="grid-column:1 / -1;display:flex;align-items:center;gap:clamp(20px,3vw,40px);padding:clamp(16px,1.6vw,22px) clamp(20px,2.4vw,32px);border-radius:20px;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200);text-decoration:none;color:var(--ink-900);transition:transform var(--dur-base) var(--ease-bouncy),box-shadow var(--dur-base)" style-hover="color:var(--ink-900);transform:translateY(-3px);box-shadow:0 0 0 2px var(--pink-500),4px 4px 0 2px var(--pink-500)">
+          <span style="flex:none;display:flex;align-items:baseline;gap:12px;white-space:nowrap">
+            <span style="font:500 12px/1 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700)">Keep exploring</span>
+            <span style="font:400 clamp(28px,2.4vw,36px)/1 var(--font-script);color:var(--pink-500)">archive</span>
+          </span>
+          <span aria-hidden="true" style="flex:none;width:2px;align-self:stretch;background:var(--pink-200);border-radius:2px"></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <span style="font:600 clamp(17px,1.4vw,20px)/1.25 var(--font-display)">Where it all started: my undergrad years</span>
+            <span style="font-size:15px;line-height:1.45;color:var(--ink-700)">Visual design, fashion and styling projects from 2017–2020 that shaped my eye.</span>
+          </span>
+          <span aria-hidden="true" style="flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--pink-500);color:#fff;font:600 20px/1 var(--font-display)">→</span>
+        </a>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prize" data-hat="prize" aria-labelledby="prize-h" style="position:relative;background:var(--ink-900);color:var(--cream);padding:clamp(88px,9vw,128px) clamp(20px,4vw,48px);overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:-20px;height:20px;background:var(--scallop-bottom);color:var(--ink-900)"></div>
+  <div class="prize-grid">
+    <div class="prize-head">
+      <div id="prize-h" style="--ink-900:var(--cream);--pink-700:var(--pink-300)">
+        <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Thryve · Pitch2Win&nbsp;2025 · Michigan&nbsp;Ross&nbsp;×&nbsp;CEN" title="and this one was" script="award-worthy" hint-size="100%,110px"></x-import>
+      </div>
+    </div>
+    <div class="prize-body">
+      <p style="margin:0;font-size:19px;line-height:1.6;max-width:30em;color:rgba(255,252,245,.82);text-wrap:pretty">Thryve is a health-management app that helps people living with chronic conditions take charge of their health through clarity, motivation and connection. I led the market research and product strategy, designed the prototype end to end, and shaped the investor story we pitched to the judges.</p>
+      <div style="display:flex;flex-wrap:nowrap;gap:clamp(16px,4vw,40px);max-width:30em;padding-top:28px;border-top:2px solid rgba(255,252,245,.15)">
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+          <div style="font:600 clamp(20px,5.2vw,30px)/1 var(--font-display);color:var(--cream);letter-spacing:-0.01em;white-space:nowrap">1st <span style="font-weight:500;font-size:.5em;color:rgba(255,252,245,.75);letter-spacing:0">of 17</span></div>
+          <div style="font:500 11px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pink-300)">Overall winner</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+          <div style="font:600 clamp(20px,5.2vw,30px)/1 var(--font-display);color:var(--cream);letter-spacing:-0.01em;white-space:nowrap">5 <span style="font-weight:500;font-size:.5em;color:rgba(255,252,245,.75);letter-spacing:0">people</span></div>
+          <div style="font:500 11px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pink-300)">Team I led</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+          <div style="font:600 clamp(20px,5.2vw,30px)/1 var(--font-display);color:var(--cream);letter-spacing:-0.01em;white-space:nowrap">Initiative Lead</div>
+          <div style="font:500 11px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pink-300)">Designer & team lead</div>
+        </div>
+      </div>
+      <div>
+        <button type="button" onClick="{{ openDeck }}" style="appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;background:var(--pink-300);color:var(--ink-900);font:600 17px/1.2 var(--font-display);transition:transform 220ms var(--ease-bouncy),background 220ms ease" style-hover="transform:translateY(-2px);background:var(--pink-200)" style-focus-visible="outline:2px solid var(--cream);outline-offset:3px">See the pitch deck <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+    <div class="prize-media">
+      <figure aria-roledescription="carousel" aria-label="Photos from Pitch2Win 2025" onKeyDown="{{ onPrizeKey }}" style="position:relative;margin:0">
+        <div onTouchStart="{{ prizeTouchStart }}" onTouchEnd="{{ prizeTouchEnd }}" style="position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:#2A1520;touch-action:pan-y">
+          <sc-for list="{{ prizePhotos }}" as="p" hint-placeholder-count="3">
+            <img src="{{ p.src }}" alt="{{ p.alt }}" aria-hidden="{{ p.hidden }}" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{ p.fit }};object-position:{{ p.pos }};background:{{ p.bg }};display:block;opacity:{{ p.opacity }};transition:opacity 420ms ease">
+          </sc-for>
+          <button type="button" onClick="{{ prevPrize }}" aria-label="Previous photo" style="position:absolute;left:14px;top:50%;margin-top:-22px;z-index:2;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.92);color:var(--ink-900);font:500 22px/1 var(--font-display);display:grid;place-items:center;padding:0 0 3px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform 220ms var(--ease-bouncy)" style-hover="transform:scale(1.08)" style-focus-visible="outline:2px solid var(--pink-300);outline-offset:2px">‹</button>
+          <button type="button" onClick="{{ nextPrize }}" aria-label="Next photo" style="position:absolute;right:14px;top:50%;margin-top:-22px;z-index:2;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.92);color:var(--ink-900);font:500 22px/1 var(--font-display);display:grid;place-items:center;padding:0 0 3px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform 220ms var(--ease-bouncy)" style-hover="transform:scale(1.08)" style-focus-visible="outline:2px solid var(--pink-300);outline-offset:2px">›</button>
+        </div>
+        <figcaption style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px 0">
+          <span aria-live="polite" style="font:500 11px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,252,245,.75);min-width:0">{{ prizeCaption }}</span>
+          <span aria-hidden="true" style="flex:none;font:500 11px/1.4 var(--font-mono);letter-spacing:.1em;color:var(--pink-300)">{{ prizeCount }}</span>
+        </figcaption>
+        <div style="display:flex;gap:12px;padding-top:14px">
+          <sc-for list="{{ prizePhotos }}" as="p" hint-placeholder-count="3">
+            <button type="button" onClick="{{ p.go }}" aria-label="{{ p.label }}" aria-current="{{ p.current }}" style="flex:0 1 104px;min-width:0;aspect-ratio:4/3;padding:0;border-radius:10px;overflow:hidden;border:2px solid {{ p.thumbBd }};background:{{ p.bg }};opacity:{{ p.thumbOp }};cursor:pointer;transition:opacity 220ms ease,border-color 220ms ease" style-hover="opacity:1" style-focus-visible="outline:2px solid var(--pink-300);outline-offset:2px">
+              <img src="{{ p.src }}" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:{{ p.fit }};object-position:{{ p.pos }};display:block">
+            </button>
+          </sc-for>
+        </div>
+      </figure>
+      <img src="./assets/award-rosette.png" loading="lazy" alt="Pink first-place rosette" width="180" height="180" style="position:absolute;left:clamp(-24px,-2vw,-8px);top:-30px;z-index:4;width:clamp(76px,8vw,108px);height:auto;transform:rotate(-10deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));transition:transform 220ms cubic-bezier(.34,1.56,.64,1)" style-hover="transform:rotate(4deg) scale(1.06)">
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" data-hat="testimonials" aria-labelledby="t-h" aria-roledescription="carousel" onKeyDown="{{ onTestimonialKey }}" onMouseEnter="{{ pauseTesti }}" onMouseLeave="{{ resumeTestiLater }}" onFocus="{{ pauseTesti }}" style="position:relative;background:var(--pink-100);padding:104px 0 120px">
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:-20px;height:20px;background:var(--scallop-bottom);color:var(--pink-100)"></div>
+  <div style="display:flex;flex-direction:column;gap:40px">
+    <div id="t-h" style="padding:0 24px">
+      <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Kind words" title="notes from people I" script="work with" align="center" hint-size="100%,80px"></x-import>
+    </div>
+    <div style="position:relative">
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ prevTesti }}" aria-label="Previous testimonial" style="position:absolute;top:{{ sideArrowTop }};left:{{ sideArrowEdge }};z-index:40;width:44px;height:44px;border-radius:999px;border:2px solid var(--pink-200);background:#fff;color:var(--pink-700);box-shadow:0 4px 12px rgba(176,51,85,.14);font:500 22px/1 var(--font-display);display:grid;place-items:center;padding:0 0 3px;outline:none;-webkit-tap-highlight-color:transparent;transition:transform 220ms var(--ease-bouncy),border-color 140ms" style-active="transform:scale(.94);border-color:var(--pink-300)" style-focus-visible="outline:2px solid var(--pink-300);outline-offset:2px">‹</button>
+      <button type="button" onClick="{{ nextTesti }}" aria-label="Next testimonial" style="position:absolute;top:{{ sideArrowTop }};right:{{ sideArrowEdge }};z-index:40;width:44px;height:44px;border-radius:999px;border:2px solid var(--pink-200);background:#fff;color:var(--pink-700);box-shadow:0 4px 12px rgba(176,51,85,.14);font:500 22px/1 var(--font-display);display:grid;place-items:center;padding:0 0 3px;outline:none;-webkit-tap-highlight-color:transparent;transition:transform 220ms var(--ease-bouncy),border-color 140ms" style-active="transform:scale(.94);border-color:var(--pink-300)" style-focus-visible="outline:2px solid var(--pink-300);outline-offset:2px">›</button>
+    </sc-if>
+    <div aria-live="polite" onTouchStart="{{ testiTouchStart }}" onTouchEnd="{{ testiTouchEnd }}" style="position:relative;height:{{ deckH }};overflow:hidden;touch-action:pan-y">
+      <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
+        <figure aria-hidden="{{ t.hidden }}" onClick="{{ t.go }}" style="position:absolute;left:50%;top:20px;width:{{ cardW }};height:{{ cardH }};margin:0 0 0 {{ cardML }};box-sizing:border-box;background:{{ t.bg }};border:2px solid {{ t.bd }};border-radius:36px;box-shadow:{{ t.shadow }};padding:{{ cardPad }};display:flex;flex-direction:column;gap:18px;overflow:hidden;z-index:{{ t.z }};opacity:{{ t.opacity }};pointer-events:{{ t.pe }};transform:translateX({{ t.x }}) scale({{ t.scale }}) rotate({{ t.rot }});transition:transform .6s var(--ease-soft),opacity .4s ease,background .3s ease">
+          <div style="display:flex;align-items:center;gap:14px;opacity:{{ t.contentOp }};transition:opacity .3s ease">
+            <div style="flex:none;width:60px;height:60px;position:relative">
+              <image-slot id="{{ t.slot }}" shape="circle" placeholder="{{ t.initials }}" style="position:absolute;inset:0;width:100%;height:100%;background:var(--pink-200);border-radius:50%"></image-slot>
+            </div>
+            <figcaption style="display:flex;flex-direction:column;gap:4px;min-width:0">
+              <span style="font:600 19px/1.2 var(--font-display)">{{ t.name }}</span>
+              <span style="font:500 11px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-700)">{{ t.role }}</span>
+            </figcaption>
+          </div>
+          <blockquote style="margin:0;font-size:{{ quoteFs }};line-height:1.55;color:var(--ink-700);text-wrap:pretty;opacity:{{ t.contentOp }};transition:opacity .3s ease"><span aria-hidden="true" style="display:block;font:400 44px/0.6 var(--font-script);color:var(--brand);margin:10px 0 6px">“</span><sc-for list="{{ t.parts }}" as="q" hint-placeholder-count="1"><span style="background:{{ q.bg }};color:{{ q.color }};font-weight:{{ q.fw }};padding:{{ q.pad }};border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ q.text }}</span></sc-for></blockquote>
+        </figure>
+      </sc-for>
+    </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:-36px">
+      <button type="button" onClick="{{ prevTesti }}" aria-label="Previous testimonial" style="display:{{ bottomArrowDisp }};width:44px;height:44px;flex:none;border-radius:999px;border:2px solid var(--pink-200);background:#fff;color:var(--pink-700);font:500 22px/1 var(--font-display);place-items:center;transition:transform 220ms var(--ease-bouncy),border-color 140ms" style-hover="transform:translateY(-2px);border-color:var(--pink-700)">‹</button>
+      <sc-if value="{{ showDots }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:2px">
+        <sc-for list="{{ testimonials }}" as="t">
+          <button onClick="{{ t.go }}" aria-label="{{ t.dotLabel }}" aria-current="{{ t.current }}" style="height:44px;min-width:20px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0 3px">
+            <span style="display:block;width:{{ t.dotW }};height:8px;border-radius:999px;background:{{ t.dotColor }};transition:width .3s var(--ease-bouncy),background .3s ease"></span>
+          </button>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{ hideDots }}" hint-placeholder-val="{{ false }}">
+        <span aria-live="polite" style="min-width:64px;text-align:center;font:500 13px/1 var(--font-mono);letter-spacing:.08em;color:var(--pink-700)">{{ testiCount }}</span>
+      </sc-if>
+      <button type="button" onClick="{{ nextTesti }}" aria-label="Next testimonial" style="display:{{ bottomArrowDisp }};width:44px;height:44px;flex:none;border-radius:999px;border:2px solid var(--pink-200);background:#fff;color:var(--pink-700);font:500 22px/1 var(--font-display);place-items:center;transition:transform 220ms var(--ease-bouncy),border-color 140ms" style-hover="transform:translateY(-2px);border-color:var(--pink-700)">›</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<x-import component-from-global-scope="site-footer" from="./site-chrome.js" hint-size="100%,170px"></x-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const STORIES = [
+  { src: __res('./assets/ds/cat-graduate-sm.png'), label: 'the graduate', alt: 'Cat mascot in a graduation cap holding a diploma',
+    pre: 'Hi, I\'m', script: 'Alka.', sub: '5+ years turning hard questions into products people understand the first time.' },
+  { src: __res('./assets/ds/cat-detective-sm.png'), label: 'the researcher', alt: 'Cat mascot in a detective hat holding a magnifying glass',
+    pre: 'I ask hard questions before moving', script: 'pixels.', sub: 'Interviews, usability tests, diary studies — evidence before opinions.' },
+  { src: __res('./assets/ds/cat-artist-sm.png'), label: 'the designer', alt: 'Cat mascot in a beret holding a paintbrush',
+    pre: 'Research first, design second,', script: 'polish last.', sub: 'Flows, prototypes and visual craft, with accessibility built in from the first sketch.' },
+  { src: __res('./assets/ds/cat-coffee-sm.png'), label: 'the collaborator', alt: 'Cat mascot holding a coffee cup',
+    pre: 'Powered by coffee and', script: 'curiosity.', sub: 'Ready when you are — scroll on for the work.' }
+];
+// Tape positions around the sticker, one per story
+const ROLE_POS = [
+  { left: '-14%', top: '4%', tilt: -6 },
+  { right: '-16%', top: '18%', tilt: 4 },
+  { left: '-18%', bottom: '20%', tilt: 3 },
+  { right: '-12%', bottom: '4%', tilt: -4 }
+];
+// **double asterisks** mark highlighted words
+const TESTIMONIALS = [
+  { name: 'Figo Naude', role: 'UX Manager · Haptiq', quote: 'I had the pleasure of working with Alka as she grew from an intern into a full-time UX Researcher & Designer and was always impressed by her **attitude, versatility and willingness to take on new challenges**. Alka supported our team across UX research, UX/UI design and graphic design, always stepping in wherever support was needed. She is **thoughtful, dependable** and brings both a **strong research mindset and design eye** to her work.' },
+  { name: 'Pamela Ong', role: 'Senior UX Researcher · Haptiq', quote: 'From day one, it was clear Alka brought **far more to the table than the ‘intern’ title suggested**. I could always count on her to **deliver high-quality work** and follow through. What stood out equally was her openness to learning and feedback. Her **versatility across research, accessibility, UX/UI, and graphic design** makes her a valuable addition to any team.' },
+  { name: 'Sanskriti Bhatnagar', role: 'Product Designer · Transformative Ventures', quote: '…I had the pleasure of collaborating with Alka for over a year, and she’s an **outstanding UX designer**. **Reliability, resourcefulness, and intelligence** define her work ethic. Alka seamlessly **blends empathy with expertise**, delivering exceptional designs. A **true team player**, she prioritizes opinions, concerns, and feedback to optimize user experiences at their best…' },
+  { name: 'Shivangi Maheswari', role: 'Manager · Creative Platform', quote: 'Alka **quickly grew from UI/UX Designer to UX Manager**, taking ownership of critical launches and **leading designers** through demanding campaigns. She combines **strategic thinking, creativity, and execution** exceptionally well.' },
+  { name: 'Ally Noriega', role: 'Graphic Designer III · Haptiq', quote: 'Aside from being a talented designer, Alka is an **incredible teammate and person**. During stressful moments, she was often **one of the first to reach out** with support, advice, and encouragement. She is **dependable, compassionate**, and someone you can truly lean on. Working alongside her has been an absolute pleasure, and I’m grateful to have had the opportunity to collaborate with her.' },
+  { name: 'Millad Ayoubi', role: 'Senior UX Designer · Haptiq', quote: 'Alka is an **amazing designer** whom I have also been fortunate to have worked with. A true **jack of all trades in the UX/UI process** from research to prototyping.' },
+  { name: 'Zhiyi Liu', role: 'UX Designer · Haptiq', quote: 'Had the pleasure of working with Alka during her internship — she’s a **thoughtful and talented designer** and was always **great to work with**!' },
+  { name: 'Smita Som', role: 'Assistant Professor · NIFT Delhi', quote: '…Alka’s **strong visual communication skills** and ability to **build narratives** and creatively communicate stories caught my eye. Her inspirations, ideas and stories come from an **authentic core**, and she adds an **artistic quirk** to create new and engaging designs…' },
+  { name: 'Ankita Mehrotra', role: 'Manager · Blackberrys', quote: '…At Blackberrys, she carried out the **monumental project of rebranding across all product categories** to create a unique in store identity. It was an extensive project where she was **solely responsible from ideation to execution**…' },
+  { name: 'Prachi Dhaka', role: 'Senior Visual Designer · Reliance Brands · undergrad classmate', quote: 'Having known Alka since 2017, I’ve seen her grow into a **highly adaptable and thoughtful designer**. Her ability to **understand a product end-to-end**, approach challenges creatively and **simply figure things out** has always stood out to me. She brings **fresh thinking** to everything she works on and would be a fantastic addition to any team.' },
+  { name: 'Sayanya Saha', role: 'Asst. Manager · IDBI Bank · NIFT Delhi classmate', quote: 'Her **passion for user-centric design** has always been visible in every project she worked on. Seamlessly **blending her innate creativity with burgeoning technical prowess**, Alka’s tireless efforts have always **raised the bar for our team** with a constant stream of fresh and innovative ideas. It’s hardly surprising that she has forged an incredible career in the UI/UX field.' }
+];
+const toParts = (q) => q.split('**').filter(Boolean).map((text, i, arr) => {
+  const hl = q.startsWith('**') ? i % 2 === 0 : i % 2 === 1;
+  return hl ? { text, bg: 'var(--maize)', color: 'var(--ink-900)', fw: 600, pad: '0 3px' } : { text, bg: 'transparent', color: 'inherit', fw: 'inherit', pad: '0' };
+});
+const TABS = [
+  { key: 'design', label: 'UX/UI Design', color: 'var(--pink-300)' },
+  { key: 'thinking', label: 'UX Research', color: 'var(--maize)' },
+  { key: 'ai', label: 'AI Workflow', color: 'var(--sky)' },
+  { key: 'visual', label: 'Visual Design', color: 'var(--matcha)' }
+];
+const TAG_TONES = ['pink', 'sky', 'lemon', 'mint', 'tangerine'];
+const PROJECTS = {
+  design: [
+    { featured: true, gif: __res('./assets/covers/thryve-pitch2win.png'), tags: ['1st place · Pitch2Win 2025', 'UX/UI Design'], title: 'Pitch2Win: from sketches to a stage-ready prototype', desc: 'Designing and testing the prototype the judges saw on stage.' },
+    { tags: ['UX/UI', 'Haptiq'], title: 'Product flows shipped with the Haptiq team', desc: 'End-to-end UX and UI work, from research readout to handoff.' },
+    { tags: ['WCAG 2.1 AA', 'Accessibility'], title: 'Making navigation work for assistive tech', desc: 'An accessibility audit and redesign for keyboard and screen-reader users.' },
+    { tags: ['UX/UI'], title: '[UX/UI project title]', desc: '[One line: the problem and what you designed.]' },
+    { tags: ['UX/UI'], title: '[UX/UI project title]', desc: '[One line: the problem and what you designed.]' }
+  ],
+  thinking: [
+    { featured: true, tags: ['1st place · Pitch2Win 2025', 'UX Research'], title: 'Pitch2Win: the research behind a first-place pitch', desc: 'How discovery interviews and fast synthesis shaped an award-winning concept.' },
+    { tags: ['Diary study', 'Onboarding'], title: 'What new users really do in their first month', desc: 'A diary study that reframed onboarding around real behaviour.' }
+  ],
+  ai: [
+    { tags: ['AI workflow'], title: '[AI workflow project title]', desc: '[One line: what the workflow does and what it changed.]' }
+  ],
+  visual: [
+    { tags: ['Retail identity', 'Blackberrys'], title: 'Rebranding Blackberrys stores across every category', desc: 'A unique in-store identity, owned from ideation to execution.' },
+    { tags: ['Graphic design', 'Print'], title: 'Prints, digital artworks and illustration', desc: 'Visual storytelling with an artistic quirk.' },
+    { tags: ['Visual design'], title: '[Visual design project title]', desc: '[One line: what you made and for whom.]' }
+  ]
+};
+const RESEARCH = [
+  { org: 'UX research · Interaction design', year: '2025', href: '/frontier', badge: 'Travel · Airline', photo: __res('./assets/covers/frontier-cover.webp'), logo: './assets/frontier-logo.png', coverAlt: 'Laptop showing a redesigned Frontier fare picker comparing Basic, Economy and Business bundles', title: 'Making airline booking honest for travellers without losing upsell revenue', desc: 'As UX researcher and designer, I tested with 6 users and rebuilt the flow without hidden fees or pre-checked add-ons. Reported trust rose 65%.' },
+  // Live site, not a case study: opens in a new tab and is hidden on mobile (the site is desktop-only)
+  { desktopOnly: true, external: true, org: 'Visual design · Micro-interactions · AI prototyping', orgOneLine: true, year: '2026', href: '/cafe-n', badge: 'New · Café · Live site ↗', photo: __res('./assets/covers/cafe-n-cover.jpg'), coverAlt: 'Laptop on a sunlit desk showing the Café N homepage with a teal chai cup and the headline A corner of South Asia, a home in Bradford', title: 'Bringing a brick-and-mortar café online in less than 24 hours', desc: 'As web designer, I turned the café’s existing brand into a live website with Claude, designing the layout, ordering flows and micro-animations.' }
+];
+const WORK = [
+  // TODO: test figures in desc are placeholders until the prototype test is run
+  { first: true, org: 'Product strategy · Roadmap · UX research & design', orgOneLine: true, year: '2026', href: '/intech', badge: 'B2B · Industrial manufacturing', badgeMobile: 'B2B · Industrial', photo: __res('./assets/covers/intech-cover.jpg'), coverAlt: 'Engineer in a machining workshop at a laptop showing the redesigned InTech tooling store with filters, compatibility checks and a talk-to-a-specialist panel', title: 'Fixing industrial B2B buying today, with a roadmap to AI copilots', desc: 'As UX designer and product owner, I turned 21 interviews into a three-phase roadmap toward AI-assisted buying. In testing, 5 of 6 buyers found the right part without help, about 40% faster.' },
+  { first: true, org: 'CRO strategy · CX/UX & visual design · Team lead', orgOneLine: true, year: '2022–24', href: '/ayurveda', badge: 'E-commerce · Beauty & Wellness', badgeMobile: 'E-commerce', url: 'theayurvedaexperience.com', photo: __res('./assets/covers/tae-cover.webp'), logo: './assets/tae-logo.png', coverAlt: 'Hand holding a phone showing a Citrenis skin-buffing gelly launch email from The Ayurveda Experience', title: 'Helping shoppers buy with confidence to grow e-commerce conversion', desc: 'As UX designer, then UX manager of 5 designers, I redesigned landing pages, checkout and the app. Conversion rose 10.6% and WCAG compliance 35%.' },
+  { first: true, org: 'Mixed-method UX research', year: '2025', href: '/poe', badge: 'AI · Consumer tech', photo: __res('./assets/covers/poe-cover.webp'), logo: './assets/poe-logo.png', coverAlt: 'Person at a sunlit desk holding a phone showing the Poe app home screen, with lavender in a purple vase behind', title: 'Helping first-time users find their way in an AI app to reduce early drop-off', desc: 'As UX researcher, I ran heuristic and usability testing and led synthesis. Issues turned up in 60% of tasks and became prioritized fixes for onboarding and discovery.' },
+  { org: 'Website redesign · IA · Visual design', year: '3 months', href: '/ncci', badge: 'Nonprofit · Conservation', badgeMobile: 'Conservation', url: 'conservingcentralindia.org', photo: __res('./assets/covers/ncci-cover.webp'), coverAlt: 'Desktop monitor showing the redesigned NCCI homepage with a sunset over a central Indian lake and a Latest Updates section', title: 'Making conservation research easy to find and easy to publish', desc: 'As end-to-end designer, I rebuilt the navigation, visual system and page templates. Accessibility went from 42 to 94 and mobile speed from 31 to 86 on Lighthouse.' },
+];
+const VISUAL_WORK = [
+  { org: 'Visual design · Graphic design · Merchandise', year: '2022', href: 'https://canva.link/86hqehcb306thvz', badge: 'Fashion · Streetwear', cover: __res('./assets/covers/trendgully-cover.webp'), coverPos: 'center 70%', coverAlt: 'Black sweatshirt with a FREEDOM streetwear graphic of a winged statue', title: 'Turning streetwear trends into graphics people want to wear', desc: 'As associate graphic designer, I turned fashion forecasts and client briefs into apparel graphics that sell.' },
+  { org: 'Visual systems · Packaging · Retail collateral', year: '2021–22', href: 'https://canva.link/x5mskzh5zufzotv', badge: 'Fashion · Menswear', cover: __res('./assets/covers/blackberrys-cover.webp'), coverAlt: 'Front and back of a brown Blackberrys gift card with a gold ribbon', title: 'One tag system for 1,500 SKUs at a national menswear brand', desc: 'As graphic designer, I merged 3–8 garment tags per product into one, cutting annual print cost 62%.' }
+];
+const ROLE_WORK = ["/ayurveda","/frontier","/intech","/cafe-n"].map(h => [...WORK, ...RESEARCH].find(p => p.href === h));
+const NAV_H = 120;
+const EMAIL = 'alkamahapatra99@gmail.com';
+// Deck geometry by distance from the active card: x offset (× card width), scale, tilt
+const DECK = { x: [0, 0.64, 1.1, 1.5], s: [1, 0.84, 0.7, 0.6], r: [0, 2.5, 4.5, 6] };
+const DECK_M = { x: [0, 0.07, 0.13, 0.18], s: [1, 0.92, 0.85, 0.8], r: [0, 2, 4, 5] };
+const PRIZE_PHOTOS = [
+  { src: './assets/pitch2win/presenting-closeup.jpg', pos: '50% 38%', caption: 'Pitching Thryve to the judges', alt: 'Alka speaking into a microphone while pitching Thryve at Pitch2Win 2025' },
+  { src: './assets/pitch2win/team-first-place-wide.jpg', pos: '50% 60%', caption: 'First place, with the team and judges', alt: 'Alka with the Thryve team and judges beneath a slide reading “First Place Goes To…”' },
+  { src: './assets/pitch2win/presenting-room.jpg', pos: '50% 50%', caption: 'Mission and vision, live in the room', alt: 'Alka presenting the Thryve mission and vision slide to a room of judges' }
+];
+
+class Component extends DCLogic {
+  state = { section: 'home', story: 0, testiIdx: 0, prizeIdx: 0, tab: 'design', shownTab: 'design', fading: false, vw: 1200 };
+  rootRef = React.createRef();
+  heroRef = React.createRef();
+  timers = {};
+
+  planeEl() {
+    if (!this._plane) this._plane = React.createElement('img', {
+      src: __res('./assets/frontier-plane.png'), alt: '', 'aria-hidden': 'true', className: 'frontier-plane',
+      style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', display: 'block' },
+      ref: (el) => {
+        if (!el || el.__fpObs) return; el.__fpObs = true;
+        new IntersectionObserver(([e]) => { el.classList.toggle('fp-inview', e.isIntersecting); }, { threshold: 0.6 }).observe(el.parentElement.parentElement);
+      }
+    });
+    return this._plane;
+  }
+  componentDidMount() {
+    this.onEsc = (e) => { if (e.key === 'Escape' && this.state.chatOpen) this.setState({ chatOpen: false }); };
+    document.addEventListener('keydown', this.onEsc);
+    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onResize = () => this.setState({ vw: window.innerWidth });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => { this.raf = null; this.updateScroll(); });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.updateScroll();
+    const root = this.rootRef.current || document;
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) this.setState({ section: e.target.dataset.hat }); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    root.querySelectorAll('[data-hat]').forEach(s => this.io.observe(s));
+    if (!this.reduced && (this.props.autoplay ?? true)) this.startTesti();
+    if (location.hash === '#projects' || location.hash === '#work') this.landOnWork();
+  }
+  // Arriving from another page: keep snapping to #projects while layout settles (images/fonts shift it)
+  landOnWork() {
+    history.scrollRestoration = 'manual';
+    let tries = 0, lastTop = null, stable = 0, userMoved = false;
+    const stop = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, stop, { once: true, passive: true }));
+    const tick = () => {
+      if (userMoved || tries++ > 60) return;
+      const el = document.getElementById('projects');
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - NAV_H + 2;
+        window.scrollTo({ top, behavior: 'instant' });
+        stable = lastTop !== null && Math.abs(top - lastTop) < 1 ? stable + 1 : 0;
+        lastTop = top;
+        if (stable >= 4 && document.readyState === 'complete') return;
+      }
+      this.timers.land = setTimeout(tick, 100);
+    };
+    tick();
+  }
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.onEsc);
+    Object.values(this.timers).forEach(t => { clearInterval(t); clearTimeout(t); });
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('scroll', this.onScroll);
+    this.io && this.io.disconnect();
+  }
+  // Scroll progress through the 400vh hero picks the cat story
+  updateScroll() {
+    return;
+    const el = this.heroRef.current; if (!el) return;
+    const r = el.getBoundingClientRect();
+    const total = r.height - (window.innerHeight - NAV_H);
+    const p = total > 0 ? Math.min(Math.max((NAV_H - r.top) / total, 0), 0.999) : 0;
+    const idx = Math.floor(p * STORIES.length);
+    if (idx !== this.state.story) this.setState({ story: idx });
+  }
+  goStory(i) {
+    return this.setState({ story: i });
+    const el = this.heroRef.current; if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - NAV_H;
+    const total = el.offsetHeight - (window.innerHeight - NAV_H);
+    window.scrollTo({ top: top + total * (i + 0.5) / STORIES.length, behavior: this.reduced ? 'auto' : 'smooth' });
+  }
+  scrollToId(id) {
+    const el = document.getElementById(id); if (!el) return;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - NAV_H + 2, behavior: this.reduced ? 'auto' : 'smooth' });
+  }
+  startTesti() {
+    clearInterval(this.timers.testi);
+    this.timers.testi = setInterval(() => this.setState(s => ({ testiIdx: (s.testiIdx + 1) % TESTIMONIALS.length })), 5500);
+  }
+  pauseTesti() { clearInterval(this.timers.testi); clearTimeout(this.timers.testiResume); }
+  resumeTestiLater() {
+    if (this.reduced || !(this.props.autoplay ?? true)) return;
+    clearTimeout(this.timers.testiResume);
+    this.timers.testiResume = setTimeout(() => this.startTesti(), 8000);
+  }
+  goPrize(i) { this.setState({ prizeIdx: (i + PRIZE_PHOTOS.length) % PRIZE_PHOTOS.length }); }
+  goTesti(i) { this.pauseTesti(); this.setState({ testiIdx: (i + TESTIMONIALS.length) % TESTIMONIALS.length }); this.resumeTestiLater(); }
+  selectTab(id) {
+    if (id === this.state.tab) return;
+    this.setState({ tab: id, fading: true });
+    clearTimeout(this.timers.tab);
+    this.timers.tab = setTimeout(() => this.setState({ shownTab: id, fading: false }), 200);
+  }
+
+  scrollCoverRef(src) {
+    this._coverRefs = this._coverRefs || {};
+    return this._coverRefs[src] || (this._coverRefs[src] = (el) => {
+      if (!el || el.__scrollCover) return; el.__scrollCover = true;
+      let blob = null, url = null;
+      const show = () => { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); el.style.backgroundImage = 'url(' + url + ')'; };
+      fetch(src).then(r => r.blob()).then(b => { blob = b; }).catch(() => { el.style.backgroundImage = 'url(' + src + ')'; });
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { const go = () => blob ? show() : setTimeout(go, 80); go(); }
+        else { el.style.backgroundImage = 'none'; }
+      }, { threshold: 0.5 }).observe(el);
+    });
+  }
+  mapWork(list, mobile) { return list.filter(p => !(mobile && p.desktopOnly)).map((p, i) => ({ ...p, ratio: '16 / 9', href: p.href || '#', target: p.external ? '_blank' : '_self', tags: [], badge: (mobile && p.badgeMobile) || p.badge, hasBadge: !!p.badge, hasMedia: !!(p.video || p.gif || p.photo), hasLogo: !!p.logo, orgStyle: p.orgOneLine ? `white-space:nowrap;font-size:min(13px,${(100 / (p.org.length * 0.79 + 0.5)).toFixed(2)}cqi)` : '', media: p.photo ? React.createElement('img', { src: p.photo, alt: p.coverAlt || p.title, loading: 'lazy', decoding: 'async', style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' } }) : p.video ? React.createElement('video', { src: p.video, muted: true, defaultMuted: true, 'aria-hidden': 'true', ref: v => { if (v) { v.muted = true; v.defaultMuted = true; v.volume = 0; v.setAttribute('muted', ''); if (!v.__scrollVid) { v.__scrollVid = true; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.5 }); io.observe(v); } } }, onVolumeChange: e => { const v = e.currentTarget; if (!v.muted) { v.muted = true; v.volume = 0; } }, loop: true, playsInline: true, preload: 'metadata', style: { width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.videoPos || 'center top', display: 'block' } }) : p.gif ? React.createElement('img', { src: p.gif, alt: p.title, style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' } }) : null, featured: !!p.featured, hasVideo: !!p.video, hasGif: !p.video && !!p.gif, noVideo: !p.video && !p.gif && !p.photo, slot: p.slot || `cover-work-${i}`,
+        tagList: (p.tags || []).map((t, j) => ({ label: t, tone: TAG_TONES[(i + j) % TAG_TONES.length] })) })); }
+  renderVals() {
+    if (!this.walkerEl) {
+      const img = (src, extra) => React.createElement('img', { src, className: extra && extra.animation.startsWith('alkaWalk ') ? 'am-walk-2' : 'am-walk-1', alt: extra && extra.animation.startsWith('alkaWalk ') ? '' : 'Illustrated Alka walking with a coffee', 'aria-hidden': extra && extra.animation.startsWith('alkaWalk ') ? 'true' : undefined, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', ...(extra || {}) } });
+      this.walkerEl = React.createElement(React.Fragment, null,
+        img(__res('./assets/alka-walk-1.webp'), { animation: 'alkaWalkA 1s steps(1,end) infinite' }),
+        img(__res('./assets/alka-walk-2.webp'), { animation: 'alkaWalk 1s steps(1,end) infinite' }));
+    }
+    if (!this.iconsEl) {
+      const SETS = [
+        [['milkis', 4, 10, 11, -9], ['figma', 74, 20, 22, 7], ['chatgpt', 6, 58, 12, -6], ['shopify', 78, 60, 16, 6], ['pill:5 years of\nexperience', -1, 36, 0, -3], ['pill:Led design\nteams', 101, 36, 0, 3]],
+        [['claude', 4, 14, 13, -8], ['twix', 70, 16, 26, 8], ['pigcasso', -6, 46, 28, -5], ['illustrator', 80, 60, 13, 6], ['pill:$1M+\nimpact', -1, 26, 0, -3], ['pill:15M+ users\nserved', 101, 36, 0, 3]],
+        [['photoshop', 4, 16, 14, -7], ['toast', 76, 14, 19, 6], ['accessibility', 6, 58, 12, -6], ['michigan', 64, 54, 42, 8], ['pill:4 GPA', -1, 38, 0, -3], ['pill:13+ companies\n& clients', 101, 30, 0, 3]]
+      ];
+      const HOLD = 3, DUR = SETS.length * HOLD;
+      this.iconsEl = React.createElement(React.Fragment, null, SETS.map((set, si) =>
+        React.createElement('div', { key: si, className: 'am-iconset', 'data-set': si, 'aria-hidden': 'true', style: { position: 'absolute', inset: 0, zIndex: 3, pointerEvents: 'none' } },
+          set.map(([n, x0, y, w0, r, ext], ii) => { if (n.startsWith('pill:')) return React.createElement('span', { key: n, style: x0 === -1 ? { position: 'absolute', right: '84%', top: y + '%', transform: 'rotate(' + r + 'deg)' } : x0 === 101 ? { position: 'absolute', left: '80%', top: y + '%', transform: 'rotate(' + r + 'deg)' } : x0 < 50 ? { position: 'absolute', left: (x0 + 5) + '%', top: y + '%', transform: 'rotate(' + r + 'deg)' } : { position: 'absolute', right: (100 - x0 - 12) + '%', top: y + '%', transform: 'rotate(' + r + 'deg)' } },
+            React.createElement('span', { style: { display: 'block', width: 'max-content', whiteSpace: 'pre-line', boxSizing: 'border-box', textAlign: 'center', padding: '5px 10px', borderRadius: 14, background: 'rgba(255,255,255,.62)', border: '1px solid rgba(59,29,42,.1)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', boxShadow: '0 4px 14px rgba(59,29,42,.08)', color: 'var(--ink-900)', font: '500 11px/1.2 var(--font-display)', opacity: 0, animation: 'iconSet ' + DUR + 's ease-out infinite', animationDelay: (si * HOLD) + 's' } }, n.slice(5))); const w = +(w0 * 0.7).toFixed(1), x = x0 < 50 ? x0 + 5 : x0 + 7; return React.createElement('span', { key: n, style: { position: 'absolute', left: x + '%', top: y + '%', width: w + '%', transform: 'rotate(' + r + 'deg)' } },
+            React.createElement('img', { src: __res('./assets/icons/' + n + '.' + (ext || 'png')), alt: '', style: { display: 'block', width: '100%', height: 'auto', opacity: 0, filter: 'drop-shadow(0 6px 10px rgba(59,29,42,.18))', animation: 'iconSet ' + DUR + 's ease-out infinite', animationDelay: (si * HOLD) + 's' } })); }))));
+    }
+    const s = this.state;
+    const mobile = s.vw < 768;
+    const n = TESTIMONIALS.length;
+    const cardW = mobile ? Math.min(s.vw - 64, 420) : Math.min(560, s.vw - 96);
+    const cardH = mobile ? 540 : 470;
+    const G = mobile ? DECK_M : DECK;
+    const activeTab = TABS.find(t => t.key === s.tab);
+    return {
+      walker: this.walkerEl,
+      iconSets: this.iconsEl,
+      openLinkedIn: () => window.open('https://www.linkedin.com/in/alka-mahapatra', '_blank', 'noopener'),
+      copyEmail: () => {
+        const txt = 'alkamahapatra99@gmail.com';
+        const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1800); };
+        const fb = () => { const t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb); else fb();
+      },
+      copyText: this.state.copied ? 'copied ✦' : 'copy', copyBg: this.state.copied ? 'var(--brand)' : 'var(--pink-100)', copyFg: this.state.copied ? 'var(--white)' : 'var(--pink-700)',
+      fullW: { width: '100%' }, rootRef: this.rootRef, heroRef: this.heroRef,
+      navLinks: mobile ? [{ key: 'work', label: 'work' }, { key: 'resume', label: 'about me' }]
+        : [{ key: 'work', label: 'work' }, { key: 'resume', label: 'about me' }, { key: 'playground', label: 'playground' }],
+      navActive: s.section === 'work' ? 'work' : null,
+      navStyle: mobile ? { padding: '14px 16px' } : undefined,
+      ctaLabel: mobile ? null : "let's chat ✦",
+      onCta: () => this.setState({ chatOpen: true }),
+      chatOpen: !!this.state.chatOpen, closeChat: () => this.setState({ chatOpen: false }),
+      onNavigate: (k) => {
+        if (k === 'home') window.scrollTo({ top: 0, behavior: this.reduced ? 'auto' : 'smooth' });
+        else if (k === 'work') this.scrollToId('projects');
+        else if (k === 'resume') (window.AMGo ? window.AMGo('/aboutme-ecommerce') : (window.location.href = '/aboutme-ecommerce'));
+        else if (k === 'playground') (window.AMGo ? window.AMGo('/playground') : (window.location.href = '/playground'));
+      },
+
+      chevron: React.createElement('span', { 'aria-hidden': true, style: { display: 'block', animation: 'bob 1.6s ease-in-out infinite' } },
+        React.createElement('span', { style: { display: 'block', width: 12, height: 12, borderRight: '2.5px solid var(--pink-700)', borderBottom: '2.5px solid var(--pink-700)', transform: 'rotate(45deg)' } })),
+      storyCounter: `scroll ✦ 0${s.story + 1} / 0${STORIES.length}`,
+      heroWrap: mobile ? 'wrap' : 'nowrap', heroH1Fs: mobile ? "clamp(27px,3.4vw,48px)" : "clamp(22px,2.95vw,38px)", heroH1Ws: mobile ? "normal" : "nowrap", heroCopyMax: mobile ? "min(640px,100%)" : "min(680px,100%)", heroH: mobile ? 'auto' : 'calc(100vh - 120px)', heroPadT: mobile ? '40px' : '4px', figW: mobile ? 'min(81.4vw,330px)' : 'clamp(220px,26.4vw,396px)', showDots: !mobile, hideDots: mobile, testiCount: (s.testiIdx + 1) + ' / ' + TESTIMONIALS.length,
+      catSize: mobile ? 'min(240px,32vh,56vw)' : 'min(420px,62vh,34vw)',
+      stories: STORIES.map((st, i) => { const on = i === s.story; return { ...st, opacity: on ? 1 : 0, hidden: on ? undefined : 'true',
+        shift: on ? '0px' : (i < s.story ? '-18px' : '18px') }; }),
+      catImages: STORIES.map((st, i) => { const on = i === s.story; return { src: st.src, alt: on ? st.alt : '', hidden: on ? undefined : 'true',
+        opacity: on ? 1 : 0, scale: on ? 1 : 0.86, rot: on ? '0deg' : (i < s.story ? '-8deg' : '8deg') }; }),
+      ...Object.fromEntries(STORIES.map((st, i) => { const on = i === s.story; return ['cat' + i, { alt: on ? st.alt : '', hidden: on ? undefined : 'true',
+        opacity: on ? 1 : 0, scale: on ? 1 : 0.86, rot: on ? '0deg' : (i < s.story ? '-8deg' : '8deg') }]; })),
+      roles: STORIES.map((st, i) => { const on = i === s.story, pos = ROLE_POS[i]; return {
+        label: st.label, aria: `Show ${st.label}`, current: on ? 'step' : undefined, go: () => this.goStory(i),
+        left: pos.left || 'auto', right: pos.right || 'auto', top: pos.top || 'auto', bottom: pos.bottom || 'auto',
+        tilt: pos.tilt, tone: on ? 'pink' : 'cream', opacity: on ? 1 : 0.6, scale: on ? 1.12 : 0.9 }; }),
+      tabItems: TABS.map(t => ({ key: t.key, label: t.label })), tab: s.tab, selectTab: (k) => this.selectTab(k),
+      activeTabLabel: activeTab.label, panelBg: activeTab.color,
+      gridOpacity: s.fading ? 0 : 1, gridShift: s.fading ? '10px' : '0px',
+      leadProjects: [], firstProjects: this.mapWork(ROLE_WORK, mobile), projects: [], visualWork: [],
+      research: [].filter(r => !(mobile && r.desktopOnly)).map((r, i) => ({ ...r, target: r.external ? '_blank' : '_self', orgStyle: r.orgOneLine ? `white-space:nowrap;font-size:min(13px,${(100 / (r.org.length * 0.79 + 0.5)).toFixed(2)}cqi)` : '', coverRef: r.cover ? this.scrollCoverRef(r.cover) : undefined, href: r.href || '#', slot: 'research-cover-' + (i + 1), isFrontier: !!r.frontier, planeRatio: '691 / 195', planeEl: r.frontier ? this.planeEl() : null, hasBadge: !!r.badge, hasCover: !!r.cover, coverBg: r.cover ? `url("${r.cover}")` : 'none', hasPhoto: !!r.photo, hasLogo: !!r.logo, noCover: !r.cover && !r.frontier && !r.photo, hasOverlay: !!r.overlay })),
+      showArchive: false, goWork: () => this.scrollToId('projects'),
+      openDeck: () => window.open('https://www.canva.com/design/DAG_orrxO_k/tWi-rwNR2bDKdVcvYmg1Jg/view?utm_content=DAG_orrxO_k&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h74f250f02a', '_blank', 'noopener'),
+      deckH: (cardH + 60) + 'px', cardW: cardW + 'px', cardH: cardH + 'px', cardML: (-cardW / 2) + 'px',
+      cardPad: mobile ? '24px 32px' : '36px', quoteFs: mobile ? '15px' : '17px',
+      testimonials: TESTIMONIALS.map((t, i) => {
+        let rel = i - s.testiIdx;
+        if (rel > n / 2) rel -= n; if (rel < -n / 2) rel += n;
+        const a = Math.min(Math.abs(rel), 3), sg = Math.sign(rel), on = rel === 0;
+        return { ...t, parts: toParts(t.quote), hidden: on ? undefined : 'true', z: 20 - Math.abs(rel),
+          x: (sg * G.x[a] * cardW) + 'px', scale: G.s[a], rot: (sg * G.r[a]) + 'deg',
+          opacity: Math.abs(rel) >= 3 ? 0 : 1, pe: Math.abs(rel) >= 3 ? 'none' : 'auto',
+          bg: on ? 'var(--white)' : 'var(--pink-50)', bd: on ? 'var(--ink-900)' : 'var(--pink-200)', shadow: on ? 'var(--shadow-pop)' : 'none',
+          contentOp: on ? 1 : (mobile ? 0 : 0.85),
+          initials: t.name.split(' ').map(w => w[0]).join(''), slot: 'avatar-' + t.name.split(' ')[0].toLowerCase(),
+          current: on ? 'true' : undefined, dotW: on ? '28px' : '8px', dotColor: on ? 'var(--pink-700)' : 'var(--pink-300)',
+          dotLabel: `Testimonial ${i + 1}: ${t.name}`, go: () => this.goTesti(i) };
+      }),
+      prizePhotos: PRIZE_PHOTOS.map((p, i) => { const on = i === s.prizeIdx; return {
+        src: __res(p.src), alt: p.alt, fit: p.fit || 'cover', pos: p.pos || '50% 50%', bg: p.bg || 'var(--ink-900)',
+        hidden: on ? undefined : 'true', opacity: on ? 1 : 0, current: on ? 'true' : undefined,
+        thumbBd: on ? 'var(--pink-300)' : 'transparent', thumbOp: on ? 1 : 0.5,
+        label: `Photo ${i + 1}: ${p.caption}`, go: () => this.setState({ prizeIdx: i }) }; }),
+      prizeCaption: PRIZE_PHOTOS[s.prizeIdx].caption, prizeCount: (s.prizeIdx + 1) + ' / ' + PRIZE_PHOTOS.length,
+      prevPrize: () => this.goPrize(s.prizeIdx - 1), nextPrize: () => this.goPrize(s.prizeIdx + 1),
+      copyEmail: () => { if (!window.AMCopyEmail) return; window.AMCopyEmail().then(() => { this.setState({ emailCopied: true }); clearTimeout(this._copyT); this._copyT = setTimeout(() => this.setState({ emailCopied: false }), 1800); }); },
+      copyText: s.emailCopied ? 'copied \u2726' : 'copy email',
+      copyLabel: s.emailCopied ? 'Email address copied' : 'Copy email address ' + (window.AMEmail || ''),
+      openCoffee: () => { if (window.AMOpenChat) window.AMOpenChat(); },
+      onPrizeKey: (e) => { if (e.key === 'ArrowLeft') this.goPrize(s.prizeIdx - 1); if (e.key === 'ArrowRight') this.goPrize(s.prizeIdx + 1); },
+      prizeTouchStart: (e) => { const p = e.touches[0]; this.px = p.clientX; this.py = p.clientY; },
+      prizeTouchEnd: (e) => { if (this.px == null) return; const p = e.changedTouches[0], dx = p.clientX - this.px, dy = p.clientY - this.py; this.px = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) this.goPrize(s.prizeIdx + (dx < 0 ? 1 : -1)); },
+      prevTesti: () => this.goTesti(s.testiIdx - 1), nextTesti: () => this.goTesti(s.testiIdx + 1),
+      isMobile: mobile, isDesktop: !mobile, bottomArrowDisp: mobile ? 'none' : 'grid', sideArrowTop: (20 + cardH / 2 - 22) + 'px', sideArrowEdge: `calc(50% - ${cardW / 2 + 22}px)`,
+      testiTouchStart: (e) => { const p = e.touches[0]; this.tx = p.clientX; this.ty = p.clientY; },
+      testiTouchEnd: (e) => { if (this.tx == null) return; const p = e.changedTouches[0], dx = p.clientX - this.tx, dy = p.clientY - this.ty; this.tx = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) this.goTesti(s.testiIdx + (dx < 0 ? 1 : -1)); },
+      pauseTesti: () => this.pauseTesti(), resumeTestiLater: () => this.resumeTestiLater(),
+      onTestimonialKey: (e) => { if (e.key === 'ArrowLeft') this.goTesti(s.testiIdx - 1); if (e.key === 'ArrowRight') this.goTesti(s.testiIdx + 1); }
+    };
+  }
+}
+</script>
+</body>
+</html>

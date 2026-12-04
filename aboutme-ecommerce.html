@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<title>About Me | Alka Mahapatra · UX/CX Designer</title>
+<meta name="robots" content="noindex">
+<meta name="am-role" content="ecommerce">
+<meta name="color-scheme" content="light">
+<meta name="view-transition" content="same-origin">
+<style>html,body{background:#FFFCF5;color-scheme:light}@view-transition{navigation:auto}</style>
+<script src="./support.js"></script>
+<script src="/clarity.js" async></script>
+<!-- a11y: see a11y.css / a11y.js -->
+<style>
+/* Accessibility overrides (WCAG 2.1 AA contrast). fix-export.sh inlines this into every
+   page's <head>, so it survives a fresh Claude Design export. Rules are prefixed with
+   `html body` to outrank the exported !important styles they replace. */
+
+/* pink-600 text on the pale pink chip is 4.3:1; pink-700 is 5.0:1 */
+html body .toggle button[aria-selected="true"],
+html body .dec-tabs button[aria-selected="true"],
+html body .dec-tabs button[aria-selected="true"] span,
+html body .tab[aria-selected="true"],
+html body .tag.bad,
+html body .pdrop,
+html body .stops a.active[aria-current]{color:#B03355}
+
+/* Frontier: darker granite green, orange feature labels, and the booking-UI mockups */
+:root:has(#psychViz){--granite:#43754A}
+html body .fnum{color:#AC5F0C}
+html body .fr-legs small,html body .fr-dl{color:#707070}
+html body .fr-chip{background:#707070}
+html body .rd-low{color:#2D8453}
+html body .rd-pb[style*="--p:#2fae74"]{--p:#268F5F!important}
+html body .rd-pb[data-c="1"].picked{background:#46805B;border-color:#46805B}
+html body .rd-card[style*="--t:#4cb37a"]{--t:#378359!important}
+html body .rd-big[style*="#12b26b"]{background:#0E8651!important}
+html body .rd-big[style*="#2f8a57"]{background:#2D8453!important}
+
+/* Ayurveda: steps not in focus were dimmed to 40%, which drops body text to ~2:1 */
+html body .orig .callout:not(.on){opacity:.8}
+
+/* Visually hidden, still read by screen readers */
+.a11y-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+<script src="./a11y.js" defer></script>
+<!-- /a11y -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/fonts.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/colors.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/typography.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/spacing.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/effects.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/tokens/patterns.css"></link>
+<link rel="stylesheet" href="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/styles.css"></link>
+<script src="_ds/pink-whimsy-design-system-dd5f6817-60f6-4a58-8d80-94aa49022c1a/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<script src="./transition.js"></script>
+<style>
+html{scroll-behavior:smooth}html,body{overflow-x:clip;max-width:100%}
+body{margin:0;background:var(--cream);color:var(--ink-900);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+a,button,[role=button]{cursor:pointer}
+a{color:var(--pink-700)}
+a:hover{color:var(--pink-600)}
+*:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+nav img{height:86px !important}
+nav > div > a{font-size:20px !important;padding:12px 21px !important}
+nav > div > button{height:47px !important;padding:0 21px !important;font-size:17px !important}
+@media (prefers-reduced-motion: reduce){*{transition-duration:0.01ms !important}html{scroll-behavior:auto}}
+p,li,blockquote,figcaption,dd{text-wrap-style:pretty}
+h1,h2,h3,h4{text-wrap-style:balance}
+/* intro */
+.am-bio{margin:0;text-align:left;font-size:17px;line-height:1.65;color:var(--ink-700)}
+.am-bio strong{color:var(--ink-900);font-weight:600}
+/* journey timeline */
+.g-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+.g-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-700)}
+.g-legend li{display:flex;align-items:center;gap:8px}
+.g-legend i{width:22px;height:10px;border-radius:99px;display:block}
+.tl-card{background:var(--white);border:1.5px solid var(--pink-200);border-radius:24px;overflow:hidden}
+.tl-scroll{padding:0 28px}
+.tl-plot{position:relative;height:calc(var(--ax) + 34px)}
+.tl-axis{position:absolute;left:0;right:0;top:var(--ax);height:2px;background:var(--pink-200);border-radius:2px}
+.tl-yr{position:absolute;top:var(--ax);width:10%;padding-top:10px;text-align:center;font:500 12px/1.2 var(--font-mono);letter-spacing:.04em;color:var(--ink-500)}
+.tl-yr::before{content:"";position:absolute;left:0;top:-4px;width:2px;height:10px;border-radius:2px;background:var(--pink-200)}
+.tl-now{position:absolute;top:36px;height:calc(var(--ax) - 28px);width:0;border-left:2px dashed var(--pink-300)}
+.tl-now span{position:absolute;top:-18px;left:-14px;font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pink-700)}
+.tl-pill{all:unset;box-sizing:border-box;position:absolute;height:8px;min-width:8px;border-radius:99px;background:var(--c);cursor:pointer;transition:box-shadow var(--dur-fast)}
+.tl-pill::before{content:"";position:absolute;inset:-3px -2px}
+.tl-pill:hover,.tl-pill:focus-visible{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--c);z-index:3}
+.tl-pill[aria-pressed="true"],.tl-pill[aria-pressed="true"]:hover{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--ink-900);z-index:2}
+.tl-pill:focus-visible{outline:3px solid var(--sky);outline-offset:6px}
+.st-mono{display:grid;place-items:center;width:100%;height:100%;border-radius:14px;color:var(--ink-900);font:600 22px/1 var(--font-display)}
+.tl-tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,4px);display:flex;flex-direction:column;gap:1px;padding:7px 11px;border-radius:12px;background:var(--ink-900);color:var(--white);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--dur-fast),transform var(--dur-base) var(--ease-soft)}
+.tl-tip b{font:600 14px/1.25 var(--font-display)}
+.tl-tip span{font-size:12px;line-height:1.3;opacity:.85}
+.tl-tip.l{left:0;transform:translate(0,4px)}
+.tl-tip.r{left:auto;right:0;transform:translate(0,4px)}
+.tl-pill:hover .tl-tip,.tl-pill:focus-visible .tl-tip{opacity:1;transform:translate(-50%,0)}
+.tl-pill:hover .tl-tip.l,.tl-pill:focus-visible .tl-tip.l,.tl-pill:hover .tl-tip.r,.tl-pill:focus-visible .tl-tip.r{transform:translate(0,0)}
+.st-detail{border-top:1.5px solid var(--pink-100);padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.st-head{display:flex;gap:16px;align-items:center}
+.st-head .lg{flex:none;width:52px;height:52px}
+.st-detail h3{margin:0;font:600 19px/1.3 var(--font-display)}
+.st-detail p{margin:0;color:var(--ink-700)}
+.st-when{font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)}
+.st-photos{display:flex;flex-wrap:wrap;gap:12px}
+.st-photos > div{width:min(200px,45%);aspect-ratio:16/10}
+@media (prefers-reduced-motion: reduce){.tl-pill,.tl-tip{transition:none}}
+/* skills flower */
+/* text sits at a fixed top and only grows downward as the selection changes */
+.sk-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,56px);align-items:start}
+.sk-text{display:flex;flex-direction:column;gap:28px}
+.sk-tt{display:flex;flex-direction:column;gap:8px}
+.sk-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.sk-plot .pt{transition:fill-opacity var(--dur-base)}
+.sk-plot [role=button]{cursor:pointer;outline:none}
+.sk-plot [role=button]:focus-visible .hit{stroke:var(--sky);stroke-width:3;stroke-opacity:1}
+.sk-plot .rl{font:600 19px/1 var(--font-display);fill:var(--ink-900)}
+.sk-plot .ol{font:500 12.5px/1 var(--font-body);fill:var(--ink-700)}
+.sk-plot .ol.on{font-weight:700;fill:var(--pink-700)}
+.sk-plot .me{font:400 30px/1 var(--font-script);fill:var(--brand-deep)}
+.sk-plot .ring{font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;fill:var(--ink-500)}
+.sk-detail{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sk-hint{margin:6px 0 0;text-align:center;font:500 11px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-500)}
+.sk-kick{margin:0;font:500 13px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pink-700)}
+.sk-tt h2,.sk-detail h3{margin:0;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display)}
+.sk-body{margin:0;font-size:17px;line-height:1.6;color:var(--ink-700)}
+.sk-tags{display:flex;flex-wrap:wrap;gap:8px}
+.sk-tags span{background:#FFEEF2!important}
+.sk-proof{margin:0;font-size:15px;line-height:1.5;color:var(--pink-700)}
+.sk-proof span{color:var(--pink-400)}
+@media (max-width:760px){.sk-card{grid-template-columns:1fr;grid-template-areas:'head' 'plot' 'detail';row-gap:28px}.sk-text{display:contents}.sk-head{grid-area:head}.sk-plot{grid-area:plot}.sk-detail{grid-area:detail}.sk-plot{max-width:440px;margin:0 auto;width:100%}.sk-plot .rl{font-size:21px}}
+@media (prefers-reduced-motion: reduce){.sk-plot .pt{transition:none}}
+/* phones: vertical timeline, newest first, tap a step to open it */
+.tv{display:none;position:relative;list-style:none;margin:0;padding:0}
+.tv::before{content:"";position:absolute;left:11px;top:6px;bottom:24px;width:2px;border-radius:2px;background:var(--pink-200)}
+.tv-yr{position:relative;padding:18px 0 8px 32px;font:600 13px/1 var(--font-mono);letter-spacing:.08em;color:var(--pink-700)}
+.tv-yr:first-child{padding-top:0}
+.tv-yr::before{content:"";position:absolute;left:4px;bottom:7px;width:16px;height:2px;border-radius:2px;background:var(--pink-300)}
+.tv-it{position:relative;padding:0 0 8px 32px}
+.tv-dot{position:absolute;left:5px;top:21px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--cream);z-index:1}
+.tv-card{background:var(--white);border:1.5px solid var(--pink-100);border-radius:18px;transition:border-color var(--dur-fast)}
+.tv-it[data-open="true"] .tv-card{border-color:var(--pink-300)}
+.tv-btn{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;border-radius:18px}
+.tv-btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.tv-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tv-org{font:600 16px/1.3 var(--font-display);color:var(--ink-900)}
+.tv-role{font-size:14px;line-height:1.4;color:var(--ink-700)}
+.tv-when{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font:500 11px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-500)}
+.tv-len{padding:2px 7px;border-radius:99px;background:var(--tint);color:var(--ink-700)}
+.tv-chev{flex:none;margin-top:3px;color:var(--pink-400);transition:transform var(--dur-base) var(--ease-soft)}
+.tv-it[data-open="true"] .tv-chev{transform:rotate(180deg)}
+.tv-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--dur-base) var(--ease-soft),visibility 0s var(--dur-base)}
+.tv-it[data-open="true"] .tv-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--dur-base) var(--ease-soft)}
+.tv-in{overflow:hidden;min-height:0}
+.tv-in > div{padding:0 14px 16px;display:flex;flex-direction:column;gap:12px}
+.tv-in .lg{width:40px;height:40px}
+.tv-in p{margin:0}
+.tv-in p:not(.st-when){font-size:15px;line-height:1.55;color:var(--ink-700)}
+.tv-in .st-photos > div{width:calc(50% - 6px)}
+@media (prefers-reduced-motion: reduce){.tv-body,.tv-chev{transition:none}}
+@media (max-width:640px){
+  .tl-card{display:none}
+  .tv{display:block}
+}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--cream);color:var(--ink-900);font-size:16px;line-height:1.55">
+<div style="position:sticky;top:0;z-index:50">
+  <x-import component-from-global-scope="site-header" from="./site-chrome.js" active="resume" hint-size="100%,78px"></x-import>
+</div>
+
+<main style="max-width:920px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px) 144px;display:flex;flex-direction:column;gap:clamp(56px,6vw,80px)">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:{{ heroJustify }};gap:clamp(28px,5vw,56px)">
+    <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;align-items:{{ heroAlign }};text-align:{{ heroText }};gap:22px">
+    <div style="display:flex;flex-direction:column;align-items:{{ heroAlign }};gap:8px">
+      <div style="display:flex;align-items:center;justify-content:{{ heroJustify }};gap:14px;width:100%">
+        <h1 style="margin:0;font:600 min(clamp(32px,3.8vw,40px),calc((100vw - 160px) / 10.6))/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink-900);white-space:nowrap">I am a <span style="font:400 1.05em/1 var(--font-script);color:var(--brand);white-space:nowrap">UX/CX Designer</span></h1>
+        <button onClick="{{ openLinkedIn }}" aria-label="LinkedIn profile" style="flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:var(--pink-100);color:var(--pink-700);display:grid;place-items:center;cursor:pointer;transition:transform var(--dur-base) var(--ease-bouncy),background var(--dur-fast)" style-hover="background:var(--pink-200);transform:translateY(-2px)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></button>
+      </div>
+      <p style="margin:0;display:flex;flex-wrap:wrap;justify-content:{{ heroJustify }};gap:6px 10px;font:500 13px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)"><span>New York</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Available immediately</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Open to relocation</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>EAD valid through May 7, 2027</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>STEM OPT extension eligible</span></p>
+    </div>
+    <p class="am-bio">I’ve spent <strong>5+ years</strong> designing digital products, and my deepest work is in <strong>e-commerce</strong>. At a global wellness brand I went from UX designer to <strong>UX manager of 5 designers</strong>, using <strong>A/B tests, heatmaps and session recordings</strong> to find where shoppers dropped off, then redesigning landing pages, checkout and the app. Web conversion rose <strong>10.6%</strong> and app conversion <strong>50%</strong>. I’ve also made <strong>airline booking</strong> honest without losing upsell revenue and made <strong>B2B buying</strong> easier for industrial buyers. My <strong>graphic design roots</strong> in fashion retail mean the work looks as good as it converts, and I build <strong>accessibility</strong> in from day one.</p>
+    </div>
+  </header>
+
+    <section aria-label="Skills" style="display:flex;flex-direction:column;gap:22px">
+      <div class="sk-card">
+        <div class="sk-text">
+        <sc-if value="{{ skillHead }}" hint-placeholder-val="{{ true }}">
+          <div class="sk-head sk-tt"><p class="sk-kick">How I work</p><h2>End-to-end approach</h2></div>
+        </sc-if>
+        <div class="sk-detail" aria-live="polite">
+          <sc-if value="{{ skill.title }}" hint-placeholder-val="{{ false }}">
+            <div class="sk-tt"><p class="sk-kick">{{ skill.kick }}</p><h3>{{ skill.title }}</h3></div>
+          </sc-if>
+          <p class="sk-body">{{ skill.body }}</p>
+          <div class="sk-tags">
+            <sc-for list="{{ skill.items }}" as="t" hint-placeholder-count="6">
+              <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="pink" hint-size="90px,32px">{{ t }}</x-import>
+            </sc-for>
+          </div>
+          <p class="sk-proof"><span aria-hidden="true">✦</span> {{ skill.proof }}</p>
+        </div>
+        </div>
+        <div class="sk-plot">{{ skillMap }}<p class="sk-hint">hover or tap to explore</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="jr-h" style="display:flex;flex-direction:column;gap:22px">
+      <div id="jr-h"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Education &amp; experience" title="my" script="journey" size="m" hint-size="100%,60px"></x-import></div>
+      <div class="g-top">
+        <ul class="g-legend" aria-label="Legend">
+          <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="3">
+            <li><i style="background:{{ k.color }}" aria-hidden="true"></i>{{ k.label }}</li>
+          </sc-for>
+        </ul>
+      </div>
+      <div class="tl-card">
+        <div class="st-scroll tl-scroll">
+          <div class="tl-plot" style="--ax:{{ axisY }}">
+            <div class="tl-axis" aria-hidden="true"></div>
+            <sc-for list="{{ years }}" as="y" hint-placeholder-count="10">
+              <span class="tl-yr" style="left:{{ y.left }}" aria-hidden="true">{{ y.label }}</span>
+            </sc-for>
+            <span class="tl-now" style="left:{{ nowLeft }}" aria-hidden="true"><span>now</span></span>
+            <ol aria-label="Education and experience, oldest to newest" style="list-style:none;margin:0;padding:0">
+              <sc-for list="{{ journey }}" as="x" hint-placeholder-count="11">
+                <li><button type="button" class="tl-pill" onClick="{{ x.select }}" aria-pressed="{{ x.on }}" aria-label="{{ x.label }}" style="left:{{ x.left }};width:calc({{ x.width }} - 3px);top:{{ x.top }};--c:{{ x.c }}">
+                  <span class="{{ x.tipCls }}" aria-hidden="true"><b>{{ x.org }}</b><span>{{ x.title }} · {{ x.when }}</span></span>
+                </button></li>
+              </sc-for>
+            </ol>
+          </div>
+        </div>
+        <div class="st-detail" aria-live="polite">
+          <div class="st-head">
+            <div class="lg">
+              <sc-if value="{{ cur.hasLogo }}" hint-placeholder-val="{{ true }}"><image-slot id="{{ cur.logo }}" shape="rounded" radius="14" placeholder="Logo" style="width:100%;height:100%;background:transparent"></image-slot></sc-if>
+              <sc-if value="{{ cur.mono }}" hint-placeholder-val="{{ false }}"><span class="st-mono" aria-hidden="true" style="background:{{ cur.tint }}">{{ cur.mono }}</span></sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+              <h3>{{ cur.title }} <span style="color:var(--pink-400)">@</span> <span style="color:var(--pink-700)">{{ cur.org }}</span></h3>
+              <p class="st-when">{{ cur.when }} · {{ cur.where }}</p>
+            </div>
+          </div>
+          <p>{{ cur.desc }}</p>
+          <sc-if value="{{ cur.hasPhotos }}" hint-placeholder-val="{{ false }}">
+            <div class="st-photos">
+              <sc-for list="{{ cur.photos }}" as="ph" hint-placeholder-count="2">
+                <div><image-slot id="{{ ph }}" shape="rounded" radius="16" placeholder="Photo" style="width:100%;height:100%;background:var(--pink-50)"></image-slot></div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <ol class="tv" aria-label="Education and experience, newest first">
+        <sc-for list="{{ journeyV }}" as="x" hint-placeholder-count="14">
+          <sc-if value="{{ x.yearMark }}" hint-placeholder-val="{{ false }}"><li class="tv-yr" aria-hidden="true">{{ x.yearMark }}</li></sc-if>
+          <li class="tv-it" data-open="{{ x.open }}" style="--c:{{ x.c }};--tint:{{ x.tint }}">
+            <span class="tv-dot" aria-hidden="true"></span>
+            <div class="tv-card">
+              <button type="button" class="tv-btn" onClick="{{ x.toggle }}" aria-expanded="{{ x.open }}">
+                <span class="tv-txt">
+                  <span class="tv-org">{{ x.org }}</span>
+                  <span class="tv-role">{{ x.title }}</span>
+                  <span class="tv-when"><span>{{ x.when }}</span><span class="tv-len">{{ x.len }}</span></span>
+                </span>
+                <svg class="tv-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div class="tv-body"><div class="tv-in"><div>
+                <p class="st-when">{{ x.where }}</p>
+                <p>{{ x.desc }}</p>
+                <sc-if value="{{ x.hasPhotos }}" hint-placeholder-val="{{ false }}">
+                  <div class="st-photos">
+                    <sc-for list="{{ x.photos }}" as="ph" hint-placeholder-count="2">
+                      <div><image-slot id="{{ ph }}" shape="rounded" radius="14" placeholder="Photo" style="width:100%;height:100%;background:var(--pink-50)"></image-slot></div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div></div></div>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+</main>
+<x-import component-from-global-scope="site-footer" from="./site-chrome.js" hint-size="100%,170px"></x-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script >
+const EXPERIENCE = [
+  { title: 'UX Designer', org: 'Cocoon Technologies', s: [2026, 7], e: null, kind: 'ux', when: 'Jul 2026 – Present', where: 'New York', logo: 'logo-cocoon',
+    desc: 'Designing high-stakes consumer flows (onboarding, live communication, notifications, consent and emergency contacts) where privacy, safety and accessibility all get a seat at the table.' },
+  { title: 'Product Designer and Researcher', org: 'Haptiq', s: [2025, 6], e: [2026, 6], kind: 'ux', when: 'Jun 2025 – Jun 2026', where: 'New York', logo: 'logo-haptiq',
+    desc: 'Turned tangled B2B workflows (service ticketing, pricing, product configuration, CMS and admin tools) into clear product direction, one interview and Figma variant at a time.' },
+  { title: 'UX Designer', org: 'Michigan Publishing, University of Michigan', s: [2025, 2], e: [2025, 5], kind: 'ux', when: 'Feb 2025 – May 2025', where: 'Ann Arbor, USA', logo: 'logo-michigan-publishing',
+    desc: 'Tabbed, swiped and screen-read (VoiceOver, NVDA, TalkBack) through e-book publishing against WCAG 2.2 AA, then turned the barriers into a prioritized remediation roadmap.' },
+  { title: 'UX Researcher (academic client project)', org: 'Quora', s: [2025, 1], e: [2025, 4], kind: 'ux', when: 'Jan 2025 – Apr 2025', where: 'Ann Arbor, USA', logo: null, mono: 'Q', noPhotos: true,
+    desc: 'Studied how people use Poe, Quora’s AI platform, through interviews and usability tests, and turned the friction into product recommendations.' },
+  { title: 'Lead UX Designer, UX Manager', org: 'Transformative Learning Solutions', s: [2022, 10], e: [2024, 5], kind: 'ux', when: 'Oct 2022 – May 2024', where: 'Gurugram, India', logo: 'logo-transformative',
+    desc: 'Started out running A/B tests, heatmaps and session recordings on a global wellness e-commerce platform, then was promoted to lead: mentored 5 designers and drove +10.6% web conversion, +35% engagement and +50% app conversion (~$100K impact).' },
+  { title: 'UX/UI Designer', org: 'Network for Conserving Central India', s: [2022, 7], e: [2022, 9], kind: 'ux', when: 'Jul 2022 – Sep 2022', where: 'India', logo: 'logo-ncci',
+    desc: 'Untangled a jungle of content so people could finally find their way (pun very much intended).' },
+  { title: 'Associate UX UI Designer', org: 'Kandle', s: [2022, 5], e: [2022, 6], kind: 'ux', when: 'May 2022 – Jun 2022', where: 'Gurugram, India', logo: 'logo-kandle',
+    desc: 'Took a fintech product from 0→1, side by side with the founder and developers.' },
+  { title: 'Associate Graphic Designer', org: 'Trendgully', s: [2022, 3], e: [2022, 4], kind: 'gfx', when: 'Mar 2022 – Apr 2022', where: 'India', logo: 'logo-trendgully',
+    desc: 'Turned streetwear forecasts into graphics people actually wanted to wear.' },
+  { title: 'Senior Executive Graphic Designer', org: 'Blackberrys Menswear', s: [2021, 1], e: [2022, 2], kind: 'gfx', when: 'Jan 2021 – Feb 2022', where: 'Gurugram, India', logo: 'logo-blackberrys',
+    desc: 'Joined for my NIFT graduation project, taking a knitwear collection from consumer research to production (Top 3 Industry Project, NIFT Delhi). They kept me on full-time, where I squeezed 3–8 garment tags into one scalable system and cut annual production costs by 62%.' },
+  { title: 'Research Analyst, GI Tag for Odisha Silver Filigree', org: 'Arvora', s: [2020, 11], e: [2020, 12], kind: 'gfx', when: 'Nov 2020 – Dec 2020', where: 'Bhubaneswar, India', logo: 'logo-arvora',
+    desc: 'Sat with artisans to document Cuttack’s silver filigree for the Government of Odisha’s GI initiative.' },
+  { title: 'Summer Intern', org: 'Odisha Crafts Museum – Kalabhoomi', s: [2019, 7], e: [2019, 7], kind: 'gfx', when: 'Jul 2019', where: 'Bhubaneswar, India', logo: null, mono: 'K', noPhotos: true,
+    desc: 'Made graphics and social posts celebrating Odisha’s craft heritage and museum programs.' }
+];
+const EDUCATION = [
+  { title: 'M.S. in UX Research & Design', org: 'University of Michigan', short: 'University of Michigan', s: [2024, 8], e: [2026, 5], kind: 'edu', when: '2024 – 2026', where: 'Ann Arbor, USA', logo: 'logo-umich',
+    desc: 'Interaction design, UX research, information architecture and accessibility · GPA 4.0 / 4.0' },
+  { title: 'Google UX Design Professional Certificate', org: 'Google', s: [2022, 3], e: [2022, 9], kind: 'edu', when: '2022', where: 'Online', logo: null, mono: 'G', noPhotos: true,
+    desc: 'Learned the UX process end to end (empathy maps, wireframes, prototypes and usability studies) while moving from graphic design into UX.' },
+  { title: 'Bachelor of Design', org: 'National Institute of Fashion Technology', short: 'NIFT Delhi', s: [2017, 7], e: [2021, 5], kind: 'edu', when: '2017 – 2021', where: 'New Delhi, India', logo: 'logo-nift',
+    desc: 'Consumer research, visual communication, typography and brand storytelling · GPA 8.0 / 10.0' }
+];
+const NO_PHOTOS = ['logo-haptiq', 'logo-cocoon', 'logo-michigan-publishing', 'logo-ncci', 'logo-kandle', 'logo-trendgully'];
+// Skills flower: five overlapping roles (clockwise from the top), the hybrid skill where each
+// neighbouring pair overlaps, me in the middle and accessibility as a ring around all of it.
+const SK_ROLES = [
+  { id: 'strat', l1: 'Product', l2: 'strategy', hat: 'PM hat', c: 'var(--lemon)', ink: '#8A5A00', tone: 'lemon',
+    kick: 'Overlaps with product management', title: 'Product strategy',
+    body: 'Framing the right problem before designing the solution, then tying the work to the metrics the business cares about.',
+    items: ['Problem framing', 'Prioritization', 'Success metrics & KPIs', 'Stakeholder workshops', 'Competitive analysis', 'Roadmap input'],
+    proof: 'At Haptiq I turned tangled B2B workflows into clear product direction.' },
+  { id: 'res', l1: 'UX', l2: 'research', hat: 'Researcher hat', c: 'var(--sky)', ink: '#1F6A8A', tone: 'sky',
+    kick: 'Overlaps with UX research', title: 'UX research',
+    body: 'Getting real people into the room, from first interviews to synthesis that a whole team can act on.',
+    items: ['Stakeholder & user interviews', 'Surveys', 'Diary studies', 'Contextual inquiry', 'Journey mapping', 'Affinity mapping', '20+ research methods'],
+    proof: 'M.S. in UX Research & Design, University of Michigan (GPA 4.0).' },
+  { id: 'ux', l1: 'Interaction', l2: 'design', hat: 'Designer hat', c: 'var(--pink-300)', ink: 'var(--pink-700)', tone: 'pink',
+    kick: 'My home base', title: 'Interaction & UX design',
+    body: 'Structuring how a product works: what goes where, how people move through it and what happens when things go wrong.',
+    items: ['Information architecture', 'User flows', 'Interaction design', 'Wireframing', 'Prototyping', 'Responsive web', 'Native mobile', 'Figma', 'FigJam', 'Miro'],
+    proof: 'Lead UX Designer at Transformative Learning Solutions, mentoring 5 designers.' },
+  { id: 'vis', l1: 'Visual', l2: 'design', hat: 'Visual hat', c: 'var(--tangerine)', ink: '#9A4F00', tone: 'tangerine',
+    kick: 'Overlaps with visual & brand design', title: 'Visual design',
+    body: 'A graphic design and NIFT background means typography, colour and brand storytelling come built in, not bolted on.',
+    items: ['Typography', 'Colour & layout', 'Brand & identity', 'Illustration', 'Motion', 'Print & packaging', 'Photoshop', 'Illustrator', 'InDesign', 'After Effects'],
+    proof: 'Bachelor of Design, NIFT Delhi · Senior graphic designer at Blackberrys.' },
+  { id: 'build', l1: 'Front-end', l2: 'build', hat: 'Builder hat', c: 'var(--olivine)', ink: '#2F6B3A', tone: 'matcha',
+    kick: 'Overlaps with front-end development', title: 'Front-end build',
+    body: 'With AI coding tools I take ideas from Figma to working code myself, from quick prototypes to full websites.',
+    items: ['HTML/CSS', 'Claude (Code & Design)', 'Cursor', 'Figma Make', 'v0', 'Lovable', 'Base44', 'ChatGPT', 'Keeps experimenting ✦'],
+    proof: 'I designed and built this portfolio myself with Claude Code.' }
+];
+const SK_OVERLAPS = [
+  { id: 'disc', label: 'Discovery', a: 'strat', b: 'res', tone: 'sky',
+    kick: 'Strategy × research', title: 'Discovery',
+    body: 'Turning what users say and do into opportunities worth pursuing, and deciding which ones come first.',
+    items: ['Opportunity mapping', 'Jobs to be done', 'Evidence-based prioritization', 'Research roadmaps'],
+    proof: 'For Quora’s Poe, interviews and usability tests became product recommendations.' },
+  { id: 'test', label: 'Test & iterate', a: 'res', b: 'ux', tone: 'pink',
+    kick: 'Research × design', title: 'Test & iterate',
+    body: 'Putting designs in front of people early and often, and letting what breaks shape the next version.',
+    items: ['Usability testing', 'Heuristic evaluation', 'Concept testing', 'Rapid iteration'],
+    proof: 'At Haptiq, one interview and one Figma variant at a time.' },
+  { id: 'sys', label: 'UI systems', a: 'ux', b: 'vis', tone: 'tangerine',
+    kick: 'Design × visual', title: 'Design systems & UI',
+    body: 'Polished, high-fidelity UI built from reusable parts, so products stay consistent as they grow.',
+    items: ['High-fidelity UI', 'Design systems', 'Components & tokens', 'Microinteractions'],
+    proof: 'Squeezed 3–8 garment tags into one scalable system, cutting production costs by 62%.' },
+  { id: 'code', label: 'Design to code', a: 'vis', b: 'build', tone: 'matcha',
+    kick: 'Visual × build', title: 'Design to code',
+    body: 'Specs developers can actually build from, or skipping the handoff entirely and shipping the pixels myself.',
+    items: ['Dev handoff & specs', 'Coded prototypes', 'Responsive builds', 'Shipping websites solo'],
+    proof: 'Took a fintech product 0→1 side by side with Kandle’s founder and developers.' },
+  { id: 'exp', label: 'Experiments', a: 'build', b: 'strat', tone: 'lemon',
+    kick: 'Build × strategy', title: 'Experiments & CRO',
+    body: 'Shipping changes as tests and reading the numbers, so design decisions pay for themselves.',
+    items: ['A/B testing', 'Funnel analysis', 'Conversion (CRO)', 'GA4', 'Hotjar', 'Microsoft Clarity'],
+    proof: '+10.6% web conversion and +50% app conversion (~$100K impact) at Transformative Learning.' }
+];
+const SK_CENTER = { id: 'me', c: 'var(--brand)', ink: 'var(--pink-700)', tone: 'pink',
+  kick: '', title: '',
+  body: 'I find where shoppers hesitate, design the fix, make it look good and test it live. Fewer handoffs and faster wins on conversion.',
+  items: ['CRO & A/B testing', 'Funnel analysis', 'UX & UI', 'Visual design', 'Front-end', 'Accessibility'],
+  proof: '+10.6% web conversion and +50% app conversion (~$100K impact) for a global wellness e-commerce brand.' };
+const SK_RING = { id: 'a11y', c: 'var(--mint)', ink: '#2C6B5C', tone: 'mint',
+  kick: 'Wrapped around everything', title: 'Accessible by default',
+  body: 'Accessibility isn’t one petal. It runs through every role, from the first wireframe to the final line of code.',
+  items: ['WCAG 2.2 AA', 'Section 508', 'VPAT', 'VoiceOver, NVDA & TalkBack', 'Axe', 'Automated & manual audits'],
+  proof: 'Audited Michigan Publishing’s e-books against WCAG 2.2 AA and wrote the remediation roadmap.' };
+const SK = { C: 240, D: 95, R: 120, RING: 226 };
+const skAt = (deg, r) => { const t = deg * Math.PI / 180; return [SK.C + r * Math.cos(t), SK.C + r * Math.sin(t)]; };
+
+const KINDS = {
+  edu: { label: 'Education', color: 'var(--sky)', tint: '#DDF0FA' },
+  ux: { label: 'Product & UX design', color: 'var(--brand)', tint: 'var(--pink-100)' },
+  gfx: { label: 'Visual design / craft / fashion', color: 'var(--lemon)', tint: '#FDEBC8' }
+};
+const pos = (d) => d[0] + (d[1] - 1) / 12;
+const T0 = 2017, T1 = 2027, NOW = [2026, 10], STEP = 14;
+
+class Component extends DCLogic {
+  state = { copied: false, vw: 1200, sel: null };
+  componentDidMount() {
+    this.onEsc = (e) => { if (e.key === 'Escape' && this.state.chatOpen) this.setState({ chatOpen: false }); };
+    document.addEventListener('keydown', this.onEsc);
+    this.onResize = () => this.setState({ vw: window.innerWidth });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.onEsc); window.removeEventListener('resize', this.onResize); }
+  fallbackCopy(t) { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
+  axisY(n) { return 56 + (n - 1) * STEP + 16; }
+  journey() {
+    // Each step sits one row above the last, so the line climbs as the career grows.
+    const list = [...EXPERIENCE, ...EDUCATION].sort((a, b) => pos(a.s) - pos(b.s) || (b.kind === 'edu') - (a.kind === 'edu'));
+    const sel = this.state.sel || 'now';
+    return list.map((x, i) => {
+      const id = x.org + x.s.join('-'), k = KINDS[x.kind], on = sel === id || (sel === 'now' && !x.e), a = pos(x.s), b = x.e ? pos(x.e) + 1 / 12 : pos(NOW);
+      const left = (a - T0) / (T1 - T0) * 100, width = (b - a) / (T1 - T0) * 100;
+      return { ...x, on, c: k.color, tint: k.tint, left: left + '%', width: width + '%',
+        top: (this.axisY(list.length) - 16 - i * STEP) + 'px',
+        tipCls: 'tl-tip' + (left < 12 ? ' l' : left + width > 88 ? ' r' : ''),
+        label: `${x.org}, ${x.title}, ${x.when}`,
+        hasLogo: !!x.logo, hasPhotos: !x.noPhotos && !NO_PHOTOS.includes(x.logo), photos: [`${x.logo}-photo-1`, `${x.logo}-photo-2`],
+        select: () => this.setState({ sel: id }) };
+    });
+  }
+  journeyV(j) {
+    // Phones: newest first, a year marker wherever the start year changes, current step(s) open.
+    const v = this.state.vsel, list = [...j].sort((a, b) => pos(b.s) - pos(a.s));
+    const len = (x) => {
+      const e = x.e || NOW, m = (e[0] - x.s[0]) * 12 + e[1] - x.s[1] + 1, y = Math.floor(m / 12), r = m % 12;
+      return [y && y + (y > 1 ? ' yrs' : ' yr'), r && r + ' mo'].filter(Boolean).join(' ');
+    };
+    return list.map((x, i) => {
+      const id = x.org + x.s.join('-'), open = v === undefined ? !x.e : v === id;
+      return { ...x, open, len: len(x), yearMark: i && list[i - 1].s[0] === x.s[0] ? '' : String(x.s[0]),
+        toggle: () => this.setState({ vsel: open ? null : id }) };
+    });
+  }
+  skillMap() {
+    const h = React.createElement, sel = this.state.skill || 'me', sm = this.state.vw < 560;
+    // Phones shrink the diagram to ~65%, so labels get bigger.
+    const fs = sm ? 15 : 14, ph = 26;
+    const on = (r) => sel === r.id || sel === 'me' || SK_OVERLAPS.some(o => o.id === sel && (o.a === r.id || o.b === r.id));
+    const hot = (id, label, kids) => h('g', { key: id, role: 'button', tabIndex: 0, 'aria-label': label, 'aria-pressed': sel === id,
+      onClick: () => this.setState({ skill: id }), onMouseEnter: () => this.setState({ skill: id }),
+      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState({ skill: id }); } } }, kids);
+    const ringPath = `M ${SK.C - SK.RING} ${SK.C} a ${SK.RING} ${SK.RING} 0 1 1 ${SK.RING * 2} 0 a ${SK.RING} ${SK.RING} 0 1 1 ${-SK.RING * 2} 0`;
+    const ringOn = sel === 'a11y';
+    const kids = [
+      h('defs', { key: 'd' }, h('path', { id: 'sk-ring', d: ringPath })),
+      hot('a11y', 'Accessibility, across every role', [
+        h('circle', { key: 'h', className: 'hit', cx: SK.C, cy: SK.C, r: SK.RING, style: { fill: 'none', stroke: 'transparent', strokeWidth: 22 } }),
+        h('circle', { key: 'c', cx: SK.C, cy: SK.C, r: SK.RING, style: { fill: 'none', stroke: ringOn ? 'var(--brand)' : 'var(--pink-200)', strokeWidth: ringOn ? 2 : 1.5, strokeDasharray: '2 6', strokeLinecap: 'round' } }),
+        h('text', { key: 't', className: 'ring', dy: -7 }, h('textPath', { href: '#sk-ring', startOffset: '25%', textAnchor: 'middle' }, 'accessible by default'))
+      ]),
+      ...SK_ROLES.map((r, i) => {
+        const a = -90 + i * 72, [cx, cy] = skAt(a, SK.D), [lx, ly] = skAt(a, SK.D + SK.R * 0.6), lit = on(r);
+        return hot(r.id, `${r.l1} ${r.l2}`, [
+          h('circle', { key: 'c', className: 'pt hit', cx, cy, r: SK.R, style: { fill: 'var(--pink-300)', fillOpacity: sel !== 'me' && lit ? 0.42 : 0.16 } }),
+          h('text', { key: 't', textAnchor: 'middle', x: lx, y: ly - 7 }, [
+            h('tspan', { key: 1, className: 'rl', x: lx }, r.l1),
+            h('tspan', { key: 2, className: 'rl', x: lx, dy: sm ? 23 : 21 }, r.l2)
+          ])
+        ]);
+      }),
+      ...SK_OVERLAPS.map((o, i) => {
+        const [x, y] = skAt(-54 + i * 72, 132), label = o.label, w = label.length * fs * 0.56 + 16, cur = sel === o.id;
+        const A = SK_ROLES.find(r => r.id === o.a), B = SK_ROLES.find(r => r.id === o.b);
+        return hot(o.id, `${o.label}, where ${A.l1} ${A.l2} meets ${B.l1} ${B.l2}`, [
+          h('rect', { key: 'r', className: 'hit', x: x - w / 2, y: y - ph / 2, width: w, height: ph, rx: ph / 2, style: { fill: 'transparent' } }),
+          h('text', { key: 't', className: cur ? 'ol on' : 'ol', x, y: y + fs * 0.36, textAnchor: 'middle', style: { fontSize: fs + 'px' } }, label)
+        ]);
+      }),
+      hot('me', 'You get all five roles together: end-to-end approach', [
+        h('circle', { key: 'c', className: 'hit', cx: SK.C, cy: SK.C, r: 44, style: { fill: 'transparent' } }),
+        h('text', { key: 't', className: 'me', x: SK.C, y: SK.C + 9, textAnchor: 'middle' }, 'you get')
+      ])
+    ];
+    return h('svg', { viewBox: '0 0 480 480', role: 'group', 'aria-label': 'Skills diagram: five overlapping roles' }, kids);
+  }
+  skill() {
+    const id = this.state.skill || 'me';
+    const r = SK_ROLES.find(x => x.id === id), o = SK_OVERLAPS.find(x => x.id === id);
+    if (r) return r;
+    if (o) { const a = SK_ROLES.find(x => x.id === o.a), b = SK_ROLES.find(x => x.id === o.b); return { ...o, c: `linear-gradient(90deg, ${a.c} 50%, ${b.c} 50%)`, ink: 'var(--ink-700)' }; }
+    return id === 'a11y' ? SK_RING : SK_CENTER;
+  }
+  renderVals() {
+    const s = this.state, mobile = s.vw < 768;
+    let j;
+    return {
+      journey: (j = this.journey()), axisY: this.axisY(j.length) + 'px', cur: j.find(x => x.on) || j[j.length - 1], journeyV: this.journeyV(j),
+      years: Array.from({ length: T1 - T0 }, (_, i) => ({ label: String(T0 + i), left: (i * 100 / (T1 - T0)) + '%' })), nowLeft: ((pos(NOW) - T0) / (T1 - T0) * 100) + '%',
+      kinds: Object.values(KINDS),
+      // On desktop a selected petal's own title replaces the section heading; phones keep it so the diagram below doesn't jump.
+      skillMap: this.skillMap(), skill: this.skill(), skillHead: (s.skill || 'me') === 'me' || s.vw <= 760, fullW: { width: '100%' },
+      asidePos: s.vw < 860 ? 'static' : 'sticky',
+      navLinks: mobile ? [{ key: 'work', label: 'work' }, { key: 'resume', label: 'about me' }]
+        : [{ key: 'work', label: 'work' }, { key: 'resume', label: 'about me' }, { key: 'playground', label: 'playground' }],
+      navStyle: mobile ? { padding: '14px 16px' } : undefined,
+      ctaLabel: mobile ? null : "let's chat ✦",
+      onCta: () => this.setState({ chatOpen: true }),
+      chatOpen: !!this.state.chatOpen, closeChat: () => this.setState({ chatOpen: false }),
+      onNavigate: (k) => {
+        if (k === 'home') (window.AMGo ? window.AMGo('/') : (window.location.href = '/'));
+        else if (k === 'work') (window.AMGo ? window.AMGo('/#projects') : (window.location.href = '/#projects'));
+        else if (k === 'playground') (window.AMGo ? window.AMGo('/playground') : (window.location.href = '/playground'));
+      },
+      openLinkedIn: () => window.open('https://www.linkedin.com/in/alka-mahapatra', '_blank', 'noopener'),
+      copyEmail: () => {
+        const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1800); };
+        const txt = 'alkamahapatra99@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => { this.fallbackCopy(txt); done(); });
+        else { this.fallbackCopy(txt); done(); }
+      },
+      copyText: s.copied ? 'copied ✦' : 'copy', copyBg: s.copied ? 'var(--brand)' : 'var(--pink-100)', copyFg: s.copied ? 'var(--white)' : 'var(--pink-700)',
+      heroJustify: 'flex-start', heroAlign: 'stretch', heroText: 'left',
+    };
+  }
+}
+</script>
+</body>
+</html>

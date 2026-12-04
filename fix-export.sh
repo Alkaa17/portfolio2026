@@ -46,7 +46,7 @@ sed -i '' -e 's/<section id="work" /<section id="projects" /' \
 sed -i '' -e "s/getElementById('work')/getElementById('projects')/g" -e "s|HOME + '#work'|HOME + '#projects'|" site-chrome.js
 
 # Home-page check in the nav: match / and /index.html instead of the old filename.
-sed -i '' 's#var isHome = function () { return .*#var isHome = function () { return /(^|\\/)(index\\.html)?$/.test(location.pathname); };#' site-chrome.js
+# (isHome in site-chrome.js already handles / , /index.html and role pages like /ecommerce; no rewrite needed.)
 
 # Favicon: add the link tag after the viewport meta if a page doesn't have it.
 for f in *.html; do
@@ -160,3 +160,6 @@ if [ -n "$leftover" ]; then
   exit 1
 fi
 echo "done: pages renamed and links updated"
+
+# Rebuild role-specific home/about pages (/ecommerce etc.) from the fresh index.html and about.html.
+node build-roles.mjs

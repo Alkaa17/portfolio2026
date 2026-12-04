@@ -5,3 +5,4 @@ screenshot-*.png
 .thumbnail
 fix-export.sh
 hero-shell.html
+build-roles.mjs

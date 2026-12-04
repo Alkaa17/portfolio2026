@@ -1,9 +1,23 @@
 /* Global site chrome: <site-header active="work|resume|playground"> and <site-footer>. Single source for every page. */
 (function () {
   if (customElements.get('site-header')) return;
-  var HOME = '/';
-  var LINKS = [{ key: 'work', label: 'work', href: HOME + '#projects' }, { key: 'resume', label: 'about me', href: '/aboutme' }, { key: 'playground', label: 'playground', href: '/playground' }];
-  var RESUME = '/assets/Alka-Mahapatra-Resume.pdf?v=2026-10';
+  // Role pages (built by build-roles.mjs) carry <meta name="am-role">. The role is kept for the tab
+  // so case studies link "work" and "about me" back to that role's pages; the main home/about clear it.
+  // resume: that role's PDF in assets/ (null = use the main resume). Bump ?v= when replacing a PDF so browsers fetch the new one.
+  var ROLES = { ecommerce: { resume: null } };
+  var role = (function () {
+    try {
+      var m = document.querySelector('meta[name="am-role"]');
+      if (m) { sessionStorage.setItem('amRole', m.content); return m.content; }
+      if (/^\/(index(\.html)?|aboutme|about(\.html)?)?$/.test(location.pathname)) { sessionStorage.removeItem('amRole'); return null; }
+      return sessionStorage.getItem('amRole');
+    } catch (e) { return null; }
+  })();
+  if (!ROLES[role]) role = null;
+  var HOME = role ? '/' + role : '/';
+  var ABOUT = role ? '/aboutme-' + role : '/aboutme';
+  var LINKS = [{ key: 'work', label: 'work', href: HOME + '#projects' }, { key: 'resume', label: 'about me', href: ABOUT }, { key: 'playground', label: 'playground', href: '/playground' }];
+  var RESUME = (role && ROLES[role].resume) || '/assets/Alka-Mahapatra-Resume.pdf?v=2026-10';
   var EMAIL = 'alkamahapatra99@gmail.com';
   var CAL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ17eQf9wzg3K0u9CMDXwZlbNp9Bmsvc-OJ-10tZGEf5sOO54zEkWEoEdCYMKohAlRRW5dqphsPh?gv=true';
   var EASE = 'cubic-bezier(.34,1.56,.64,1)';
@@ -58,7 +72,7 @@
   document.head.appendChild(css);
 
   var mq = matchMedia('(max-width: 899px)');
-  var isHome = function () { return /(^|\/)(index\.html)?$/.test(location.pathname); };
+  var isHome = function () { return (location.pathname.replace(/(\/index)?\.html$/, '') || '/') === HOME; };
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.AMCopyEmail = function () {
     if (navigator.clipboard) return navigator.clipboard.writeText(EMAIL).catch(fallback);
