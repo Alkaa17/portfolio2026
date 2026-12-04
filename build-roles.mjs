@@ -41,7 +41,16 @@ const ROLES = [
       ["desc: 'As product owner and designer, I turned 21 interviews", "desc: 'As UX designer and product owner, I turned 21 interviews", 1]
     ],
     aboutH1: 'UX/CX Designer',
-    aboutBio: 'I’m a <strong>UX designer</strong> with <strong>5+ years</strong> in e-commerce and digital products. As <strong>UX manager and lead at The Ayurveda Experience</strong>, I ran <strong>A/B tests, user interviews, heatmaps and session recordings</strong> to optimize the funnel, led a <strong>team of 5 designers</strong> and ran <strong>accessibility workshops</strong>. With the digital marketing team I shipped <strong>7 product launches</strong>, and with the business and tech teams I <strong>prototyped an in-house product</strong>. I also started a <strong>push notification strategy</strong> that raised app engagement and sales. More recently, as <strong>product designer at Haptiq</strong>, I designed B2B e-commerce for industrial buyers and built the <strong>roadmap toward AI-assisted buying</strong>. My <strong>visual design roots</strong> are in fashion retail, beauty and e-commerce, so I understand the customer and design around them. <strong>Strategy, UX and CX research and CRO</strong> are as much a part of my work as visuals, and I <strong>design and build websites</strong> myself. I’m very <strong>pro-AI</strong> and use it to move faster.',
+    // About bio: one intro line, then bullet points (HTML allowed, <strong> for emphasis)
+    aboutIntro: 'I’m a <strong>UX designer</strong> with <strong>5+ years</strong> in e-commerce and digital products.',
+    aboutPoints: [
+      '<strong>The Ayurveda Experience, UX manager and lead:</strong> ran A/B tests, user interviews, heatmaps and session recordings to optimize the funnel, led a team of 5 designers and ran accessibility workshops',
+      '<strong>7 product launches</strong> with the digital marketing team, plus prototyping an in-house product with the business and tech teams',
+      '<strong>A push notification strategy</strong> I started, which raised app engagement and sales',
+      '<strong>More recently at Haptiq, product designer:</strong> designed B2B e-commerce for industrial buyers and built the roadmap toward AI-assisted buying',
+      '<strong>Visual design roots</strong> in fashion retail, beauty and e-commerce, so I understand the customer and design around them',
+      '<strong>Strategy, UX and CX research and CRO</strong> are as much a part of my work as visuals. I design and build websites myself and I’m very pro-AI, using it to move faster'
+    ],
     // Exact-text swaps on the About page: [from, to, expected count]
     aboutSwaps: [
       ["body: 'I can frame the problem, research it, design it, make it beautiful and build it. Fewer handoffs and less lost in translation.',",
@@ -95,7 +104,8 @@ for (const r of ROLES) {
   const t = (from, to, n) => { a = swap(a, from, to, n, `aboutme-${r.slug}.html`); };
   t('<title>About Me | Alka Mahapatra</title>', headTags(r, 'About Me | Alka Mahapatra'), 1);
   t(ABOUT_H1, `>${r.aboutH1}</span></h1>`, 1);
-  t(ABOUT_BIO, `<p class="am-bio">${r.aboutBio}</p>`, 1);
+  t(ABOUT_BIO, `<div class="am-bio"><p>${r.aboutIntro}</p><ul>${r.aboutPoints.map(p => `<li>${p}</li>`).join('')}</ul></div>`, 1);
+  t('.am-bio strong{', '.am-bio p{margin:0 0 10px}.am-bio ul{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}.am-bio li::marker{color:var(--brand)}\n.am-bio strong{', 1);
   for (const [from, to, n] of r.aboutSwaps || []) t(from, to, n);
   writeFileSync(`aboutme-${r.slug}.html`, a);
 
