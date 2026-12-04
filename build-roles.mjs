@@ -26,7 +26,7 @@ const ROLES = [
   {
     slug: 'ecommerce',
     title: 'UX/CX Designer',
-    h1: ['UX/CX designer for e-commerce brands.', 'Hand me a funnel, ', 'I’ll fix the leaks.'],
+    h1: ['UX/CX designer for e-commerce brands.', 'Hand me the goal, ', 'I’ll find growth.'],
     points: [
       '5 years designing digital products end to end, from first click to checkout',
       'Industries: beauty & wellness e-commerce, travel booking, B2B industrial buying, fashion retail, food & hospitality',
