@@ -30,8 +30,9 @@ const ROLES = [
     points: [
       '5 years designing digital products end to end, from first click to checkout',
       'Industries: beauty & wellness e-commerce, travel booking, B2B industrial buying, fashion retail, food & hospitality',
-      'Finding where shoppers drop off with A/B tests, heatmaps and session recordings',
-      'Designing high-converting landing pages, redesigning checkouts and running conversion rate optimization',
+      'Running CRO with A/B tests, heatmaps and session recordings to build high-converting landing pages and checkouts',
+      'Going beyond fixes: finding new ways to grow revenue, testing several ideas and pitching the winners',
+      'Taking ideas live myself, from vendor calls to integration',
       'Lifted conversion rate 10.6% and drove $1M+ in revenue impact'
     ],
     // Case studies to show, in order, by link (from WORK or RESEARCH in index.html)
@@ -60,11 +61,11 @@ const ROLES = [
     ],
     aboutA11y: ['WCAG 2.2 AA', 'VoiceOver, NVDA & TalkBack', 'Axe audits', 'Accessibility workshops for my team'],
     // About bio: one intro line, then bullet points (HTML allowed, <strong> for emphasis)
-    aboutIntro: 'I’m a <strong>UX designer</strong> with <strong>5+ years</strong> in e-commerce and digital products.',
+    aboutIntro: 'I’m a <strong>UX designer</strong> with <strong>5+ years</strong> in e-commerce and digital products. I don’t wait for a brief. I find the <strong>core goal</strong>, try <strong>more than one way</strong> to reach it, test them and take the winner live.',
     aboutPoints: [
       '<strong>The Ayurveda Experience, UX manager and lead:</strong> ran A/B tests, user interviews, heatmaps and session recordings to optimize the funnel, led a team of 5 designers and ran accessibility workshops',
       '<strong>7 product launches</strong> with the digital marketing team, plus prototyping an in-house product with the business and tech teams',
-      '<strong>A push notification strategy</strong> I started, which raised app engagement and sales',
+      '<strong>A push notification strategy</strong> that was my own initiative: I pitched it, launched it, and it raised app engagement and sales',
       '<strong>More recently at Haptiq, product designer:</strong> designed B2B e-commerce for industrial buyers and built the roadmap toward AI-assisted buying',
       '<strong>Visual design roots</strong> in fashion retail, beauty and e-commerce, so I understand the customer and design around them',
       '<strong>Strategy, UX and CX research and CRO</strong> are as much a part of my work as visuals. I design and build websites myself and I’m very pro-AI, using it to move faster'
