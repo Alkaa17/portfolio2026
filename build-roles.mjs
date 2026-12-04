@@ -42,6 +42,23 @@ const ROLES = [
     ],
     aboutH1: 'UX/CX Designer',
     hideJourney: true,
+    // Skills shown as always-visible cards in place of the petal diagram, in this order.
+    // tone: pink | sky | lemon | mint | tangerine | matcha
+    aboutSkills: [
+      { title: 'CRO & experimentation', tone: 'pink', tags: ['A/B testing', 'Funnel analysis', 'Heatmaps & recordings', 'GA4', 'Hotjar', 'Microsoft Clarity'],
+        proof: '+10.6% conversion rate and $1M+ in revenue impact at The Ayurveda Experience' },
+      { title: 'UX & CX research', tone: 'sky', tags: ['User interviews', 'Usability testing', 'Surveys', 'Journey mapping', 'Heuristic evaluation'],
+        proof: 'M.S. in UX Research & Design, University of Michigan (GPA 4.0)' },
+      { title: 'UX & UI design', tone: 'tangerine', tags: ['Landing pages', 'Checkout flows', 'User flows', 'Prototyping', 'Design systems', 'Figma'],
+        proof: '7 product launches with the digital marketing team' },
+      { title: 'Strategy & roadmaps', tone: 'lemon', tags: ['Prioritization', 'Success metrics & KPIs', 'Stakeholder workshops', 'Competitive analysis', 'Roadmaps'],
+        proof: 'Roadmap toward AI-assisted buying for industrial buyers at Haptiq' },
+      { title: 'Visual & brand design', tone: 'mint', tags: ['Typography', 'Brand & identity', 'Campaign & email creative', 'Photoshop', 'Illustrator'],
+        proof: 'Bachelor of Design, NIFT Delhi · graphic designer in fashion retail' },
+      { title: 'Build with AI', tone: 'matcha', tags: ['HTML/CSS', 'Claude Code', 'Cursor', 'Figma Make', 'v0', 'Lovable'],
+        proof: 'I designed and built this portfolio myself with Claude Code' }
+    ],
+    aboutA11y: ['WCAG 2.2 AA', 'VoiceOver, NVDA & TalkBack', 'Axe audits', 'Accessibility workshops for my team'],
     // About bio: one intro line, then bullet points (HTML allowed, <strong> for emphasis)
     aboutIntro: 'I’m a <strong>UX designer</strong> with <strong>5+ years</strong> in e-commerce and digital products.',
     aboutPoints: [
@@ -107,6 +124,27 @@ for (const r of ROLES) {
   t(ABOUT_H1, `>${r.aboutH1}</span></h1>`, 1);
   t(ABOUT_BIO, `<div class="am-bio"><p>${r.aboutIntro}</p><ul>${r.aboutPoints.map(p => `<li>${p}</li>`).join('')}</ul></div>`, 1);
   t('.am-bio strong{', '.am-bio p{margin:0 0 10px}.am-bio ul{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}.am-bio li::marker{color:var(--brand)}\n.am-bio strong{', 1);
+  // Replace the petal diagram with skill cards
+  if (r.aboutSkills) {
+    const TONE = { pink: 'var(--pink-300)', sky: 'var(--sky)', lemon: 'var(--lemon)', mint: 'var(--mint)', tangerine: 'var(--tangerine)', matcha: 'var(--olivine)' };
+    const tag = (t, tone) => `<x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="${tone}" hint-size="90px,32px">${t}</x-import>`;
+    const cards = r.aboutSkills.map(k => `
+        <li class="sx-card" style="--c:${TONE[k.tone]}">
+          <h3>${k.title}</h3>
+          <div class="sx-tags">${k.tags.map(t => tag(t, k.tone)).join('')}</div>
+          <p class="sx-proof"><span aria-hidden="true">✦</span> ${k.proof}</p>
+        </li>`).join('');
+    const html = `
+    <section aria-labelledby="sx-h" style="display:flex;flex-direction:column;gap:22px">
+      <div id="sx-h"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Skills" title="what I" script="bring" size="m" hint-size="100%,60px"></x-import></div>
+      <ul class="sx-grid">${cards}
+      </ul>
+      <p class="sx-a11y"><strong>Accessible by default</strong>${r.aboutA11y.map(a => `<span aria-hidden="true">✦</span>${a}`).join('')}</p>
+    </section>
+`;
+    t(/\n *<section aria-label="Skills"[\s\S]*?\n    <\/section>\n/g, html, 1);
+    t('.am-bio strong{', '.sx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}.sx-card{display:flex;flex-direction:column;gap:14px;padding:22px 22px 20px;background:var(--white);border:1.5px solid var(--pink-200);border-top:6px solid var(--c);border-radius:22px}.sx-card h3{margin:0;font:600 20px/1.25 var(--font-display);color:var(--ink-900)}.sx-tags{display:flex;flex-wrap:wrap;gap:8px}.sx-proof{margin:auto 0 0;font-size:15px;line-height:1.5;color:var(--pink-700)}.sx-a11y{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:14px 20px;border-radius:16px;background:var(--mint);font-size:15px;line-height:1.5;color:var(--ink-900)}.sx-a11y span{color:#2C6B5C}\n.am-bio strong{', 1);
+  }
   // Drop the "my journey" education & experience timeline
   if (r.hideJourney) t(/\n *<section aria-labelledby="jr-h"[\s\S]*?\n    <\/section>\n/g, '\n', 1);
   for (const [from, to, n] of r.aboutSwaps || []) t(from, to, n);

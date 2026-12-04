@@ -78,6 +78,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
 /* intro */
 .am-bio{margin:0;text-align:left;font-size:17px;line-height:1.65;color:var(--ink-700)}
 .am-bio p{margin:0 0 10px}.am-bio ul{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}.am-bio li::marker{color:var(--brand)}
+.sx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}.sx-card{display:flex;flex-direction:column;gap:14px;padding:22px 22px 20px;background:var(--white);border:1.5px solid var(--pink-200);border-top:6px solid var(--c);border-radius:22px}.sx-card h3{margin:0;font:600 20px/1.25 var(--font-display);color:var(--ink-900)}.sx-tags{display:flex;flex-wrap:wrap;gap:8px}.sx-proof{margin:auto 0 0;font-size:15px;line-height:1.5;color:var(--pink-700)}.sx-a11y{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:14px 20px;border-radius:16px;background:var(--mint);font-size:15px;line-height:1.5;color:var(--ink-900)}.sx-a11y span{color:#2C6B5C}
 .am-bio strong{color:var(--ink-900);font-weight:600}
 /* journey timeline */
 .g-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
@@ -192,27 +193,41 @@ h1,h2,h3,h4{text-wrap-style:balance}
     </div>
   </header>
 
-    <section aria-label="Skills" style="display:flex;flex-direction:column;gap:22px">
-      <div class="sk-card">
-        <div class="sk-text">
-        <sc-if value="{{ skillHead }}" hint-placeholder-val="{{ true }}">
-          <div class="sk-head sk-tt"><p class="sk-kick">How I work</p><h2>End-to-end approach</h2></div>
-        </sc-if>
-        <div class="sk-detail" aria-live="polite">
-          <sc-if value="{{ skill.title }}" hint-placeholder-val="{{ false }}">
-            <div class="sk-tt"><p class="sk-kick">{{ skill.kick }}</p><h3>{{ skill.title }}</h3></div>
-          </sc-if>
-          <p class="sk-body">{{ skill.body }}</p>
-          <div class="sk-tags">
-            <sc-for list="{{ skill.items }}" as="t" hint-placeholder-count="6">
-              <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="pink" hint-size="90px,32px">{{ t }}</x-import>
-            </sc-for>
-          </div>
-          <p class="sk-proof"><span aria-hidden="true">✦</span> {{ skill.proof }}</p>
-        </div>
-        </div>
-        <div class="sk-plot">{{ skillMap }}<p class="sk-hint">hover or tap to explore</p></div>
-      </div>
+    <section aria-labelledby="sx-h" style="display:flex;flex-direction:column;gap:22px">
+      <div id="sx-h"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Skills" title="what I" script="bring" size="m" hint-size="100%,60px"></x-import></div>
+      <ul class="sx-grid">
+        <li class="sx-card" style="--c:var(--pink-300)">
+          <h3>CRO & experimentation</h3>
+          <div class="sx-tags"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="pink" hint-size="90px,32px">A/B testing</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="pink" hint-size="90px,32px">Funnel analysis</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="pink" hint-size="90px,32px">Heatmaps & recordings</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="pink" hint-size="90px,32px">GA4</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="pink" hint-size="90px,32px">Hotjar</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="pink" hint-size="90px,32px">Microsoft Clarity</x-import></div>
+          <p class="sx-proof"><span aria-hidden="true">✦</span> +10.6% conversion rate and $1M+ in revenue impact at The Ayurveda Experience</p>
+        </li>
+        <li class="sx-card" style="--c:var(--sky)">
+          <h3>UX & CX research</h3>
+          <div class="sx-tags"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="sky" hint-size="90px,32px">User interviews</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="sky" hint-size="90px,32px">Usability testing</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="sky" hint-size="90px,32px">Surveys</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="sky" hint-size="90px,32px">Journey mapping</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="sky" hint-size="90px,32px">Heuristic evaluation</x-import></div>
+          <p class="sx-proof"><span aria-hidden="true">✦</span> M.S. in UX Research & Design, University of Michigan (GPA 4.0)</p>
+        </li>
+        <li class="sx-card" style="--c:var(--tangerine)">
+          <h3>UX & UI design</h3>
+          <div class="sx-tags"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="tangerine" hint-size="90px,32px">Landing pages</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="tangerine" hint-size="90px,32px">Checkout flows</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="tangerine" hint-size="90px,32px">User flows</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="tangerine" hint-size="90px,32px">Prototyping</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="tangerine" hint-size="90px,32px">Design systems</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="tangerine" hint-size="90px,32px">Figma</x-import></div>
+          <p class="sx-proof"><span aria-hidden="true">✦</span> 7 product launches with the digital marketing team</p>
+        </li>
+        <li class="sx-card" style="--c:var(--lemon)">
+          <h3>Strategy & roadmaps</h3>
+          <div class="sx-tags"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="lemon" hint-size="90px,32px">Prioritization</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="lemon" hint-size="90px,32px">Success metrics & KPIs</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="lemon" hint-size="90px,32px">Stakeholder workshops</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="lemon" hint-size="90px,32px">Competitive analysis</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="lemon" hint-size="90px,32px">Roadmaps</x-import></div>
+          <p class="sx-proof"><span aria-hidden="true">✦</span> Roadmap toward AI-assisted buying for industrial buyers at Haptiq</p>
+        </li>
+        <li class="sx-card" style="--c:var(--mint)">
+          <h3>Visual & brand design</h3>
+          <div class="sx-tags"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="mint" hint-size="90px,32px">Typography</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="mint" hint-size="90px,32px">Brand & identity</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="mint" hint-size="90px,32px">Campaign & email creative</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="mint" hint-size="90px,32px">Photoshop</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="mint" hint-size="90px,32px">Illustrator</x-import></div>
+          <p class="sx-proof"><span aria-hidden="true">✦</span> Bachelor of Design, NIFT Delhi · graphic designer in fashion retail</p>
+        </li>
+        <li class="sx-card" style="--c:var(--olivine)">
+          <h3>Build with AI</h3>
+          <div class="sx-tags"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="matcha" hint-size="90px,32px">HTML/CSS</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="matcha" hint-size="90px,32px">Claude Code</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="matcha" hint-size="90px,32px">Cursor</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="matcha" hint-size="90px,32px">Figma Make</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="matcha" hint-size="90px,32px">v0</x-import><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.Tag" tone="matcha" hint-size="90px,32px">Lovable</x-import></div>
+          <p class="sx-proof"><span aria-hidden="true">✦</span> I designed and built this portfolio myself with Claude Code</p>
+        </li>
+      </ul>
+      <p class="sx-a11y"><strong>Accessible by default</strong><span aria-hidden="true">✦</span>WCAG 2.2 AA<span aria-hidden="true">✦</span>VoiceOver, NVDA & TalkBack<span aria-hidden="true">✦</span>Axe audits<span aria-hidden="true">✦</span>Accessibility workshops for my team</p>
     </section>
 
 
