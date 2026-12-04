@@ -31,8 +31,8 @@ const ROLES = [
       '5 years designing digital products end to end, from first click to checkout',
       'Industries: beauty & wellness e-commerce, travel booking, B2B industrial buying, fashion retail, food & hospitality',
       'Finding where shoppers drop off with A/B tests, heatmaps and session recordings',
-      'Redesigning landing pages, checkout and app flows so people buy with confidence',
-      'Lifted web conversion 10.6% and app conversion 50% (~$100K impact)'
+      'Designing high-converting landing pages, redesigning checkouts and running conversion rate optimization',
+      'Lifted conversion rate 10.6% and drove $1M+ in revenue impact'
     ],
     // Case studies to show, in order, by link (from WORK or RESEARCH in index.html)
     projects: ['/ayurveda', '/frontier', '/intech', '/cafe-n'],
@@ -41,7 +41,7 @@ const ROLES = [
       ["desc: 'As product owner and designer, I turned 21 interviews", "desc: 'As UX designer and product owner, I turned 21 interviews", 1]
     ],
     aboutH1: 'UX/CX Designer',
-    aboutBio: 'I’ve spent <strong>5+ years</strong> designing digital products, and my deepest work is in <strong>e-commerce</strong>. At a global wellness brand I went from UX designer to <strong>UX manager of 5 designers</strong>, using <strong>A/B tests, heatmaps and session recordings</strong> to find where shoppers dropped off, then redesigning landing pages, checkout and the app. Web conversion rose <strong>10.6%</strong> and app conversion <strong>50%</strong>. I’ve also made <strong>airline booking</strong> honest without losing upsell revenue and made <strong>B2B buying</strong> easier for industrial buyers. My <strong>graphic design roots</strong> in fashion retail mean the work looks as good as it converts, and I build <strong>accessibility</strong> in from day one.',
+    aboutBio: 'I’m a <strong>UX designer</strong> with <strong>5+ years</strong> in e-commerce and digital products. As <strong>UX manager and lead at The Ayurveda Experience</strong>, I ran <strong>A/B tests, user interviews, heatmaps and session recordings</strong> to optimize the funnel, led a <strong>team of 5 designers</strong> and ran <strong>accessibility workshops</strong>. Working with the digital marketing, email marketing and tech teams, I shipped <strong>7 product launches</strong> and helped build in-house products. At <strong>Haptiq</strong> I designed B2B e-commerce for industrial buyers and built the <strong>roadmap toward AI-assisted buying</strong>. My <strong>visual design roots</strong> are in fashion retail, beauty and e-commerce, so I understand the customer and design around them. And I go beyond visuals: I <strong>prioritize and plan CRO and email strategy</strong>, and I <strong>design and build websites</strong> myself, using AI to move faster.',
     // Exact-text swaps on the About page: [from, to, expected count]
     aboutSwaps: [
       ["body: 'I can frame the problem, research it, design it, make it beautiful and build it. Fewer handoffs and less lost in translation.',",
@@ -49,7 +49,7 @@ const ROLES = [
       ["items: ['Research', 'Strategy', 'UX & UI', 'Visual design', 'Front-end', 'Accessibility'],",
        "items: ['CRO & A/B testing', 'Funnel analysis', 'UX & UI', 'Visual design', 'Front-end', 'Accessibility'],", 1],
       ["proof: '5+ years across B2B, e-commerce and consumer products.' };",
-       "proof: '+10.6% web conversion and +50% app conversion (~$100K impact) for a global wellness e-commerce brand.' };", 1]
+       "proof: '+10.6% conversion rate and $1M+ in revenue impact at The Ayurveda Experience.' };", 1]
     ]
   }
 ];
