@@ -79,6 +79,26 @@ const ROLES = [
       ["proof: '5+ years across B2B, e-commerce and consumer products.' };",
        "proof: '+10.6% conversion rate and $1M+ in revenue impact at The Ayurveda Experience.' };", 1]
     ]
+  },
+  {
+    // Hero and title only for now: projects, About bio, skills and journey match the main site.
+    slug: 'research',
+    title: 'UX Researcher',
+    h1: ['UX researcher who finds the real problem.', 'Tell me what you need, ', 'I’ll go find out.'],
+    points: [
+      '<strong>5 years</strong> researching and designing products end to end',
+      '<strong>Industries:</strong> B2B tech consulting, e-commerce, public safety, travel booking, AI chatbot aggregators, e-publishing',
+      'Finding where business goals and user problems meet, and the solution that serves both',
+      'Fluent in <strong>30+ UX research methods</strong>, choosing the right one for each question',
+      'Turning findings into fixes that drove <strong>$1M+</strong> in business impact'
+    ],
+    // Floating hero icons: research tools in place of Figma, Pigcasso, Illustrator and Photoshop
+    homeSwaps: [
+      ["['figma', 74, 20, 22, 7]", "['zoom', 76, 20, 15, 7]", 1],
+      ["['pigcasso', -6, 46, 28, -5], ['illustrator', 80, 60, 13, 6]", "['googledocs', 4, 50, 13, -5]", 1],
+      ["['photoshop', 4, 16, 14, -7]", "['usertesting', 4, 16, 14, -7]", 1]
+    ],
+    aboutH1: 'UX Researcher'
   }
 ];
 
@@ -105,26 +125,30 @@ for (const r of ROLES) {
   s(HOME_H1_LINE1, r.h1[0], 2);
   s(HOME_H1_LINE2A, r.h1[1], 2);
   s(HOME_H1_LINE2B, r.h1[2], 2);
-  s(HOME_POINTS, r.points.map(p => `<li>${p}</li>`).join(''), 2);
-  // Projects: only the listed case studies, in the listed order, all as the same card
-  s('const NAV_H = 120;', `const ROLE_WORK = ${JSON.stringify(r.projects)}.map(h => [...WORK, ...RESEARCH].find(p => p.href === h));\nconst NAV_H = 120;`, 1);
-  s(HOME_LISTS, 'leadProjects: [], firstProjects: this.mapWork(ROLE_WORK, mobile), projects: [], visualWork: [],', 1);
-  s('research: RESEARCH.filter(', 'research: [].filter(', 1);
-  // Hide the undergrad archive bar
-  s('<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">\n        <a href="https://www.alkamahapatra.space/more-projects"', '<sc-if value="{{ showArchive }}" hint-placeholder-val="{{ false }}">\n        <a href="https://www.alkamahapatra.space/more-projects"', 1);
-  s('goWork: () =>', 'showArchive: false, goWork: () =>', 1);
+  if (r.points) s(HOME_POINTS, r.points.map(p => `<li>${p}</li>`).join(''), 2);
+  if (r.projects) {
+    // Projects: only the listed case studies, in the listed order, all as the same card
+    s('const NAV_H = 120;', `const ROLE_WORK = ${JSON.stringify(r.projects)}.map(h => [...WORK, ...RESEARCH].find(p => p.href === h));\nconst NAV_H = 120;`, 1);
+    s(HOME_LISTS, 'leadProjects: [], firstProjects: this.mapWork(ROLE_WORK, mobile), projects: [], visualWork: [],', 1);
+    s('research: RESEARCH.filter(', 'research: [].filter(', 1);
+    // Hide the undergrad archive bar
+    s('<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">\n        <a href="https://www.alkamahapatra.space/more-projects"', '<sc-if value="{{ showArchive }}" hint-placeholder-val="{{ false }}">\n        <a href="https://www.alkamahapatra.space/more-projects"', 1);
+    s('goWork: () =>', 'showArchive: false, goWork: () =>', 1);
+  }
   // In-page About link
   s("AMGo('/aboutme') : (window.location.href = '/aboutme')", `AMGo('${aboutUrl}') : (window.location.href = '${aboutUrl}')`, 1);
   for (const [from, to, n] of r.homeSwaps || []) s(from, to, n);
-  for (const p of r.projects) if (!home.includes(`href: '${p}'`)) throw new Error(`index.html has no project with href '${p}'`);
+  for (const p of r.projects || []) if (!home.includes(`href: '${p}'`)) throw new Error(`index.html has no project with href '${p}'`);
   writeFileSync(`${r.slug}.html`, h);
 
   let a = about;
   const t = (from, to, n) => { a = swap(a, from, to, n, `aboutme-${r.slug}.html`); };
   t('<title>About Me | Alka Mahapatra</title>', headTags(r, 'About Me | Alka Mahapatra'), 1);
   t(ABOUT_H1, `>${r.aboutH1}</span></h1>`, 1);
-  t(ABOUT_BIO, `<div class="am-bio"><p>${r.aboutIntro}</p><ul>${r.aboutPoints.map(p => `<li>${p}</li>`).join('')}</ul></div>`, 1);
-  t('.am-bio strong{', '.am-bio p{margin:0 0 10px}.am-bio ul{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}.am-bio li::marker{color:var(--brand)}\n.am-bio strong{', 1);
+  if (r.aboutIntro) {
+    t(ABOUT_BIO, `<div class="am-bio"><p>${r.aboutIntro}</p><ul>${r.aboutPoints.map(p => `<li>${p}</li>`).join('')}</ul></div>`, 1);
+    t('.am-bio strong{', '.am-bio p{margin:0 0 10px}.am-bio ul{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}.am-bio li::marker{color:var(--brand)}\n.am-bio strong{', 1);
+  }
   // Replace the petal diagram with skill cards
   if (r.aboutSkills) {
     const TONE = { pink: 'var(--pink-300)', sky: 'var(--sky)', lemon: 'var(--lemon)', mint: 'var(--mint)', tangerine: 'var(--tangerine)', matcha: 'var(--olivine)' };
