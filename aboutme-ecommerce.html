@@ -19,14 +19,14 @@
    page's <head>, so it survives a fresh Claude Design export. Rules are prefixed with
    `html body` to outrank the exported !important styles they replace. */
 
-/* blue-600 text on the pale pink chip is 4.3:1; blue-700 is 5.0:1 */
+/* pink-600 text on the pale pink chip is 4.3:1; pink-700 is 5.0:1 */
 html body .toggle button[aria-selected="true"],
 html body .dec-tabs button[aria-selected="true"],
 html body .dec-tabs button[aria-selected="true"] span,
 html body .tab[aria-selected="true"],
 html body .tag.bad,
 html body .pdrop,
-html body .stops a.active[aria-current]{color:#024F85}
+html body .stops a.active[aria-current]{color:#B03355}
 
 /* Frontier: darker granite green, orange feature labels, and the booking-UI mockups */
 :root:has(#psychViz){--granite:#43754A}
@@ -135,7 +135,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
 .sk-tt h2,.sk-detail h3{margin:0;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display)}
 .sk-body{margin:0;font-size:17px;line-height:1.6;color:var(--ink-700)}
 .sk-tags{display:flex;flex-wrap:wrap;gap:8px}
-.sk-tags span{background:#EAF3FB!important}
+.sk-tags span{background:#FFEEF2!important}
 .sk-proof{margin:0;font-size:15px;line-height:1.5;color:var(--pink-700)}
 .sk-proof span{color:var(--pink-400)}
 @media (max-width:760px){.sk-card{grid-template-columns:1fr;grid-template-areas:'head' 'plot' 'detail';row-gap:28px}.sk-text{display:contents}.sk-head{grid-area:head}.sk-plot{grid-area:plot}.sk-detail{grid-area:detail}.sk-plot{max-width:440px;margin:0 auto;width:100%}.sk-plot .rl{font-size:21px}}
@@ -184,7 +184,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
     <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;align-items:{{ heroAlign }};text-align:{{ heroText }};gap:22px">
     <div style="display:flex;flex-direction:column;align-items:{{ heroAlign }};gap:8px">
       <div style="display:flex;align-items:center;justify-content:{{ heroJustify }};gap:14px;width:100%">
-        <h1 style="margin:0;font:600 min(clamp(32px,3.8vw,40px),calc((100vw - 160px) / 10.6))/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink-900)">I am a <span style="font:400 1.05em/1 var(--font-script);color:var(--brand);white-space:nowrap">UX/CX Designer</span></h1>
+        <h1 style="margin:0;font:600 min(clamp(32px,3.8vw,40px),calc((100vw - 160px) / 10.6))/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink-900);white-space:nowrap">I am a <span style="font:400 1.05em/1 var(--font-script);color:var(--brand);white-space:nowrap">UX/CX Designer</span></h1>
         <button onClick="{{ openLinkedIn }}" aria-label="LinkedIn profile" style="flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:var(--pink-100);color:var(--pink-700);display:grid;place-items:center;cursor:pointer;transition:transform var(--dur-base) var(--ease-bouncy),background var(--dur-fast)" style-hover="background:var(--pink-200);transform:translateY(-2px)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></button>
       </div>
       <p style="margin:0;display:flex;flex-wrap:wrap;justify-content:{{ heroJustify }};gap:6px 10px;font:500 13px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)"><span>New York</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Available immediately</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Open to relocation</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>EAD valid through May 7, 2027</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>STEM OPT extension eligible</span></p>

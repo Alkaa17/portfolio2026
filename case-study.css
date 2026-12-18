@@ -8,84 +8,84 @@
      <div><p class="chapter-title">label</p><h2 class="chapter-sub">Title</h2></div>
    </header> */
 html body .chapter-header{display:block !important;margin:0 0 14px !important}
-html body .chapter-header .chapter-title{font-family:'Faculty Glyphic',Georgia,serif !important;font-size:19px !important;font-weight:400 !important;line-height:1.4 !important;letter-spacing:0 !important;color:#0273BF !important;margin:0 0 6px !important;text-transform:none !important}
-html body .chapter-header .chapter-sub{font-family:'Faculty Glyphic',ui-rounded,sans-serif !important;font-size:clamp(24px,3vw,30px) !important;font-weight:600 !important;line-height:1.1 !important;letter-spacing:0 !important;color:#14263B !important;max-width:none !important;margin:0 !important}
+html body .chapter-header .chapter-title{font-family:'Pacifico','Brush Script MT',cursive !important;font-size:19px !important;font-weight:400 !important;line-height:1.4 !important;letter-spacing:0 !important;color:#FA4A7B !important;margin:0 0 6px !important;text-transform:none !important}
+html body .chapter-header .chapter-sub{font-family:'Fredoka',ui-rounded,sans-serif !important;font-size:clamp(24px,3vw,30px) !important;font-weight:600 !important;line-height:1.1 !important;letter-spacing:0 !important;color:#3B1D2A !important;max-width:none !important;margin:0 !important}
 
 /* Section rhythm: 56px above and below, a solid hairline between sections, none after the last.
    Poe and Ayurveda wrap some sections in a div inside <main>, so the last section is either
    <main>'s last child or the last section in its last wrapper. */
-html body main section{padding:56px 0 !important;margin:0 !important;border:0 !important;border-bottom:1px solid #B9D9F1 !important}
+html body main section{padding:56px 0 !important;margin:0 !important;border:0 !important;border-bottom:1px solid #FCC6D3 !important}
 html body main > section:last-child,html body main > :last-child > section:last-of-type{border-bottom:0 !important}
 
 /* Captions under images and mockups. NCCI's numbered captions (with an h3) and its
    Before/After labels are headings, not captions, so they keep their own style. */
-html body main figcaption:not(:has(h3)):not(#homepage .compare figcaption){font-family:'PT Sans','Helvetica Neue',Arial,sans-serif !important;font-size:14px !important;line-height:1.6 !important;font-weight:400 !important;color:#36495F !important}
+html body main figcaption:not(:has(h3)):not(#homepage .compare figcaption){font-family:'Figtree','Helvetica Neue',Arial,sans-serif !important;font-size:14px !important;line-height:1.6 !important;font-weight:400 !important;color:#5E3847 !important}
 
 /* Tabs: separate pills for choosing between items (Frontier's .tabs). */
 html body main .tabs{display:flex !important;flex-wrap:wrap !important;gap:8px !important;border:0 !important;overflow:visible !important}
-html body main .tabs .tab{font:500 14px/1.2 'PT Sans','Helvetica Neue',Arial,sans-serif !important;border:1.5px solid #B9D9F1 !important;background:#fff !important;color:#36495F !important;border-radius:999px !important;padding:8px 14px !important;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
-html body main .tabs .tab:hover{color:#14263B !important;background:#F1F7FC !important}
-html body main .tabs .tab[aria-selected="true"]{border-color:#0262A3 !important;color:#024F85 !important;background:#DDEDF9 !important}
+html body main .tabs .tab{font:500 14px/1.2 'Figtree','Helvetica Neue',Arial,sans-serif !important;border:1.5px solid #FCC6D3 !important;background:#fff !important;color:#5E3847 !important;border-radius:999px !important;padding:8px 14px !important;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+html body main .tabs .tab:hover{color:#3B1D2A !important;background:#FFF4F7 !important}
+html body main .tabs .tab[aria-selected="true"]{border-color:#D6085D !important;color:#B03355 !important;background:#FFE3EA !important}
 
 /* Switch: segmented control for before/after, views or sorting (Frontier's .switch).
    NCCI calls it .toggle and .ba-tabs, Poe calls it .seg. */
-html body main :is(.switch,.toggle,.ba-tabs,.seg){display:inline-flex !important;gap:0 !important;background:#F1F7FC !important;border:1px solid #B9D9F1 !important;border-radius:999px !important;padding:3px !important}
-html body main :is(.switch,.toggle,.ba-tabs,.seg) button{font:500 13px/1.2 'PT Sans','Helvetica Neue',Arial,sans-serif !important;border:0 !important;background:none !important;color:#36495F !important;padding:6px 14px !important;min-height:40px;border-radius:999px !important;box-shadow:none !important;transform:none !important;cursor:pointer;transition:all .2s}
-html body main :is(.switch,.toggle,.ba-tabs,.seg) button:is([aria-pressed="true"],[aria-selected="true"]){background:#fff !important;color:#14263B !important;box-shadow:0 8px 24px -10px rgba(2,79,133,.25) !important}
+html body main :is(.switch,.toggle,.ba-tabs,.seg){display:inline-flex !important;gap:0 !important;background:#FFF4F7 !important;border:1px solid #FCC6D3 !important;border-radius:999px !important;padding:3px !important}
+html body main :is(.switch,.toggle,.ba-tabs,.seg) button{font:500 13px/1.2 'Figtree','Helvetica Neue',Arial,sans-serif !important;border:0 !important;background:none !important;color:#5E3847 !important;padding:6px 14px !important;min-height:40px;border-radius:999px !important;box-shadow:none !important;transform:none !important;cursor:pointer;transition:all .2s}
+html body main :is(.switch,.toggle,.ba-tabs,.seg) button:is([aria-pressed="true"],[aria-selected="true"]){background:#fff !important;color:#3B1D2A !important;box-shadow:0 8px 24px -10px rgba(176,51,85,.25) !important}
 
 html body main .prose{max-width:66ch}
 
 /* Results: white cards, label above a 30px number (Frontier's .outcomes).
    Ayurveda: .impact-grid/.impact-metric, NCCI: .ig/.ig-m, Poe: #impact .impact/.stat */
 html body main :is(#impact .impact-grid,#outcomes .ig,#impact > .impact){display:grid !important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)) !important;gap:20px !important;margin:26px 0 0 !important;border:0 !important;padding:0 !important}
-html body main :is(.impact-metric,.ig-m,#impact > .impact .stat){display:flex !important;flex-direction:column !important;min-width:0;margin:0 !important;padding:22px !important;background:#fff !important;border:1px solid #B9D9F1 !important;border-radius:14px !important;box-shadow:0 8px 24px -10px rgba(2,79,133,.25) !important}
-html body main :is(.impact-metric .metric-label,.ig-m .ig-l,#impact > .impact .stat h4){order:-1;font-family:'Faculty Glyphic',ui-rounded,sans-serif !important;font-size:19px !important;font-weight:600 !important;line-height:1.2 !important;color:#14263B !important;margin:0 0 4px !important}
-html body main :is(.impact-metric .metric-num,.ig-m .ig-n,#impact > .impact .stat .num){font-family:'Faculty Glyphic',ui-rounded,sans-serif !important;font-size:30px !important;font-weight:400 !important;line-height:1.1 !important;letter-spacing:0 !important;color:#14263B !important;margin:4px 0 0 !important;white-space:nowrap}
-html body main #impact > .impact .stat p{color:#36495F !important;font-size:14px !important;margin:6px 0 0 !important}
+html body main :is(.impact-metric,.ig-m,#impact > .impact .stat){display:flex !important;flex-direction:column !important;min-width:0;margin:0 !important;padding:22px !important;background:#fff !important;border:1px solid #FCC6D3 !important;border-radius:14px !important;box-shadow:0 8px 24px -10px rgba(176,51,85,.25) !important}
+html body main :is(.impact-metric .metric-label,.ig-m .ig-l,#impact > .impact .stat h4){order:-1;font-family:'Fredoka',ui-rounded,sans-serif !important;font-size:19px !important;font-weight:600 !important;line-height:1.2 !important;color:#3B1D2A !important;margin:0 0 4px !important}
+html body main :is(.impact-metric .metric-num,.ig-m .ig-n,#impact > .impact .stat .num){font-family:'Fredoka',ui-rounded,sans-serif !important;font-size:30px !important;font-weight:400 !important;line-height:1.1 !important;letter-spacing:0 !important;color:#3B1D2A !important;margin:4px 0 0 !important;white-space:nowrap}
+html body main #impact > .impact .stat p{color:#5E3847 !important;font-size:14px !important;margin:6px 0 0 !important}
 /* Poe's qualitative impacts follow the same hairline as the section dividers */
-html body main #impact .qual div{border-top:1px solid #B9D9F1 !important}
+html body main #impact .qual div{border-top:1px solid #FCC6D3 !important}
 
 /* Reflection: plain heading + muted text, no boxes or numerals (Frontier's "What we learned") */
 html body main #impact .lesson{display:block !important;margin-top:40px !important}
 html body main #impact .lesson h3{font-size:19px !important;margin:0 0 8px !important}
-html body main #impact .lesson p{font-family:'PT Sans','Helvetica Neue',Arial,sans-serif !important;font-size:16px !important;font-weight:400 !important;line-height:1.65 !important;color:#14263B !important;max-width:66ch !important}
+html body main #impact .lesson p{font-family:'Figtree','Helvetica Neue',Arial,sans-serif !important;font-size:16px !important;font-weight:400 !important;line-height:1.65 !important;color:#3B1D2A !important;max-width:66ch !important}
 html body main .reflect-grid{gap:24px 40px !important}
 html body main .reflect-grid h3{margin:0 0 4px !important}
-html body main .reflect-grid p{color:#36495F !important;margin:0 !important}
+html body main .reflect-grid p{color:#5E3847 !important;margin:0 !important}
 
-/* User quotes: Faculty Glyphic 20px in dusk, no bubble (Frontier's .quote).
+/* User quotes: Fredoka 20px in dusk, no bubble (Frontier's .quote).
    Poe's .bubble quotes have no quote marks in their text, so they're added here. */
-html body main :is(.quote,.bubble,.orig .tracking-q blockquote){font-family:'Faculty Glyphic',ui-rounded,sans-serif !important;font-size:20px !important;font-weight:400 !important;line-height:1.65 !important;letter-spacing:0 !important;color:#024F85 !important;background:none !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;max-width:46ch !important;white-space:normal !important}
+html body main :is(.quote,.bubble,.orig .tracking-q blockquote){font-family:'Fredoka',ui-rounded,sans-serif !important;font-size:20px !important;font-weight:400 !important;line-height:1.65 !important;letter-spacing:0 !important;color:#B03355 !important;background:none !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;max-width:46ch !important;white-space:normal !important}
 html body main .bubble{align-self:flex-start !important}
 html body main .bubble::before{content:"“"}
 html body main .bubble::after{content:"”" !important;position:static !important;border:0 !important}
 
-/* How might we: pale pink box, script label, Faculty Glyphic question (Ayurveda .ay-hmw, Poe .hmw) */
-html body main :is(.ay-hmw,.hmw){background:#F1F7FC !important;border:1px solid #B9D9F1 !important;border-radius:14px !important;box-shadow:none !important;padding:24px 28px !important;margin-top:28px !important;color:#14263B !important}
-html body main :is(.ay-hmw .hm-l,.hmw .script){font-family:'Faculty Glyphic',Georgia,serif !important;font-size:19px !important;font-weight:400 !important;line-height:1.4 !important;color:#0273BF !important;margin:0 0 6px !important}
-html body main :is(.ay-hmw .q,.hmw p){font-family:'Faculty Glyphic',ui-rounded,sans-serif !important;font-size:22px !important;font-weight:600 !important;line-height:1.35 !important;color:#14263B !important;margin:0 !important}
-html body main .ay-hmw .hm-s{font-family:'Faculty Glyphic',ui-rounded,sans-serif !important;font-size:19px !important;font-weight:600 !important;line-height:1.4 !important;color:#36495F !important;text-decoration-color:#0262A3 !important}
+/* How might we: pale pink box, script label, Fredoka question (Ayurveda .ay-hmw, Poe .hmw) */
+html body main :is(.ay-hmw,.hmw){background:#FFF4F7 !important;border:1px solid #FCC6D3 !important;border-radius:14px !important;box-shadow:none !important;padding:24px 28px !important;margin-top:28px !important;color:#3B1D2A !important}
+html body main :is(.ay-hmw .hm-l,.hmw .script){font-family:'Pacifico','Brush Script MT',cursive !important;font-size:19px !important;font-weight:400 !important;line-height:1.4 !important;color:#FA4A7B !important;margin:0 0 6px !important}
+html body main :is(.ay-hmw .q,.hmw p){font-family:'Fredoka',ui-rounded,sans-serif !important;font-size:22px !important;font-weight:600 !important;line-height:1.35 !important;color:#3B1D2A !important;margin:0 !important}
+html body main .ay-hmw .hm-s{font-family:'Fredoka',ui-rounded,sans-serif !important;font-size:19px !important;font-weight:600 !important;line-height:1.4 !important;color:#5E3847 !important;text-decoration-color:#D6085D !important}
 
 /* Left rail: one look on every case study (Frontier's). Each page keeps its own markup, script
    and marker icon: Frontier .rail/.route (plane), Ayurveda + NCCI .trail/.stops (cart, paw),
    Poe aside nav (sparkle). Passed/active states are .passed on Frontier and Poe, .done on the trail. */
 html body :is(.route-progress,.trail-progress,.shell > aside .track){background:#F08C21 !important}
-html body .shell > aside nav ol::before{background:none !important;width:0 !important;border-left:2px dashed #B9D9F1}
-html body :is(.route,.stops,.shell > aside nav) .group{list-style:none;font-family:'Faculty Glyphic',ui-rounded,sans-serif !important;font-size:12.5px !important;font-weight:400 !important;color:#0262A3 !important;margin:14px 0 2px 8px !important;padding:0 !important}
+html body .shell > aside nav ol::before{background:none !important;width:0 !important;border-left:2px dashed #FCC6D3}
+html body :is(.route,.stops,.shell > aside nav) .group{list-style:none;font-family:'Fredoka',ui-rounded,sans-serif !important;font-size:12.5px !important;font-weight:400 !important;color:#D6085D !important;margin:14px 0 2px 8px !important;padding:0 !important}
 html body :is(.route,.stops,.shell > aside nav) .group:is(:first-child,:first-of-type){margin-top:0 !important}
 html body .shell > aside .spark{position:absolute;left:-5px;top:0;width:20px;height:20px;color:#000;z-index:3;pointer-events:none;transition:transform .3s ease}
 @media (min-width:901px){
-  html body :is(aside.rail,nav.trail,.shell > aside){border-right:2px solid #B9D9F1 !important}
-  html body :is(.route,.stops,.shell > aside nav) li:not(.sub):not(.group) > a{font-family:'PT Sans','Helvetica Neue',Arial,sans-serif !important;font-size:14.5px !important;line-height:1.35 !important;color:#36495F !important;font-weight:400 !important;background:none !important}
-  html body :is(.route,.stops,.shell > aside nav) a:hover{color:#14263B !important;background:#F1F7FC !important}
-  html body :is(.route,.stops,.shell > aside nav) a.active{color:#14263B !important;font-weight:500 !important;background:none !important}
+  html body :is(aside.rail,nav.trail,.shell > aside){border-right:2px solid #FCC6D3 !important}
+  html body :is(.route,.stops,.shell > aside nav) li:not(.sub):not(.group) > a{font-family:'Figtree','Helvetica Neue',Arial,sans-serif !important;font-size:14.5px !important;line-height:1.35 !important;color:#5E3847 !important;font-weight:400 !important;background:none !important}
+  html body :is(.route,.stops,.shell > aside nav) a:hover{color:#3B1D2A !important;background:#FFF4F7 !important}
+  html body :is(.route,.stops,.shell > aside nav) a.active{color:#3B1D2A !important;font-weight:500 !important;background:none !important}
   html body :is(.route,.stops,.shell > aside nav) a:is(.active,.passed,.done)::before{background:#F08C21 !important;border-color:#F08C21 !important}
 }
 @media (max-width:900px){
   /* Mobile: the rail is a horizontal strip of chips; the active one is filled */
   html body :is(.route,.stops,.shell > aside nav) .group,html body .shell > aside .spark{display:none !important}
   html body .shell > aside{border-right:0 !important;padding-top:10px !important;padding-bottom:10px !important}
-  html body :is(.route,.stops,.shell > aside nav) li:not(.sub) > a{font-family:'PT Sans','Helvetica Neue',Arial,sans-serif !important;font-size:13.5px !important;white-space:nowrap;color:#36495F !important;border-radius:999px !important}
-  html body :is(.route,.stops,.shell > aside nav) a.active{background:#F1F7FC !important;color:#024F85 !important;font-weight:500 !important}
+  html body :is(.route,.stops,.shell > aside nav) li:not(.sub) > a{font-family:'Figtree','Helvetica Neue',Arial,sans-serif !important;font-size:13.5px !important;white-space:nowrap;color:#5E3847 !important;border-radius:999px !important}
+  html body :is(.route,.stops,.shell > aside nav) a.active{background:#FFF4F7 !important;color:#B03355 !important;font-weight:500 !important}
 }
 html body .shell > aside nav a::before{width:8px !important;height:8px !important;left:-17px !important;top:15px !important}
