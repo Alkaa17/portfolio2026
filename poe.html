@@ -22,12 +22,12 @@ a,button,[role=button],[role=tab],label,summary,select,[tabindex="0"],[data-zoom
 <meta name="view-transition" content="same-origin">
 <style>
 :root{
-  --porcelain:#FFFCF5; --graphite:#3B1D2A; --dusk:#B03355; --camel:#F4AF30; --rose:#D6085D; --granite:#4F8A57; --iron:#5E3847; --mauve:#B03355; --green:#84B98B; --yellow:#FFF184; --orange:#F08C21; --red:#E36888; --blue:#6698CC;
-  --ash:#FCA5B5; --dust:#FCC6D3; --line:#FCC6D3; --soft:#FFF4F7;
-  --muted:#8A6572;
-  --head:'Fredoka', 'Trebuchet MS', sans-serif;
-  --body:'Figtree', 'Helvetica Neue', Arial, sans-serif;
-  --script:'Pacifico', 'Brush Script MT', cursive;
+  --porcelain:#FFFCF5; --graphite:#14263B; --dusk:#024F85; --camel:#F4AF30; --rose:#0262A3; --granite:#4F8A57; --iron:#36495F; --mauve:#024F85; --green:#84B98B; --yellow:#FFF184; --orange:#F08C21; --red:#4A9BD6; --blue:#6698CC;
+  --ash:#8CC0E6; --dust:#B9D9F1; --line:#B9D9F1; --soft:#F1F7FC;
+  --muted:#66788C;
+  --head:'Faculty Glyphic', 'Trebuchet MS', sans-serif;
+  --body:'PT Sans', 'Helvetica Neue', Arial, sans-serif;
+  --script:'Faculty Glyphic', 'Brush Script MT', cursive;
   --side:270px;
 }
 *{box-sizing:border-box}
@@ -401,7 +401,7 @@ aside nav a::before{border-width:2px;border-color:var(--pink-200)}
 .phase-tag{background:var(--brand);padding:6px 14px}
 h1{font-size:clamp(2.4rem,5vw,3.6rem)}
 .hero h1::after{content:" ✦";color:var(--brand)}
-.info-card,.method,.side-card,.t-card,.area,.heur-fig,.concepts figure,.friction,.sev-desc,.rec,.hmw,details.sheet{border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px -10px rgba(176,51,85,.25)}
+.info-card,.method,.side-card,.t-card,.area,.heur-fig,.concepts figure,.friction,.sev-desc,.rec,.hmw,details.sheet{border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px -10px rgba(2,79,133,.25)}
 .info-card{border-radius:18px}
 .method:hover{border-color:var(--ink-900);box-shadow:var(--shadow-pop);transform:translate(-2px,-4px) rotate(-.4deg)}
 .method,.t-card,.diff-list li{transition:opacity .5s ease,transform var(--dur-base) var(--ease-bouncy),box-shadow var(--dur-base),border-color var(--dur-base)}
@@ -439,21 +439,21 @@ h1{font-size:clamp(2.4rem,5vw,3.6rem)}
 .quad[aria-expanded="true"] .cnt::after{content:""}
 .quad[aria-expanded="false"]:hover{border-style:solid;border-color:var(--c);transform:translate(-2px,-3px);box-shadow:4px 4px 0 0 var(--c)}
 .quad[aria-expanded="false"]:active{transform:translate(1px,1px) scale(.98);box-shadow:none}
-.quad[aria-expanded="true"]{border:1px solid var(--c);box-shadow:0 8px 24px -10px rgba(176,51,85,.25);cursor:default}
+.quad[aria-expanded="true"]{border:1px solid var(--c);box-shadow:0 8px 24px -10px rgba(2,79,133,.25);cursor:default}
 .quad:focus:not(:focus-visible){outline:none}
 
 @media (max-width:900px){.shell{align-items:stretch}aside{width:100%;min-width:0;position:sticky;top:var(--hdr-h,72px);height:auto}.shell>site-footer{width:100%;align-self:stretch}}
 
 /* ===== Shared case-study standard (Frontier · Poe · NCCI) ===== */
 body{font-size:16px;line-height:1.65}
-.hero h1{font-family:'Fredoka',ui-rounded,sans-serif;font-weight:600;font-size:clamp(26px,3.3vw,44px)!important;letter-spacing:-.01em;line-height:1.1;margin:6px 0 18px!important;max-width:none}
-.kicker{font-family:'Pacifico','Brush Script MT',cursive!important;color:var(--brand,#FA4A7B)!important;font-size:19px!important;margin-bottom:6px;display:block;font-weight:400;letter-spacing:0;text-transform:none}
+.hero h1{font-family:'Faculty Glyphic',ui-rounded,sans-serif;font-weight:600;font-size:clamp(26px,3.3vw,44px)!important;letter-spacing:-.01em;line-height:1.1;margin:6px 0 18px!important;max-width:none}
+.kicker{font-family:'Faculty Glyphic',Georgia,serif!important;color:var(--brand,#0273BF)!important;font-size:19px!important;margin-bottom:6px;display:block;font-weight:400;letter-spacing:0;text-transform:none}
 .inner h2{font-size:clamp(24px,3vw,30px);line-height:1.1;margin-bottom:14px}
 .inner h3{font-size:19px;line-height:1.2}
-.hero .lede,.hero .lead{font-size:17.5px!important;line-height:1.65;max-width:66ch;color:#3B1D2A!important}
-.cs-details{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px 26px!important;margin:34px 0 32px!important;padding:24px 26px!important;background:#fff!important;border:1px solid #FCC6D3!important;border-radius:18px!important;box-shadow:0 8px 24px -10px rgba(176,51,85,.25)!important}
-.cs-details dt{font-size:12px!important;color:#5E3847!important;margin:0 0 2px!important;font-weight:400!important}
-.cs-details dd{margin:0!important;font-weight:500!important;font-size:16px!important;line-height:1.45!important;color:#3B1D2A!important}
+.hero .lede,.hero .lead{font-size:17.5px!important;line-height:1.65;max-width:66ch;color:#14263B!important}
+.cs-details{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px 26px!important;margin:34px 0 32px!important;padding:24px 26px!important;background:#fff!important;border:1px solid #B9D9F1!important;border-radius:18px!important;box-shadow:0 8px 24px -10px rgba(2,79,133,.25)!important}
+.cs-details dt{font-size:12px!important;color:#36495F!important;margin:0 0 2px!important;font-weight:400!important}
+.cs-details dd{margin:0!important;font-weight:500!important;font-size:16px!important;line-height:1.45!important;color:#14263B!important}
 .cs-details .people{font-size:14px!important;font-weight:400!important;color:var(--muted)!important}
 .cs-details .people b{font-weight:500;color:var(--iron)}
 .cs-details .mentors{font-size:14px!important;font-weight:400!important}
@@ -472,14 +472,14 @@ aside{padding:28px 22px 24px 26px}
    page's <head>, so it survives a fresh Claude Design export. Rules are prefixed with
    `html body` to outrank the exported !important styles they replace. */
 
-/* pink-600 text on the pale pink chip is 4.3:1; pink-700 is 5.0:1 */
+/* blue-600 text on the pale pink chip is 4.3:1; blue-700 is 5.0:1 */
 html body .toggle button[aria-selected="true"],
 html body .dec-tabs button[aria-selected="true"],
 html body .dec-tabs button[aria-selected="true"] span,
 html body .tab[aria-selected="true"],
 html body .tag.bad,
 html body .pdrop,
-html body .stops a.active[aria-current]{color:#B03355}
+html body .stops a.active[aria-current]{color:#024F85}
 
 /* Frontier: darker granite green, orange feature labels, and the booking-UI mockups */
 :root:has(#psychViz){--granite:#43754A}

@@ -14,12 +14,12 @@ import { fileURLToPath } from 'node:url';
 process.chdir(dirname(fileURLToPath(import.meta.url)));
 
 // ---------- Source strings shared by every role (must match index.html / about.html) ----------
-const HOME_H1_LINE1 = 'Product owner with a designer’s taste.';
+const HOME_H1_LINE1 = 'Product owner &amp; designer.';
 const HOME_H1_LINE2A = 'Hand me a problem, ';
 const HOME_H1_LINE2B = 'I’ll ship the fix.';
 const HOME_POINTS = '<li>5 years owning and designing products end to end</li><li>Industries: B2B tech consulting, e-commerce, public safety, travel booking, AI chatbot aggregators, e-publishing</li><li>Discovering what users need and what the business is aiming for</li><li>Prioritizing the roadmap with stakeholders</li><li>Shipping experiences that drove $1M+ in business impact</li>';
 const HOME_LISTS = "leadProjects: this.mapWork(WORK.filter(p => p.lead), mobile), firstProjects: this.mapWork(WORK.filter(p => p.first && !p.lead), mobile), projects: this.mapWork(WORK.filter(p => !p.lead && !p.first), mobile), visualWork: VISUAL_WORK.map(v => ({ ...v, coverPos: v.coverPos || 'center' })),";
-const ABOUT_H1 = '>Product Owner</span></h1>';
+const ABOUT_H1 = '>Product Owner &amp; Designer</span></h1>';
 const ABOUT_BIO = /<p class="am-bio">[\s\S]*?<\/p>/g;
 
 const ROLES = [
@@ -96,8 +96,6 @@ const ROLES = [
     projects: ['/poe', '/frontier', '/intech', '/ayurveda'],
     // Floating hero icons: research tools in place of Figma, Pigcasso, Illustrator and Photoshop
     homeSwaps: [
-      // Central figure: no ear flower
-      [/<svg( aria-hidden="true")? viewBox="48 77 36 36"[\s\S]*?<\/svg>/g, '', 2],
       ["['figma', 74, 20, 22, 7]", "['zoom', 76, 20, 15, 7]", 1],
       ["['pigcasso', -6, 46, 28, -5], ['illustrator', 80, 60, 13, 6]", "['googledocs', 4, 50, 13, -5]", 1],
       ["['photoshop', 4, 16, 14, -7]", "['usertesting', 4, 16, 14, -7]", 1]
