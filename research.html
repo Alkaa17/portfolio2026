@@ -345,7 +345,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
             </div>
           </a>
         </sc-for>
-        <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{ showArchive }}" hint-placeholder-val="{{ false }}">
         <a href="https://www.alkamahapatra.space/more-projects" target="_blank" rel="noopener" class="archive-bar" style="grid-column:1 / -1;display:flex;align-items:center;gap:clamp(20px,3vw,40px);padding:clamp(16px,1.6vw,22px) clamp(20px,2.4vw,32px);border-radius:20px;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200);text-decoration:none;color:var(--ink-900);transition:transform var(--dur-base) var(--ease-bouncy),box-shadow var(--dur-base)" style-hover="color:var(--ink-900);transform:translateY(-3px);box-shadow:0 0 0 2px var(--pink-500),4px 4px 0 2px var(--pink-500)">
           <span style="flex:none;display:flex;align-items:baseline;gap:12px;white-space:nowrap">
             <span style="font:500 12px/1 var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--pink-700)">Keep exploring</span>
@@ -550,6 +550,7 @@ const VISUAL_WORK = [
   { org: 'Visual design · Graphic design · Merchandise', year: '2022', href: 'https://canva.link/86hqehcb306thvz', badge: 'Fashion · Streetwear', cover: __res('./assets/covers/trendgully-cover.webp'), coverPos: 'center 70%', coverAlt: 'Black sweatshirt with a FREEDOM streetwear graphic of a winged statue', title: 'Turning streetwear trends into graphics people want to wear', desc: 'As associate graphic designer, I turned fashion forecasts and client briefs into apparel graphics that sell.' },
   { org: 'Visual systems · Packaging · Retail collateral', year: '2021–22', href: 'https://canva.link/x5mskzh5zufzotv', badge: 'Fashion · Menswear', cover: __res('./assets/covers/blackberrys-cover.webp'), coverAlt: 'Front and back of a brown Blackberrys gift card with a gold ribbon', title: 'One tag system for 1,500 SKUs at a national menswear brand', desc: 'As graphic designer, I merged 3–8 garment tags per product into one, cutting annual print cost 62%.' }
 ];
+const ROLE_WORK = ["/poe","/frontier","/intech","/ayurveda"].map(h => [...WORK, ...RESEARCH].find(p => p.href === h));
 const NAV_H = 120;
 const EMAIL = 'alkamahapatra99@gmail.com';
 // Deck geometry by distance from the active card: x offset (× card width), scale, tilt
@@ -752,9 +753,9 @@ class Component extends DCLogic {
       tabItems: TABS.map(t => ({ key: t.key, label: t.label })), tab: s.tab, selectTab: (k) => this.selectTab(k),
       activeTabLabel: activeTab.label, panelBg: activeTab.color,
       gridOpacity: s.fading ? 0 : 1, gridShift: s.fading ? '10px' : '0px',
-      leadProjects: this.mapWork(WORK.filter(p => p.lead), mobile), firstProjects: this.mapWork(WORK.filter(p => p.first && !p.lead), mobile), projects: this.mapWork(WORK.filter(p => !p.lead && !p.first), mobile), visualWork: VISUAL_WORK.map(v => ({ ...v, coverPos: v.coverPos || 'center' })),
-      research: RESEARCH.filter(r => !(mobile && r.desktopOnly)).map((r, i) => ({ ...r, target: r.external ? '_blank' : '_self', orgStyle: r.orgOneLine ? `white-space:nowrap;font-size:min(13px,${(100 / (r.org.length * 0.79 + 0.5)).toFixed(2)}cqi)` : '', coverRef: r.cover ? this.scrollCoverRef(r.cover) : undefined, href: r.href || '#', slot: 'research-cover-' + (i + 1), isFrontier: !!r.frontier, planeRatio: '691 / 195', planeEl: r.frontier ? this.planeEl() : null, hasBadge: !!r.badge, hasCover: !!r.cover, coverBg: r.cover ? `url("${r.cover}")` : 'none', hasPhoto: !!r.photo, hasLogo: !!r.logo, noCover: !r.cover && !r.frontier && !r.photo, hasOverlay: !!r.overlay })),
-      goWork: () => this.scrollToId('projects'),
+      leadProjects: [], firstProjects: this.mapWork(ROLE_WORK, mobile), projects: [], visualWork: [],
+      research: [].filter(r => !(mobile && r.desktopOnly)).map((r, i) => ({ ...r, target: r.external ? '_blank' : '_self', orgStyle: r.orgOneLine ? `white-space:nowrap;font-size:min(13px,${(100 / (r.org.length * 0.79 + 0.5)).toFixed(2)}cqi)` : '', coverRef: r.cover ? this.scrollCoverRef(r.cover) : undefined, href: r.href || '#', slot: 'research-cover-' + (i + 1), isFrontier: !!r.frontier, planeRatio: '691 / 195', planeEl: r.frontier ? this.planeEl() : null, hasBadge: !!r.badge, hasCover: !!r.cover, coverBg: r.cover ? `url("${r.cover}")` : 'none', hasPhoto: !!r.photo, hasLogo: !!r.logo, noCover: !r.cover && !r.frontier && !r.photo, hasOverlay: !!r.overlay })),
+      showArchive: false, goWork: () => this.scrollToId('projects'),
       openDeck: () => window.open('https://www.canva.com/design/DAG_orrxO_k/tWi-rwNR2bDKdVcvYmg1Jg/view?utm_content=DAG_orrxO_k&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h74f250f02a', '_blank', 'noopener'),
       deckH: (cardH + 60) + 'px', cardW: cardW + 'px', cardH: cardH + 'px', cardML: (-cardW / 2) + 'px',
       cardPad: mobile ? '24px 32px' : '36px', quoteFs: mobile ? '15px' : '17px',

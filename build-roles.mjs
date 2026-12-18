@@ -81,7 +81,7 @@ const ROLES = [
     ]
   },
   {
-    // Hero and title only for now: projects, About bio, skills and journey match the main site.
+    // Home is tailored; the About page changes only the title (bio, skills and journey match the main site).
     slug: 'research',
     title: 'UX Researcher',
     h1: ['UX researcher who finds the real problem.', 'Tell me what you need, ', 'I’ll go find out.'],
@@ -92,6 +92,8 @@ const ROLES = [
       'Fluent in <strong>30+ UX research methods</strong>, choosing the right one for each question',
       'Turning findings into fixes that drove <strong>$1M+</strong> in business impact'
     ],
+    // Case studies, research-heaviest first (also hides visual work and the archive bar)
+    projects: ['/poe', '/frontier', '/intech', '/ayurveda'],
     // Floating hero icons: research tools in place of Figma, Pigcasso, Illustrator and Photoshop
     homeSwaps: [
       ["['figma', 74, 20, 22, 7]", "['zoom', 76, 20, 15, 7]", 1],
