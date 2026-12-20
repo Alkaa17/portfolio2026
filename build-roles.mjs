@@ -20,7 +20,7 @@ const HOME_H1_LINE2B = 'I’ll ship the fix.';
 const HOME_POINTS = '<li>5 years owning and designing products end to end</li><li>Industries: B2B tech consulting, e-commerce, public safety, travel booking, AI chatbot aggregators, e-publishing</li><li>Discovering what users need and what the business is aiming for</li><li>Prioritizing the roadmap with stakeholders, then designing it from first wireframe to polished UI</li><li>Shipping experiences that drove $1M+ in business impact</li>';
 const HOME_LISTS = "leadProjects: this.mapWork(WORK.filter(p => p.lead), mobile), firstProjects: this.mapWork(WORK.filter(p => p.first && !p.lead), mobile), projects: this.mapWork(WORK.filter(p => !p.lead && !p.first), mobile), visualWork: VISUAL_WORK.map(v => ({ ...v, coverPos: v.coverPos || 'center' })),";
 const ABOUT_H1 = '>Product Strategist &amp; Designer</span></h1>';
-const ABOUT_BIO = /<p class="am-bio">[\s\S]*?<\/p>/g;
+const ABOUT_BIO = /<div class="am-now-row am-intro">[\s\S]*?<section class="am-now"[\s\S]*?<\/section>/g;
 
 const ROLES = [
   {
@@ -65,7 +65,7 @@ const ROLES = [
     aboutPoints: [
       '<strong>The Ayurveda Experience, UX manager and lead:</strong> ran A/B tests, user interviews, heatmaps and session recordings to optimize the funnel, led a team of 5 designers and ran accessibility workshops',
       '<strong>7 product launches</strong> with the digital marketing team, plus prototyping an in-house product with the business and tech teams',
-      '<strong>A push notification strategy</strong> that was my own initiative: I pitched it, launched it, and it raised app engagement and sales',
+      '<strong>A push notification strategy</strong> that was my own initiative: I pitched it, launched it and it raised app engagement and sales',
       '<strong>More recently at Haptiq, product designer:</strong> designed B2B e-commerce for industrial buyers and built the roadmap toward AI-assisted buying',
       '<strong>Visual design roots</strong> in fashion retail, beauty and e-commerce, so I understand the customer and design around them',
       '<strong>Strategy, UX and CX research and CRO</strong> are as much a part of my work as visuals. I design and build websites myself and I’m very pro-AI, using it to move faster'
@@ -164,7 +164,7 @@ for (const r of ROLES) {
           <p class="sx-proof"><span aria-hidden="true">✦</span> ${k.proof}</p>
         </li>`).join('');
     const html = `
-    <section aria-labelledby="sx-h" style="display:flex;flex-direction:column;gap:22px">
+    <section aria-labelledby="sx-h" id="how" style="display:flex;flex-direction:column;gap:22px">
       <div id="sx-h"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Skills" title="what I" script="bring" size="m" hint-size="100%,60px"></x-import></div>
       <ul class="sx-grid">${cards}
       </ul>
@@ -175,6 +175,8 @@ for (const r of ROLES) {
     t('.am-bio strong{', '.sx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}.sx-card{display:flex;flex-direction:column;gap:14px;padding:22px 22px 20px;background:var(--white);border:1.5px solid var(--pink-200);border-top:6px solid var(--c);border-radius:22px}.sx-card h3{margin:0;font:600 20px/1.25 var(--font-display);color:var(--ink-900)}.sx-tags{display:flex;flex-wrap:wrap;gap:8px}.sx-proof{margin:auto 0 0;font-size:15px;line-height:1.5;color:var(--pink-700)}.sx-a11y{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:14px 20px;border-radius:16px;background:var(--mint);font-size:15px;line-height:1.5;color:var(--ink-900)}.sx-a11y span{color:#2C6B5C}\n.am-bio strong{', 1);
   }
   // Drop the "my journey" education & experience timeline
+  if (r.hideJourney) t(",\n  { id: 'journey', label: 'education & experience' }", '', 1);
+  if (r.aboutSkills) t("{ id: 'how', label: 'how I work' }", "{ id: 'how', label: 'skills' }", 1);
   if (r.hideJourney) t(/\n *<section aria-labelledby="jr-h"[\s\S]*?\n    <\/section>\n/g, '\n', 1);
   for (const [from, to, n] of r.aboutSwaps || []) t(from, to, n);
   writeFileSync(`aboutme-${r.slug}.html`, a);

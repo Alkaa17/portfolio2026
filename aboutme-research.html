@@ -78,6 +78,15 @@ h1,h2,h3,h4{text-wrap-style:balance}
 /* intro */
 .am-bio{margin:0;text-align:left;font-size:17px;line-height:1.65;color:var(--ink-700)}
 .am-bio strong{color:var(--ink-900);font-weight:600}
+.am-now{display:flex;flex-direction:column;gap:22px}
+.am-now-row{display:flex;align-items:center;gap:28px}
+.am-now-row .am-bio{flex:1 1 0;min-width:0}
+.am-potato{flex:none;width:130px}
+.am-potato{mix-blend-mode:multiply}
+.am-potato img{display:block;width:100%;height:auto}
+.am-potato .st{display:none}
+@media (max-width:600px){.am-now-row{flex-direction:column;gap:10px}.am-now-row .am-bio{flex:none}.am-potato{width:110px}}
+@media (prefers-reduced-motion: reduce){.am-potato .mv{display:none}.am-potato .st{display:block}}
 /* journey timeline */
 .g-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
 .g-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-700)}
@@ -177,21 +186,48 @@ h1,h2,h3,h4{text-wrap-style:balance}
   <x-import component-from-global-scope="site-header" from="./site-chrome.js?v=2026-12-18" active="resume" hint-size="100%,78px"></x-import>
 </div>
 
-<main style="max-width:920px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4vw,32px) 144px;display:flex;flex-direction:column;gap:clamp(56px,6vw,80px)">
-  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:{{ heroJustify }};gap:clamp(28px,5vw,56px)">
+<main style="max-width:1064px;box-sizing:border-box;margin:0 auto;padding:{{ mainPadT }} clamp(20px,4vw,32px) 144px;display:flex;flex-wrap:wrap;gap:36px 48px;align-items:flex-start">
+  <div role="navigation" aria-label="About sections" style="flex:{{ navFlex }};position:sticky;top:{{ navTop }};z-index:20;display:flex;justify-content:center;pointer-events:none">
+    <div style="display:flex;flex-direction:{{ navDir }};align-items:flex-start;gap:2px;padding:6px;background:var(--pink-50);border-radius:28px;pointer-events:auto">
+      <sc-for list="{{ sections }}" as="n" hint-placeholder-count="3">
+        <a href="#{{ n.id }}" onClick="{{ n.go }}" aria-current="{{ n.current }}" aria-label="{{ n.label }}" style="width:84px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:0;text-decoration:none;padding:10px 4px;border-radius:20px;background:{{ n.bg }};transition:background var(--dur-base) ease" style-hover="background:var(--pink-100)">
+          <span style="width:28px;height:28px;display:grid;place-items:center;color:{{ n.fg }};transition:color var(--dur-fast)">
+            <sc-if value="{{ n.isStory }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></sc-if>
+            <sc-if value="{{ n.isHow }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path><path d="m15 5 4 4"></path></svg></sc-if>
+            <sc-if value="{{ n.isJourney }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M22 9 12 4 2 9l10 5z"></path><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"></path><path d="M22 9v6"></path></svg></sc-if>
+          </span>
+          <span aria-hidden="true" style="display:block;max-height:{{ n.capH }};opacity:{{ n.labelOp }};overflow:hidden;text-align:center;padding-top:{{ n.capPad }};font:600 10px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pink-700);transition:max-height .3s var(--ease-soft),opacity .25s ease">{{ n.label }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+  <div style="flex:1 1 {{ colBasis }};min-width:0;display:flex;flex-direction:column;gap:clamp(56px,6vw,80px)">
+  <header id="story" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:{{ heroJustify }};gap:clamp(28px,5vw,56px)">
     <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;align-items:{{ heroAlign }};text-align:{{ heroText }};gap:22px">
     <div style="display:flex;flex-direction:column;align-items:{{ heroAlign }};gap:8px">
       <div style="display:flex;align-items:center;justify-content:{{ heroJustify }};gap:14px;width:100%">
         <h1 style="margin:0;font:600 min(clamp(32px,3.8vw,40px),calc((100vw - 102px) / 13.8))/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink-900);min-width:0">I am a <span style="font:400 1.05em/1 var(--font-script);color:var(--brand);white-space:nowrap">UX Researcher</span></h1>
         <button onClick="{{ openLinkedIn }}" aria-label="LinkedIn profile" style="flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:var(--pink-100);color:var(--pink-700);display:grid;place-items:center;cursor:pointer;transition:transform var(--dur-base) var(--ease-bouncy),background var(--dur-fast)" style-hover="background:var(--pink-200);transform:translateY(-2px)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></button>
       </div>
-      <p style="margin:0;display:flex;flex-wrap:wrap;justify-content:{{ heroJustify }};gap:6px 10px;font:500 13px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)"><span>New York</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Available immediately</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Open to relocation</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>EAD valid through May 7, 2027</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>STEM OPT extension eligible</span></p>
+      <p style="margin:0;display:flex;flex-wrap:wrap;justify-content:{{ heroJustify }};gap:6px 10px;font:500 13px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)"><span>New York</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Available immediately</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Open to relocation</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>EAD valid through May 7, 2027</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>STEM OPT extension eligible: 2 more years of work authorization with an E-Verify employer</span></p>
     </div>
-    <p class="am-bio">I’ve spent <strong>5+ years</strong> owning <strong>B2B and B2C products</strong> end to end: framing the problem, <strong>talking to users</strong>, prototyping and testing solutions, and <strong>shipping</strong> them. I turn what users actually need into a <strong>prioritized roadmap</strong> with stakeholders. I’m <strong>trained in UX research and design</strong> (UX, visual and apparel), and as an <strong>accessibility</strong> advocate I build it in from day one. I measure success in <strong>business metrics</strong>, and I still sweat the small details that make people smile. Right now I’m on my <strong>winter arc</strong>, learning <strong>product management</strong>, <strong>AI strategy</strong> and <strong>cloud</strong> fundamentals.</p>
+    <div class="am-now-row am-intro">
+        <p class="am-bio">I’ve spent <strong>5+ years</strong> owning <strong>B2B and B2C products</strong> end to end: framing the problem, <strong>talking to users</strong>, prototyping and testing solutions and <strong>shipping</strong> them. I turn what users actually need into a <strong>prioritized roadmap</strong> with stakeholders. I’m <strong>trained in UX research and design</strong> (UX, visual and apparel) and as an <strong>accessibility</strong> advocate I build it in from day one. I measure success in <strong>business metrics</strong> and I still sweat the small details that make people smile.</p>
+        <span class="am-potato" aria-hidden="true"><img class="mv" src="./assets/potato-happy.webp" alt="" width="280" height="280" loading="lazy"><img class="st" src="./assets/potato-happy-still.webp" alt="" width="280" height="280" loading="lazy"></span>
+    </div>
+    <section class="am-now" aria-label="Where I am now">
+      <div class="am-now-row">
+        <p class="am-bio">I’m <strong>from India</strong> and moved to the US two years ago with 2 bags, a big dream and an education loan for my <strong>Master’s at UMich</strong>. I graduated in the summer of 2026 with a <strong>4.0 GPA</strong> and a full-time offer in hand. I moved to New York for the role, but two months in, an <strong>organizational restructure</strong> happened and I lost it.</p>
+      </div>
+      <div class="am-now-row">
+        <p class="am-bio">The <strong>next few months are crucial</strong>: I either land the right role or head back home. I know the market is tough, so I’m giving it everything. Right now I’m on my <strong>winter arc</strong>, networking, reaching out to teams I admire, attending webinars and learning new skills: <strong>product management</strong>, <strong>AI strategy</strong> and <strong>Cloud</strong> fundamentals. I’m <strong>really good at what I do</strong> and I’m determined to make it here.</p>
+        <span class="am-potato" aria-hidden="true"><img class="mv" src="./assets/potato-writing.webp" alt="" width="280" height="280" loading="lazy"><img class="st" src="./assets/potato-writing-still.webp" alt="" width="280" height="280" loading="lazy"></span>
+      </div>
+    </section>
     </div>
   </header>
 
-    <section aria-label="Skills" style="display:flex;flex-direction:column;gap:22px">
+    <section aria-label="Skills" id="how" style="display:flex;flex-direction:column;gap:22px">
       <div class="sk-card">
         <div class="sk-text">
         <sc-if value="{{ skillHead }}" hint-placeholder-val="{{ true }}">
@@ -214,7 +250,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
       </div>
     </section>
 
-    <section aria-labelledby="jr-h" style="display:flex;flex-direction:column;gap:22px">
+    <section aria-labelledby="jr-h" id="journey" style="display:flex;flex-direction:column;gap:22px">
       <div id="jr-h"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Education &amp; experience" title="my" script="journey" size="m" hint-size="100%,60px"></x-import></div>
       <div class="g-top">
         <ul class="g-legend" aria-label="Legend">
@@ -292,6 +328,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
       </ol>
     </section>
 
+  </div>
 </main>
 <x-import component-from-global-scope="site-footer" from="./site-chrome.js?v=2026-12-18" hint-size="100%,170px"></x-import>
 
@@ -306,7 +343,7 @@ const EXPERIENCE = [
   { title: 'UX Designer', org: 'Michigan Publishing, University of Michigan', s: [2025, 2], e: [2025, 5], kind: 'ux', when: 'Feb 2025 – May 2025', where: 'Ann Arbor, USA', logo: 'logo-michigan-publishing',
     desc: 'Tabbed, swiped and screen-read (VoiceOver, NVDA, TalkBack) through e-book publishing against WCAG 2.2 AA, then turned the barriers into a prioritized remediation roadmap.' },
   { title: 'UX Researcher (academic client project)', org: 'Quora', s: [2025, 1], e: [2025, 4], kind: 'ux', when: 'Jan 2025 – Apr 2025', where: 'Ann Arbor, USA', logo: null, mono: 'Q', noPhotos: true,
-    desc: 'Studied how people use Poe, Quora’s AI platform, through interviews and usability tests, and turned the friction into product recommendations.' },
+    desc: 'Studied how people use Poe, Quora’s AI platform, through interviews and usability tests and turned the friction into product recommendations.' },
   { title: 'Lead UX Designer, UX Manager', org: 'Transformative Learning Solutions', s: [2022, 10], e: [2024, 5], kind: 'ux', when: 'Oct 2022 – May 2024', where: 'Gurugram, India', logo: 'logo-transformative',
     desc: 'Started out running A/B tests, heatmaps and session recordings on a global wellness e-commerce platform, then was promoted to lead: mentored 5 designers and drove +10.6% web conversion, +35% engagement and +50% app conversion (~$100K impact).' },
   { title: 'UX/UI Designer', org: 'Network for Conserving Central India', s: [2022, 7], e: [2022, 9], kind: 'ux', when: 'Jul 2022 – Sep 2022', where: 'India', logo: 'logo-ncci',
@@ -363,12 +400,12 @@ const SK_ROLES = [
 const SK_OVERLAPS = [
   { id: 'disc', label: 'Discovery', a: 'strat', b: 'res', tone: 'sky',
     kick: 'Strategy × research', title: 'Discovery',
-    body: 'Turning what users say and do into opportunities worth pursuing, and deciding which ones come first.',
+    body: 'Turning what users say and do into opportunities worth pursuing and deciding which ones come first.',
     items: ['Opportunity mapping', 'Jobs to be done', 'Evidence-based prioritization', 'Research roadmaps'],
     proof: 'For Quora’s Poe, interviews and usability tests became product recommendations.' },
   { id: 'test', label: 'Test & iterate', a: 'res', b: 'ux', tone: 'pink',
     kick: 'Research × design', title: 'Test & iterate',
-    body: 'Putting designs in front of people early and often, and letting what breaks shape the next version.',
+    body: 'Putting designs in front of people early and often and letting what breaks shape the next version.',
     items: ['Usability testing', 'Heuristic evaluation', 'Concept testing', 'Rapid iteration'],
     proof: 'At Haptiq, one interview and one Figma variant at a time.' },
   { id: 'sys', label: 'UI systems', a: 'ux', b: 'vis', tone: 'tangerine',
@@ -408,17 +445,31 @@ const KINDS = {
 const pos = (d) => d[0] + (d[1] - 1) / 12;
 const T0 = 2017, T1 = 2027, NOW = [2026, 10], STEP = 14;
 
+// Side navigation stops (same bar as the playground page)
+const SECTIONS = [
+  { id: 'story', label: 'my story' },
+  { id: 'how', label: 'how I work' },
+  { id: 'journey', label: 'education & experience' }
+];
+
 class Component extends DCLogic {
-  state = { copied: false, vw: 1200, sel: null };
+  state = { copied: false, vw: 1200, sel: null, active: 'story' };
   componentDidMount() {
     this.onEsc = (e) => { if (e.key === 'Escape' && this.state.chatOpen) this.setState({ chatOpen: false }); };
     document.addEventListener('keydown', this.onEsc);
     this.onResize = () => this.setState({ vw: window.innerWidth });
     this.onResize();
     window.addEventListener('resize', this.onResize);
+    this.onScroll = () => {
+      let cur = SECTIONS[0].id;
+      SECTIONS.forEach(x => { const el = document.getElementById(x.id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = x.id; });
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = SECTIONS[SECTIONS.length - 1].id;
+      if (cur !== this.state.active) this.setState({ active: cur });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
   }
   componentWillUnmount() {
-    document.removeEventListener('keydown', this.onEsc); window.removeEventListener('resize', this.onResize); }
+    document.removeEventListener('keydown', this.onEsc); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); }
   fallbackCopy(t) { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
   axisY(n) { return 56 + (n - 1) * STEP + 16; }
   journey() {
@@ -499,9 +550,16 @@ class Component extends DCLogic {
     return id === 'a11y' ? SK_RING : SK_CENTER;
   }
   renderVals() {
-    const s = this.state, mobile = s.vw < 768;
+    const s = this.state, mobile = s.vw < 768, side = s.vw >= 900;
     let j;
     return {
+      sections: SECTIONS.map(x => { const on = x.id === s.active; return { ...x, current: on ? 'true' : undefined,
+        bg: on ? 'var(--pink-100)' : 'transparent', fg: on ? 'var(--pink-700)' : 'var(--pink-400)',
+        capH: on ? '48px' : '0px', capPad: on ? '4px' : '0px', labelOp: on ? 1 : 0,
+        isStory: x.id === 'story', isHow: x.id === 'how', isJourney: x.id === 'journey',
+        go: (e) => { e.preventDefault(); const el = document.getElementById(x.id); if (el) window.scrollTo({ top: x.id === SECTIONS[0].id ? 0 : el.getBoundingClientRect().top + window.scrollY - (side ? 150 : 236), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }; }),
+      navFlex: side ? '0 0 96px' : '1 1 100%', navTop: side ? '150px' : '112px', navDir: side ? 'column' : 'row',
+      colBasis: side ? '0px' : '100%', mainPadT: side ? 'clamp(56px,7vw,96px)' : '32px',
       journey: (j = this.journey()), axisY: this.axisY(j.length) + 'px', cur: j.find(x => x.on) || j[j.length - 1], journeyV: this.journeyV(j),
       years: Array.from({ length: T1 - T0 }, (_, i) => ({ label: String(T0 + i), left: (i * 100 / (T1 - T0)) + '%' })), nowLeft: ((pos(NOW) - T0) / (T1 - T0) * 100) + '%',
       kinds: Object.values(KINDS),
