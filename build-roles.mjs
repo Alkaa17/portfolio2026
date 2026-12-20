@@ -14,12 +14,12 @@ import { fileURLToPath } from 'node:url';
 process.chdir(dirname(fileURLToPath(import.meta.url)));
 
 // ---------- Source strings shared by every role (must match index.html / about.html) ----------
-const HOME_H1_LINE1 = 'Product owner &amp; designer.';
+const HOME_H1_LINE1 = 'Product strategist &amp; designer.';
 const HOME_H1_LINE2A = 'Hand me a problem, ';
 const HOME_H1_LINE2B = 'I’ll ship the fix.';
-const HOME_POINTS = '<li>5 years owning and designing products end to end</li><li>Industries: B2B tech consulting, e-commerce, public safety, travel booking, AI chatbot aggregators, e-publishing</li><li>Discovering what users need and what the business is aiming for</li><li>Prioritizing the roadmap with stakeholders</li><li>Shipping experiences that drove $1M+ in business impact</li>';
+const HOME_POINTS = '<li>5 years owning and designing products end to end</li><li>Industries: B2B tech consulting, e-commerce, public safety, travel booking, AI chatbot aggregators, e-publishing</li><li>Discovering what users need and what the business is aiming for</li><li>Prioritizing the roadmap with stakeholders, then designing it from first wireframe to polished UI</li><li>Shipping experiences that drove $1M+ in business impact</li>';
 const HOME_LISTS = "leadProjects: this.mapWork(WORK.filter(p => p.lead), mobile), firstProjects: this.mapWork(WORK.filter(p => p.first && !p.lead), mobile), projects: this.mapWork(WORK.filter(p => !p.lead && !p.first), mobile), visualWork: VISUAL_WORK.map(v => ({ ...v, coverPos: v.coverPos || 'center' })),";
-const ABOUT_H1 = '>Product Owner &amp; Designer</span></h1>';
+const ABOUT_H1 = '>Product Strategist &amp; Designer</span></h1>';
 const ABOUT_BIO = /<p class="am-bio">[\s\S]*?<\/p>/g;
 
 const ROLES = [
