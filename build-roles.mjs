@@ -14,12 +14,12 @@ import { fileURLToPath } from 'node:url';
 process.chdir(dirname(fileURLToPath(import.meta.url)));
 
 // ---------- Source strings shared by every role (must match index.html / about.html) ----------
-const HOME_H1_LINE1 = 'Product strategist &amp; designer.';
-const HOME_H1_LINE2A = 'Hand me a problem, ';
-const HOME_H1_LINE2B = 'I’ll ship the fix.';
-const HOME_POINTS = '<li>5 years owning and designing products end to end</li><li>Industries: B2B tech consulting, e-commerce, public safety, travel booking, AI chatbot aggregators, e-publishing</li><li>Discovering what users need and what the business is aiming for</li><li>Prioritizing the roadmap with stakeholders, then designing it from first wireframe to polished UI</li><li>Shipping experiences that drove $1M+ in business impact</li>';
+const HOME_H1_LINE1 = 'UX Strategist &amp; Visual Storyteller.';
+const HOME_H1_LINE2A = 'Thoughtful by research. ';
+const HOME_H1_LINE2B = 'Intentional by design.';
+const HOME_POINTS = '<li><strong>5 years</strong> designing websites, apps and B2B products for clients, start-ups and in-house teams</li><li><strong>Discovery to launch:</strong> interviews, content audits, site maps and wireframes, then polished responsive UI</li><li><strong>Figma design systems</strong> and reusable CMS components (Storyblok, Shopify) that teams keep using</li><li><strong>Presenting the why</strong> behind a design to clients, then UX QA so what launches matches what we designed</li><li><strong>$1M+</strong> in business impact, from lifting conversion to cutting costs</li>';
 const HOME_LISTS = "leadProjects: this.mapWork(WORK.filter(p => p.lead), mobile), firstProjects: this.mapWork(WORK.filter(p => p.first && !p.lead), mobile), projects: this.mapWork(WORK.filter(p => !p.lead && !p.first), mobile), visualWork: VISUAL_WORK.map(v => ({ ...v, coverPos: v.coverPos || 'center' })),";
-const ABOUT_H1 = '>Product Strategist &amp; Designer</span></h1>';
+const ABOUT_H1 = '>Product Designer</span></h1>';
 const ABOUT_BIO = /<div class="am-now-row am-intro">[\s\S]*?<section class="am-now"[\s\S]*?<\/section>/g;
 
 const ROLES = [
@@ -72,11 +72,11 @@ const ROLES = [
     ],
     // Exact-text swaps on the About page: [from, to, expected count]
     aboutSwaps: [
-      ["body: 'I can frame the problem, research it, design it, make it beautiful and build it. Fewer handoffs and less lost in translation.',",
+      ["body: 'I can research it, structure it, make it beautiful, present it to clients and QA the build. Fewer handoffs and less lost in translation.',",
        "body: 'I find where shoppers hesitate, design the fix, make it look good and test it live. Fewer handoffs and faster wins on conversion.',", 1],
-      ["items: ['Research', 'Strategy', 'UX & UI', 'Visual design', 'Front-end', 'Accessibility'],",
+      ["items: ['Research', 'IA & UX', 'Visual design', 'Design systems', 'Client presentations', 'UX QA', 'Accessibility'],",
        "items: ['CRO & A/B testing', 'Funnel analysis', 'UX & UI', 'Visual design', 'Front-end', 'Accessibility'],", 1],
-      ["proof: '5+ years across B2B, e-commerce and consumer products.' };",
+      ["proof: '5+ years across client consulting, start-ups and in-house teams.' };",
        "proof: '+10.6% conversion rate and $1M+ in revenue impact at The Ayurveda Experience.' };", 1]
     ]
   },
@@ -94,22 +94,43 @@ const ROLES = [
     ],
     // Case studies, research-heaviest first (also hides visual work and the archive bar)
     projects: ['/poe', '/frontier', '/intech', '/ayurveda'],
-    // Floating hero icons: research tools in place of Figma, Pigcasso, Illustrator and Photoshop
-    homeSwaps: [
-      // Central figure: no ear flower
-      [/<svg( aria-hidden="true")? viewBox="48 77 36 36"[\s\S]*?<\/svg>/g, '', 2],
+    aboutH1: 'UX Researcher',
+    // Walking figure on the About page: research tools in place of Figma, Pigcasso, Illustrator and Photoshop
+    aboutSwaps: [
+      // No ear flower
+      [/<svg( aria-hidden="true")? viewBox="48 77 36 36"[\s\S]*?<\/svg>/g, '', 1],
       ["['figma', 74, 20, 22, 7]", "['zoom', 76, 20, 15, 7]", 1],
       ["['pigcasso', -6, 46, 28, -5], ['illustrator', 80, 60, 13, 6]", "['googledocs', 4, 50, 13, -5]", 1],
       ["['photoshop', 4, 16, 14, -7]", "['usertesting', 4, 16, 14, -7]", 1]
-    ],
-    aboutH1: 'UX Researcher'
+    ]
   },
   {
-    // Placeholder: same copy, projects and About as the main site for now; tailor later.
     slug: 'product-management',
     title: 'Product Manager',
-    h1: ['Product strategist &amp; designer.', 'Hand me a problem, ', 'I’ll ship the fix.'],
-    aboutH1: 'Product Strategist &amp; Designer'
+    h1: ['Product manager with a designer’s eye.', 'Hand me a problem, ', 'I’ll ship the fix.'],
+    points: [
+      '<strong>5 years</strong> owning products end to end, from discovery to launch',
+      '<strong>Industries:</strong> B2B tech consulting, e-commerce, public safety, travel booking, AI chatbot aggregators, e-publishing',
+      'Running discovery with user interviews, usability tests and funnel data to find where user needs and business goals meet',
+      'Turning insights into a <strong>prioritized roadmap</strong> with stakeholders, with success metrics set up front',
+      'Working hands-on with engineering, marketing and design to take ideas live, from pitch to launch',
+      'Shipping products that drove <strong>$1M+</strong> in business impact'
+    ],
+    // Case studies, strategy and roadmap work first
+    projects: ['/intech', '/ayurveda', '/poe', '/frontier'],
+    homeSwaps: [
+      ["desc: 'As product owner and designer, I turned 21 interviews", "desc: 'As product owner, I turned 21 interviews", 1],
+      ["org: 'CRO strategy · CX/UX & visual design · Team lead'", "org: 'CRO strategy · Experimentation · Team lead'", 1],
+      ["desc: 'As UX designer, then UX manager of 5 designers, I redesigned landing pages, checkout and the app.", "desc: 'As UX manager leading 5 designers, I prioritized and A/B tested fixes across landing pages, checkout and the app.", 1],
+      ["Issues turned up in 60% of tasks and became prioritized fixes", "Issues turned up in 60% of tasks, which I turned into prioritized fixes", 1]
+    ],
+    aboutH1: 'Product Manager',
+    aboutSwaps: [
+      ["body: 'I can research it, structure it, make it beautiful, present it to clients and QA the build. Fewer handoffs and less lost in translation.',",
+       "body: 'I can frame the problem, research it, set the roadmap, design the solution and ship it with the team. Fewer handoffs and less lost in translation.',", 1],
+      ["items: ['Research', 'IA & UX', 'Visual design', 'Design systems', 'Client presentations', 'UX QA', 'Accessibility'],",
+       "items: ['Discovery', 'Roadmaps', 'Prioritization', 'Experimentation', 'UX & UI', 'Accessibility'],", 1]
+    ]
   }
 ];
 
@@ -136,12 +157,19 @@ for (const r of ROLES) {
   s(HOME_H1_LINE1, r.h1[0], 2);
   s(HOME_H1_LINE2A, r.h1[1], 2);
   s(HOME_H1_LINE2B, r.h1[2], 2);
+  // Role pages keep the plain second line with only the end in script
+  s('<span class="hx-scr"', '<span', 2);
   if (r.points) s(HOME_POINTS, r.points.map(p => `<li>${p}</li>`).join(''), 2);
   if (r.projects) {
     // Projects: only the listed case studies, in the listed order, all as the same card
     s('const NAV_H = 120;', `const ROLE_WORK = ${JSON.stringify(r.projects)}.map(h => [...WORK, ...RESEARCH].find(p => p.href === h));\nconst NAV_H = 120;`, 1);
     s(HOME_LISTS, 'leadProjects: [], firstProjects: this.mapWork(ROLE_WORK, mobile), projects: [], visualWork: [],', 1);
     s('research: RESEARCH.filter(', 'research: [].filter(', 1);
+    // First-fold card stack: the same case studies, and preload the first one's cover
+    s("const HERO_LIST = ['/intech', '/ayurveda', '/poe', '/frontier', '/ncci', '/cafe-n', 'https://canva.link/86hqehcb306thvz', 'https://canva.link/x5mskzh5zufzotv'];", `const HERO_LIST = ${JSON.stringify(r.projects)};`, 1);
+    const cover = (home.match(new RegExp(`href: '${r.projects[0]}'[^\\n]*?photo: __res\\('([^']+)'\\)`)) || [])[1];
+    if (!cover) throw new Error(`no cover photo for ${r.projects[0]} in index.html`);
+    s('<link rel="preload" as="image" href="./assets/covers/intech-cover.jpg" fetchpriority="high">', `<link rel="preload" as="image" href="${cover}" fetchpriority="high">`, 1);
     // Hide the undergrad archive bar
     s('<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">\n        <a href="https://www.alkamahapatra.space/more-projects"', '<sc-if value="{{ showArchive }}" hint-placeholder-val="{{ false }}">\n        <a href="https://www.alkamahapatra.space/more-projects"', 1);
     s('goWork: () =>', 'showArchive: false, goWork: () =>', 1);
@@ -185,6 +213,8 @@ for (const r of ROLES) {
   if (r.hideJourney) t(",\n  { id: 'journey', label: 'education & experience' }", '', 1);
   if (r.aboutSkills) t("{ id: 'how', label: 'how I work' }", "{ id: 'how', label: 'skills' }", 1);
   if (r.hideJourney) t(/\n *<section aria-labelledby="jr-h"[\s\S]*?\n    <\/section>\n/g, '\n', 1);
+  // The story card's testimonials link goes to this role's home page (only on pages that keep the main story)
+  if (!r.aboutIntro) t('href="/#testimonials"', `href="/${r.slug}#testimonials"`, 1);
   for (const [from, to, n] of r.aboutSwaps || []) t(from, to, n);
   writeFileSync(`aboutme-${r.slug}.html`, a);
 

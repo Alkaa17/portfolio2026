@@ -65,8 +65,7 @@ if ! grep -q 'perf:preload' index.html; then
 <link rel="preconnect" href="https://unpkg.com" crossorigin>\
 <link rel="preload" as="script" href="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous">\
 <link rel="preload" as="script" href="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous">\
-<link rel="preload" as="image" href="./assets/alka-walk-1.png" fetchpriority="high">\
-<link rel="preload" as="image" href="./assets/alka-walk-2.png">\
+<link rel="preload" as="image" href="./assets/covers/intech-cover.jpg" fetchpriority="high">\
 <link rel="preload" as="image" href="./assets/ds/logo-script.png">\
 <link rel="preload" as="font" type="font/woff2" href="'"$DS"'/Fredoka-400.woff2" crossorigin>\
 <link rel="preload" as="font" type="font/woff2" href="'"$DS"'/Figtree-400.woff2" crossorigin>\
@@ -83,8 +82,6 @@ json.dump(home, open('.image-slots.home.json', 'w'), separators=(',', ':'))
 PY
 sed -i '' "s#return (m\&\&r\&\&r\[m.getAttribute('data-resource-id')\])||p;};#return (m\&\&r\&\&r[m.getAttribute('data-resource-id')])||(p==='.image-slots.state.json'?'.image-slots.home.json':p);};#" index.html
 
-# Hero walk frames (the mobile LCP element) are served as WebP, about half the size of the PNGs.
-sed -i '' 's/alka-walk-\([12]\)\.png/alka-walk-\1.webp/g' index.html
 
 # Static header + hero painted straight from the HTML so the first fold doesn't wait on
 # React (see hero-shell.html). Re-inserted fresh each run so edits to the partial apply.
@@ -99,8 +96,7 @@ sed -i '' 's#^<script src="./support.js"></script>$#<style>x-dc{display:none!imp
 sed -i '' -e "s/playsInline: true, preload: 'auto'/playsInline: true, preload: 'metadata'/g" \
   -e 's|<img src="./assets/covers/thryve-pitch2win.png" alt=|<img src="./assets/covers/thryve-pitch2win.png" loading="lazy" decoding="async" alt=|' \
   -e 's|<img src="./assets/frontier-logo.png" alt=|<img src="./assets/frontier-logo.png" loading="lazy" alt=|' \
-  -e 's|<img src="./assets/award-rosette.png" alt=|<img src="./assets/award-rosette.png" loading="lazy" alt=|' \
-  -e '/<link rel="preload" as="image" href=".\/assets\/alka-walk-2\.[a-z]*">/d' index.html
+  -e 's|<img src="./assets/award-rosette.png" alt=|<img src="./assets/award-rosette.png" loading="lazy" alt=|' index.html
 
 # Home project covers: 800px WebP copies (cards never show them bigger) instead of the 1000–1200px JPGs.
 sed -i '' -E "s#(\./assets/covers/(tae|ncci|poe|frontier|trendgully|blackberrys)-cover)\.jpg#\1.webp#g" index.html
