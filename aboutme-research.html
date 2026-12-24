@@ -103,6 +103,9 @@ h1,h2,h3,h4{text-wrap-style:balance}
 .am-intro{flex-direction:column;align-items:stretch !important;gap:16px !important}.am-intro .am-bio{flex:none}
 .am-br{flex-basis:100%;height:0}
 @media (min-width:900px){.am-facts{font-size:clamp(11px,.9vw,13px) !important}}
+/* Phones and tablets: each fact gets its own leading star, so no line starts or ends on a stray separator */
+@media (max-width:899px){.am-facts{column-gap:18px !important}.am-facts>span[aria-hidden="true"]:not(.am-br){display:none}.am-facts>span:not([aria-hidden])::before{content:"✦";display:inline-block;margin-right:.5em;color:var(--pink-400)}}
+@media (min-width:761px) and (max-width:1023px){.am-walker{padding-right:48px !important}}
 .am-tip{position:relative;cursor:help;text-decoration:underline dotted var(--pink-400);text-underline-offset:4px;border-radius:4px}
 .am-tip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .am-tip-box{white-space:normal;position:absolute;left:50%;bottom:calc(100% + 10px);z-index:20;width:max-content;max-width:min(280px,80vw);padding:10px 14px;border-radius:14px;background:var(--ink-900);color:var(--white);font:500 14px/1.4 var(--font-body);letter-spacing:0;text-transform:none;text-align:left;box-shadow:var(--shadow-float);opacity:0;visibility:hidden;transform:translate(-50%,4px);transition:opacity var(--dur-fast),transform var(--dur-fast),visibility var(--dur-fast);pointer-events:none}

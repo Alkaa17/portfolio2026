@@ -19,7 +19,7 @@ const HOME_H1_LINE2A = 'Thoughtful by research. ';
 const HOME_H1_LINE2B = 'Intentional by design.';
 const HOME_POINTS = '<li><strong>5 years</strong> designing websites, apps and B2B products for clients, start-ups and in-house teams</li><li><strong>Discovery to launch:</strong> interviews, content audits, site maps and wireframes, then polished responsive UI</li><li><strong>Figma design systems</strong> and reusable CMS components (Storyblok, Shopify) that teams keep using</li><li><strong>Presenting the why</strong> behind a design to clients, then UX QA so what launches matches what we designed</li><li><strong>$1M+</strong> in business impact, from lifting conversion to cutting costs</li>';
 const HOME_LISTS = "leadProjects: this.mapWork(WORK.filter(p => p.lead), mobile), firstProjects: this.mapWork(WORK.filter(p => p.first && !p.lead), mobile), projects: this.mapWork(WORK.filter(p => !p.lead && !p.first), mobile), visualWork: VISUAL_WORK.map(v => ({ ...v, coverPos: v.coverPos || 'center' })),";
-const ABOUT_H1 = '>Product Designer</span></h1>';
+const ABOUT_H1 = '>UX/UI Designer</span></h1>';
 const ABOUT_BIO = /<div class="am-now-row am-intro">[\s\S]*?<section class="am-now"[\s\S]*?<\/section>/g;
 
 const ROLES = [
