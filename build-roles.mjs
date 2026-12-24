@@ -103,6 +103,13 @@ const ROLES = [
       ["['photoshop', 4, 16, 14, -7]", "['usertesting', 4, 16, 14, -7]", 1]
     ],
     aboutH1: 'UX Researcher'
+  },
+  {
+    // Placeholder: same copy, projects and About as the main site for now; tailor later.
+    slug: 'product-management',
+    title: 'Product Manager',
+    h1: ['Product strategist &amp; designer.', 'Hand me a problem, ', 'I’ll ship the fix.'],
+    aboutH1: 'Product Strategist &amp; Designer'
   }
 ];
 
