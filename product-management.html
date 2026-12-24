@@ -186,12 +186,19 @@ a{color:var(--pink-700)}
 .hx-meta span:first-child{min-width:0}.hx-meta span:last-child{flex:none}
 .hx-title{font:600 clamp(21px,1.8vw,25px)/1.2 var(--font-display);text-wrap:balance}
 .hx-desc{font-size:15px;line-height:1.5;color:var(--ink-700)}
+/* Scroll indicator: one dot per project beside the cards (desktop) or under the swipe row (phones/tablets); the current one stretches */
+.hx-copy{grid-column:1;grid-row:1}.hx-stack{grid-column:2;grid-row:1}
+.hx-prog{grid-column:2;grid-row:1;justify-self:end;align-self:stretch;width:0;position:relative;pointer-events:none}
+.hx-prog-in{position:sticky;top:calc(50vh - 40px);margin:96px 0 64px;transform:translateX(26px);display:flex;flex-direction:column;align-items:center;gap:8px;width:0}
+.hx-dot{flex:none;width:8px;height:8px;border-radius:999px;background:var(--pink-200);transition:height .25s var(--ease-soft),width .25s var(--ease-soft),background .25s}
+.hx-dot.on{height:22px;background:var(--pink-500)}
 /* Phones and tablets: copy on top, cards in a swipe row below */
 @media (max-width:1023px){
 .hx-row{display:block;padding:0}
 .hx-copy{position:relative;top:auto;min-height:0;padding:40px var(--hx-pad,20px) 28px}
 .hx-stack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--hx-pad,20px) 40px;scroll-padding:0 var(--hx-pad,20px);scrollbar-width:none}
 .hx-stack::-webkit-scrollbar{display:none}
+.hx-prog{display:block;width:auto;justify-self:auto;align-self:auto}.hx-prog-in{position:static;margin:-20px auto 36px;transform:none;flex-direction:row;justify-content:center;width:auto}.hx-dot.on{width:22px;height:8px}
 .hx-item{position:relative;top:auto;flex:0 0 min(84vw,380px);width:min(84vw,380px);min-width:0;height:auto;min-height:0;margin:0;scroll-snap-align:start}
 .hx-card{height:100%}
 .hx-cover{flex:none;aspect-ratio:1/1}
@@ -255,6 +262,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
         </div>
       </sc-for>
     </div>
+    <div class="hx-prog" aria-hidden="true"><div class="hx-prog-in"></div></div>
   </div>
 </section>
 
@@ -635,8 +643,30 @@ class Component extends DCLogic {
     }, { rootMargin: '-45% 0px -45% 0px' });
     root.querySelectorAll('[data-hat]').forEach(s => this.io.observe(s));
     if (!this.reduced && (this.props.autoplay ?? true)) this.startTesti();
+    this.onProg = () => { if (this.progRaf) return; this.progRaf = requestAnimationFrame(() => { this.progRaf = null; this.updateProg(); }); };
+    window.addEventListener('scroll', this.onProg, { passive: true });
+    window.addEventListener('resize', this.onProg);
+    const st = this.stackRef.current; if (st) st.addEventListener('scroll', this.onProg, { passive: true });
+    this.updateProg(); this.timers.prog = setTimeout(this.onProg, 800);
     if (location.hash === '#projects' || location.hash === '#work') this.landOnWork();
     else if (location.hash === '#testimonials') this.landOnWork('testimonials');
+  }
+  // Which project card is in view: one dot per card, the current one stretches
+  updateProg() {
+    const st = this.stackRef.current; if (!st) return;
+    const box = st.parentElement.querySelector('.hx-prog-in'), items = st.children, n = items.length; if (!box || !n) return;
+    if (box.children.length !== n) box.innerHTML = '<span class="hx-dot"></span>'.repeat(n);
+    let i;
+    if (window.innerWidth >= 1024) {
+      const vh = window.innerHeight; i = 0;
+      for (const it of items) if (it.getBoundingClientRect().top < vh * 0.55) i++;
+      if (st.getBoundingClientRect().bottom <= vh + 2) i = n;
+    } else {
+      const p = st.scrollLeft / Math.max(1, st.scrollWidth - st.clientWidth);
+      i = Math.round(Math.min(Math.max(p, 0), 1) * (n - 1)) + 1;
+    }
+    i = Math.min(Math.max(i, 1), n) - 1;
+    Array.from(box.children).forEach((d, k) => d.classList.toggle('on', k === i));
   }
   // Arriving from another page: keep snapping to #projects while layout settles (images/fonts shift it)
   landOnWork(id = 'projects') {
@@ -662,6 +692,7 @@ class Component extends DCLogic {
     document.removeEventListener('keydown', this.onEsc);
     Object.values(this.timers).forEach(t => { clearInterval(t); clearTimeout(t); });
     window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('scroll', this.onProg); window.removeEventListener('resize', this.onProg);
     this.io && this.io.disconnect();
   }
   goStory(i) {
