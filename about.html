@@ -79,33 +79,25 @@ h1,h2,h3,h4{text-wrap-style:balance}
 .am-now{display:flex;flex-direction:column;gap:16px}
 .am-now-row{display:flex;align-items:center;gap:28px}
 .am-now-row .am-bio{flex:1 1 0;min-width:0}
-.am-climax{clear:both;display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:clamp(22px,3vw,36px);border-radius:28px;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200)}
+.am-climax{clear:both;display:flex;flex-direction:column;margin-top:12px;padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px);border-radius:28px;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200)}
 @media (min-width:761px){.am-storycol .am-climax{margin-top:24px}}
-.am-climax-h{margin:0;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display);color:var(--ink-900)}
+.am-climax-top{display:flex;flex-direction:column;align-items:center;text-align:center}
+.am-climax-h{margin:0 0 24px;font:600 clamp(24px,2.6vw,32px)/1.2 var(--font-display);color:var(--ink-900);text-wrap:balance}
 .am-climax-h span{font:400 1.1em/1 var(--font-script);color:var(--brand)}
-.am-climax .am-bio{max-width:68ch}
-.am-climax-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-top:10px;padding-top:24px;border-top:2px dashed var(--pink-200)}
-.am-climax-count{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
-.am-climax-when{display:flex;flex-direction:column;gap:4px;max-width:210px}
-.am-climax-lbl{font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-900)}
-.am-climax-sub{font-size:13px;line-height:1.4;color:var(--ink-500)}
-.am-climax-cta{display:inline-flex;align-items:center;gap:6px;max-width:300px;padding-bottom:22px;font:600 15px/1.4 var(--font-body);color:var(--pink-700);text-decoration:underline;text-decoration-color:var(--pink-300);text-underline-offset:4px;transition:gap var(--dur-base) var(--ease-bouncy),text-decoration-color var(--dur-fast)}
-.am-climax-cta svg{flex:none}
-.am-climax-cta:hover{gap:10px;color:var(--pink-700);text-decoration-color:currentColor}
-@media (max-width:640px){.am-climax-cta{max-width:none;padding-bottom:0}}
-.am-climax-h{margin:0 0 6px;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display);color:var(--ink-900)}
-.am-climax-h span{font:400 1.1em/1 var(--font-script);color:var(--brand)}
-.am-cd{display:flex;gap:10px}
-.am-cd-u{display:flex;flex-direction:column;align-items:center;gap:8px}
-.am-cd-digits{display:flex;gap:3px;perspective:300px}
-.am-cd-d{position:relative;display:grid;place-items:center;width:32px;height:48px;border-radius:9px;background:linear-gradient(#FF6B93 0 50%,var(--brand) 50% 100%);color:var(--white);font:600 29px/1 var(--font-display);font-variant-numeric:tabular-nums;box-shadow:0 3px 0 var(--pink-700);animation:cdFlip .5s var(--ease-soft)}
-.am-cd-d::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(126,34,64,.35)}
-.am-cd-k{font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)}
+.am-climax-sub{margin:20px 0 0;font-size:14px;line-height:1.5;color:var(--ink-500)}
+.am-climax-body{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:28px;padding-top:28px;border-top:2px dashed var(--pink-200)}
+.am-climax .am-bio{margin:0}
+.am-climax-link{font:inherit;font-weight:600;color:var(--pink-700);text-decoration:underline;text-decoration-color:var(--pink-300);text-underline-offset:4px;transition:text-decoration-color var(--dur-fast)}
+.am-climax-link:hover{color:var(--pink-700);text-decoration-color:currentColor}
+.am-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);width:100%;max-width:620px}
+.am-cd-u{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+.am-cd-tile{position:relative;display:flex;justify-content:center;align-items:center;height:clamp(64px,9vw,112px);border-radius:clamp(10px,1.2vw,16px);background:linear-gradient(#FF6B93 0 50%,var(--brand) 50% 100%);box-shadow:0 clamp(3px,.4vw,6px) 0 var(--pink-700);perspective:300px;overflow:hidden}
+.am-cd-tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(126,34,64,.35)}
+.am-cd-d{display:inline-block;color:var(--white);font:600 clamp(28px,4.6vw,60px)/1 var(--font-display);font-variant-numeric:tabular-nums;animation:cdFlip .5s var(--ease-soft)}
+.am-cd-k{text-align:center;font:500 clamp(10px,1vw,12px)/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-500)}
 @keyframes cdFlip{from{transform:rotateX(-90deg);opacity:.3}}
-@media (min-width:1200px){.am-cd-d{width:38px;height:58px;font-size:36px;border-radius:10px;box-shadow:0 4px 0 var(--pink-700)}.am-cd-digits{gap:4px}.am-cd{gap:12px}}
-@media (max-width:640px){.am-cd-d{width:28px;height:42px;font-size:25px;border-radius:8px}}
 @media (prefers-reduced-motion: reduce){.am-cd-d{animation:none}}
-@media (max-width:400px){.am-cd{gap:8px}.am-cd-d{width:26px;height:40px;font-size:23px;border-radius:7px}}
+@media (max-width:760px){.am-cd-tile{height:clamp(56px,17vw,80px)}.am-cd-d{font-size:clamp(24px,7.4vw,38px)}}
 .am-intro{flex-direction:column;align-items:stretch !important;gap:16px !important}.am-intro .am-bio{flex:none}
 .am-br{flex-basis:100%;height:0}
 @media (min-width:900px){.am-facts{font-size:clamp(11px,.9vw,13px) !important}}
@@ -278,19 +270,17 @@ h1,h2,h3,h4{text-wrap-style:balance}
     </div>
     <section class="am-now" aria-label="Where I am now">
       <div class="am-now-row">
-        <p class="am-bio">I’m <strong>from India</strong>. Two years ago, I packed up my whole life into two bags, took out an education loan and flew across the world for my <strong>Master’s at UMich</strong>, chasing a dream I’d held onto for years.</p>
+        <p class="am-bio">I’m <strong>from India</strong>. Two years ago, I packed my life into two bags, took out an education loan and flew across the world <strong>for the first time</strong>, for my <strong>Master’s at UMich</strong>.</p>
       </div>
       <div class="am-climax">
-        <h2 class="am-climax-h">Every story has a climax. This is <span>mine.</span></h2>
-        <p class="am-bio">The <strong>next few months are crucial</strong>: I either land the right role or head back home. I know the market is tough, so I’m giving it everything. Right now I’m on my <strong>winter arc</strong>, networking, reaching out to teams I admire, attending webinars and learning new skills: <strong>product management</strong>, <strong>AI strategy</strong> and <strong>Cloud</strong> fundamentals. I’m <strong>really good at what I do</strong> and I’m determined to make it here.</p>
-        <div class="am-climax-foot">
-          <div class="am-climax-count">
-            {{ countdownEl }}
-            <div class="am-climax-when"><span class="am-climax-lbl">until May 7, 2027</span><span class="am-climax-sub">My EAD end date. An E-Verify employer unlocks 2 more years.</span></div>
-          </div>
-          <a class="am-climax-cta" href="/#testimonials">Don’t trust me? See what my managers, colleagues and professor say<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="am-climax-top">
+          <h2 class="am-climax-h">Every story has a climax. This is <span>mine.</span></h2>
+          {{ countdownEl }}
+          <p class="am-climax-sub">Counting down to May 7, 2027, my EAD end date. An E-Verify employer unlocks 2 more years.</p>
         </div>
-      </div>
+        <div class="am-climax-body">
+          <p class="am-bio">The <strong>next few months are crucial</strong>: I either land the right role or head back home. I know the market is tough, so I’m giving it everything. Right now I’m on my <strong>winter arc</strong>, networking, reaching out to teams I admire, attending webinars and learning new skills: <strong>product management</strong>, <strong>AI strategy</strong> and <strong>Cloud</strong> fundamentals. I’m <strong>really good at what I do</strong> and I’m determined to make it here. <a class="am-climax-link" href="/#testimonials">Don’t trust me? See what my managers, colleagues and professor say</a>.</p>
+        </div>
       </div>
     </section>
     </div>
@@ -536,10 +526,10 @@ class AmCountdown extends React.Component {
     const h = React.createElement, two = (n) => String(n).padStart(2, '0');
     const t = Math.max(0, Math.floor((CD_END - this.state.now) / 1000));
     const d = Math.floor(t / 86400), hr = Math.floor(t / 3600) % 24, mi = Math.floor(t / 60) % 60, se = t % 60;
-    const units = [['days', two(d)], ['hours', two(hr)], ['min', two(mi)], ['sec', two(se)]];
-    return h('span', { className: 'am-cd', role: 'timer', 'aria-label': `${d} days, ${hr} hours and ${mi} minutes until May 7, 2027` },
+    const units = [['days', two(d)], ['hours', two(hr)], ['minutes', two(mi)], ['seconds', two(se)]];
+    return h('div', { className: 'am-cd', role: 'timer', 'aria-label': `${d} days, ${hr} hours and ${mi} minutes until May 7, 2027` },
       units.map(([k, v]) => h('span', { key: k, className: 'am-cd-u', 'aria-hidden': 'true' },
-        h('span', { className: 'am-cd-digits' }, v.split('').map((c, i) => h('span', { key: i + c, className: 'am-cd-d' }, c))),
+        h('span', { className: 'am-cd-tile' }, v.split('').map((c, i) => h('span', { key: i + c, className: 'am-cd-d' }, c))),
         h('span', { className: 'am-cd-k' }, k))));
   }
 }
