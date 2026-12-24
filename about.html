@@ -76,15 +76,70 @@ h1,h2,h3,h4{text-wrap-style:balance}
 /* intro */
 .am-bio{margin:0;text-align:left;font-size:17px;line-height:1.65;color:var(--ink-700)}
 .am-bio strong{color:var(--ink-900);font-weight:600}
-.am-now{display:flex;flex-direction:column;gap:22px}
+.am-now{display:flex;flex-direction:column;gap:16px}
 .am-now-row{display:flex;align-items:center;gap:28px}
 .am-now-row .am-bio{flex:1 1 0;min-width:0}
-.am-potato{flex:none;width:130px}
-.am-potato{mix-blend-mode:multiply}
-.am-potato img{display:block;width:100%;height:auto}
-.am-potato .st{display:none}
-@media (max-width:600px){.am-now-row{flex-direction:column;gap:10px}.am-now-row .am-bio{flex:none}.am-potato{width:110px}}
-@media (prefers-reduced-motion: reduce){.am-potato .mv{display:none}.am-potato .st{display:block}}
+.am-climax{clear:both;display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:clamp(22px,3vw,36px);border-radius:28px;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200)}
+@media (min-width:761px){.am-storycol .am-climax{margin-top:24px}}
+.am-climax-h{margin:0;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display);color:var(--ink-900)}
+.am-climax-h span{font:400 1.1em/1 var(--font-script);color:var(--brand)}
+.am-climax .am-bio{max-width:68ch}
+.am-climax-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-top:10px;padding-top:24px;border-top:2px dashed var(--pink-200)}
+.am-climax-count{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.am-climax-when{display:flex;flex-direction:column;gap:4px;max-width:210px}
+.am-climax-lbl{font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-900)}
+.am-climax-sub{font-size:13px;line-height:1.4;color:var(--ink-500)}
+.am-climax-cta{display:inline-flex;align-items:center;gap:6px;max-width:300px;padding-bottom:22px;font:600 15px/1.4 var(--font-body);color:var(--pink-700);text-decoration:underline;text-decoration-color:var(--pink-300);text-underline-offset:4px;transition:gap var(--dur-base) var(--ease-bouncy),text-decoration-color var(--dur-fast)}
+.am-climax-cta svg{flex:none}
+.am-climax-cta:hover{gap:10px;color:var(--pink-700);text-decoration-color:currentColor}
+@media (max-width:640px){.am-climax-cta{max-width:none;padding-bottom:0}}
+.am-climax-h{margin:0 0 6px;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display);color:var(--ink-900)}
+.am-climax-h span{font:400 1.1em/1 var(--font-script);color:var(--brand)}
+.am-cd{display:flex;gap:10px}
+.am-cd-u{display:flex;flex-direction:column;align-items:center;gap:8px}
+.am-cd-digits{display:flex;gap:3px;perspective:300px}
+.am-cd-d{position:relative;display:grid;place-items:center;width:32px;height:48px;border-radius:9px;background:linear-gradient(#FF6B93 0 50%,var(--brand) 50% 100%);color:var(--white);font:600 29px/1 var(--font-display);font-variant-numeric:tabular-nums;box-shadow:0 3px 0 var(--pink-700);animation:cdFlip .5s var(--ease-soft)}
+.am-cd-d::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(126,34,64,.35)}
+.am-cd-k{font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)}
+@keyframes cdFlip{from{transform:rotateX(-90deg);opacity:.3}}
+@media (min-width:1200px){.am-cd-d{width:38px;height:58px;font-size:36px;border-radius:10px;box-shadow:0 4px 0 var(--pink-700)}.am-cd-digits{gap:4px}.am-cd{gap:12px}}
+@media (max-width:640px){.am-cd-d{width:28px;height:42px;font-size:25px;border-radius:8px}}
+@media (prefers-reduced-motion: reduce){.am-cd-d{animation:none}}
+@media (max-width:400px){.am-cd{gap:8px}.am-cd-d{width:26px;height:40px;font-size:23px;border-radius:7px}}
+.am-intro{flex-direction:column;align-items:stretch !important;gap:16px !important}.am-intro .am-bio{flex:none}
+.am-br{flex-basis:100%;height:0}
+@media (min-width:900px){.am-facts{font-size:clamp(11px,.9vw,13px) !important}}
+.am-tip{position:relative;cursor:help;text-decoration:underline dotted var(--pink-400);text-underline-offset:4px;border-radius:4px}
+.am-tip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.am-tip-box{white-space:normal;position:absolute;left:50%;bottom:calc(100% + 10px);z-index:20;width:max-content;max-width:min(280px,80vw);padding:10px 14px;border-radius:14px;background:var(--ink-900);color:var(--white);font:500 14px/1.4 var(--font-body);letter-spacing:0;text-transform:none;text-align:left;box-shadow:var(--shadow-float);opacity:0;visibility:hidden;transform:translate(-50%,4px);transition:opacity var(--dur-fast),transform var(--dur-fast),visibility var(--dur-fast);pointer-events:none}
+.am-tip-box::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink-900)}
+.am-tip:hover .am-tip-box,.am-tip:focus .am-tip-box{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (max-width:760px){.am-tip-box{left:auto;right:0;transform:translateY(4px)}.am-tip-box::after{left:auto;right:24px}.am-tip:hover .am-tip-box,.am-tip:focus .am-tip-box{transform:none}}
+/* intro: walking Alka with tool/stat stickers, beside the first paragraph (moved from the home hero) */
+.am-storycol{display:grid !important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;column-gap:clamp(24px,4vw,48px);row-gap:20px;align-items:start}
+.am-storycol>.am-walker+div{grid-column:1;grid-row:1}
+.am-storycol h1>span{white-space:nowrap !important}
+.am-introgrid{display:contents}
+.am-introtext{display:contents}
+.am-storycol .am-now{grid-column:1 / -1;grid-row:3;margin-top:-4px}
+.am-storycol .am-introtext>:first-child{grid-column:1;grid-row:2}
+.am-walker{grid-column:2;grid-row:1 / span 2;align-self:start;padding:0 32px 0 48px}
+.am-walker-fig{position:relative;width:clamp(198px,23.76vw,356px);aspect-ratio:1080/1350}
+@media (min-width:761px){
+.am-storycol{display:flow-root !important}
+.am-walker{float:right;margin:0 0 12px clamp(24px,4vw,48px);padding:0 32px 0 24px}
+.am-introgrid,.am-introtext,.am-intro,.am-storycol .am-now,.am-storycol .am-now-row{display:block !important}
+.am-introgrid{margin-top:20px}
+.am-intro .am-bio+.am-bio,.am-storycol .am-now,.am-storycol .am-now-row+.am-now-row{margin-top:16px}
+}
+@media (max-width:760px){.am-storycol{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.am-storycol h1>span{white-space:nowrap !important}.am-walker{grid-column:1;grid-row:3;justify-self:center;padding:8px 48px}.am-walker-fig{width:min(73.3vw,297px)}.am-storycol .am-now{grid-row:4;margin-top:0}}
+@keyframes alkaWalk{0%{opacity:0}50%{opacity:1}}
+@keyframes alkaWalkA{0%{opacity:1}50%{opacity:0}}
+@keyframes iconSet{0%{opacity:0;transform:scale(.3)}8%{opacity:1;transform:scale(.9)}26%{opacity:1;transform:scale(1.08)}33.33%,100%{opacity:0;transform:scale(1.14)}}
+@media (prefers-reduced-motion: reduce){.am-iconset img,.am-iconset span span{animation:none !important;opacity:0}.am-iconset[data-set="0"] img,.am-iconset[data-set="0"] span span{opacity:1}}
+@media (prefers-reduced-motion: reduce){img.am-walk-2{animation:none !important;opacity:0}img.am-walk-1{animation:none !important;opacity:1}}
+@media (max-width:600px){.am-now-row{flex-direction:column;gap:10px}.am-now-row .am-bio{flex:none}}
+
 /* journey timeline */
 .g-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
 .g-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-700)}
@@ -122,7 +177,8 @@ h1,h2,h3,h4{text-wrap-style:balance}
 @media (prefers-reduced-motion: reduce){.tl-pill,.tl-tip{transition:none}}
 /* skills flower */
 /* text sits at a fixed top and only grows downward as the selection changes */
-.sk-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,56px);align-items:start}
+.sk-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(32px,5vw,56px);align-items:start}
+@media (min-width:761px){.sk-plot{width:100%;max-width:400px;justify-self:center}}
 .sk-text{display:flex;flex-direction:column;gap:28px}
 .sk-tt{display:flex;flex-direction:column;gap:8px}
 .sk-plot svg{display:block;width:100%;height:auto;overflow:visible}
@@ -132,10 +188,15 @@ h1,h2,h3,h4{text-wrap-style:balance}
 .sk-plot .rl{font:600 19px/1 var(--font-display);fill:var(--ink-900)}
 .sk-plot .ol{font:500 12.5px/1 var(--font-body);fill:var(--ink-700)}
 .sk-plot .ol.on{font-weight:700;fill:var(--pink-700)}
+.sk-plot .rl.on{fill:var(--pink-700)}
+.sk-plot .pt{transition:fill-opacity var(--dur-slow) var(--ease-soft),stroke var(--dur-slow)}
+.sk-detail.sk-in{animation:skIn .45s var(--ease-soft)}
+@keyframes skIn{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:760px){.sk-detail{min-height:400px}}
+.sk-plot .me{font-size:26px !important}
 .sk-plot .me{font:400 30px/1 var(--font-script);fill:var(--brand-deep)}
 .sk-plot .ring{font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;fill:var(--ink-500)}
 .sk-detail{display:flex;flex-direction:column;gap:14px;min-width:0}
-.sk-hint{margin:6px 0 0;text-align:center;font:500 11px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-500)}
 .sk-kick{margin:0;font:500 13px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pink-700)}
 .sk-tt h2,.sk-detail h3{margin:0;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display)}
 .sk-body{margin:0;font-size:17px;line-height:1.6;color:var(--ink-700)}
@@ -144,7 +205,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
 .sk-proof{margin:0;font-size:15px;line-height:1.5;color:var(--pink-700)}
 .sk-proof span{color:var(--pink-400)}
 @media (max-width:760px){.sk-card{grid-template-columns:1fr;grid-template-areas:'head' 'plot' 'detail';row-gap:28px}.sk-text{display:contents}.sk-head{grid-area:head}.sk-plot{grid-area:plot}.sk-detail{grid-area:detail}.sk-plot{max-width:440px;margin:0 auto;width:100%}.sk-plot .rl{font-size:21px}}
-@media (prefers-reduced-motion: reduce){.sk-plot .pt{transition:none}}
+@media (prefers-reduced-motion: reduce){.sk-plot .pt{transition:none}.sk-detail.sk-in{animation:none}}
 /* phones: vertical timeline, newest first, tap a step to open it */
 .tv{display:none;position:relative;list-style:none;margin:0;padding:0}
 .tv::before{content:"";position:absolute;left:11px;top:6px;bottom:24px;width:2px;border-radius:2px;background:var(--pink-200)}
@@ -184,7 +245,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
   <x-import component-from-global-scope="site-header" from="./site-chrome.js?v=2026-12-18" active="resume" hint-size="100%,78px"></x-import>
 </div>
 
-<main style="max-width:1064px;box-sizing:border-box;margin:0 auto;padding:{{ mainPadT }} clamp(20px,4vw,32px) 144px;display:flex;flex-wrap:wrap;gap:36px 48px;align-items:flex-start">
+<main style="max-width:1264px;box-sizing:border-box;margin:0 auto;padding:{{ mainPadT }} clamp(20px,4vw,32px) 144px;display:flex;flex-wrap:wrap;gap:36px 48px;align-items:flex-start">
   <div role="navigation" aria-label="About sections" style="flex:{{ navFlex }};position:sticky;top:{{ navTop }};z-index:20;display:flex;justify-content:center;pointer-events:none">
     <div style="display:flex;flex-direction:{{ navDir }};align-items:flex-start;gap:2px;padding:6px;background:var(--pink-50);border-radius:28px;pointer-events:auto">
       <sc-for list="{{ sections }}" as="n" hint-placeholder-count="3">
@@ -201,27 +262,39 @@ h1,h2,h3,h4{text-wrap-style:balance}
   </div>
   <div style="flex:1 1 {{ colBasis }};min-width:0;display:flex;flex-direction:column;gap:clamp(56px,6vw,80px)">
   <header id="story" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:{{ heroJustify }};gap:clamp(28px,5vw,56px)">
-    <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;align-items:{{ heroAlign }};text-align:{{ heroText }};gap:22px">
+    <div class="am-storycol" style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;align-items:{{ heroAlign }};text-align:{{ heroText }};gap:22px">
+    <div class="am-walker"><div class="am-walker-fig"><div aria-hidden="true" style="position:absolute;left:48%;top:42%;width:145%;aspect-ratio:5/4;transform:translate(-50%,-50%) rotate(12deg);background:var(--maize);opacity:.9;clip-path:polygon(50.0% 0.0%,53.8% 39.7%,75.7% 19.4%,59.5% 44.5%,96.3% 41.8%,60.8% 51.9%,81.2% 68.0%,57.1% 58.4%,67.1% 97.0%,50.0% 61.0%,35.6% 89.5%,42.9% 58.4%,10.2% 73.0%,39.2% 51.9%,12.6% 43.4%,40.5% 44.5%,21.7% 16.3%,46.2% 39.7%)"></div>{{ iconSets }}{{ walker }}<svg aria-hidden="true" viewBox="48 77 36 36" fill="none" style="position:absolute;left:55%;top:11%;width:8%;height:auto;transform:rotate(-14deg);z-index:2;filter:drop-shadow(0 2px 3px rgba(59,29,42,.18))"><circle cx="66" cy="86" r="9" fill="#FF5C9A"></circle><circle cx="57" cy="93" r="8.5" fill="#FF5C9A"></circle><circle cx="75" cy="93" r="8.5" fill="#FF5C9A"></circle><circle cx="60" cy="103" r="8" fill="#F2357F"></circle><circle cx="72" cy="103" r="8" fill="#F2357F"></circle><circle cx="66" cy="96" r="6" fill="#FFF4D6"></circle></svg></div></div>
     <div style="display:flex;flex-direction:column;align-items:{{ heroAlign }};gap:8px">
       <div style="display:flex;align-items:center;justify-content:{{ heroJustify }};gap:14px;width:100%">
-        <h1 style="margin:0;font:600 min(clamp(32px,3.8vw,40px),calc((100vw - 102px) / 13.8))/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink-900);min-width:0">I am a <span style="font:400 1.05em/1 var(--font-script);color:var(--brand);white-space:nowrap">Product Strategist &amp; Designer</span></h1>
-        <button onClick="{{ openLinkedIn }}" aria-label="LinkedIn profile" style="flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:var(--pink-100);color:var(--pink-700);display:grid;place-items:center;cursor:pointer;transition:transform var(--dur-base) var(--ease-bouncy),background var(--dur-fast)" style-hover="background:var(--pink-200);transform:translateY(-2px)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></button>
+        <h1 style="margin:0;font:600 min(clamp(32px,3.8vw,40px),calc((100vw - 102px) / 13.8))/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink-900);min-width:0">I am a <span style="font:400 1.05em/1 var(--font-script);color:var(--brand);white-space:nowrap">Product Designer</span></h1>
       </div>
-      <p style="margin:0;display:flex;flex-wrap:wrap;justify-content:{{ heroJustify }};gap:6px 10px;font:500 13px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)"><span>New York</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Available immediately</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Open to relocation</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>EAD valid through May 7, 2027</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>STEM OPT extension eligible: 2 more years of work authorization with an E-Verify employer</span></p>
+      <p class="am-facts" style="margin:0;display:flex;flex-wrap:wrap;justify-content:{{ heroJustify }};gap:6px 10px;font:500 13px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)"><span>Jersey City, NJ</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Available immediately</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Open to relocation</span><span class="am-br" aria-hidden="true"></span><span>EAD valid through May 7, 2027</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span class="am-tip" tabindex="0" aria-describedby="am-tip-opt">STEM OPT eligible<span class="am-tip-box" id="am-tip-opt" role="tooltip">2 more years of work authorization with an E-Verify employer</span></span></p>
     </div>
+    <div class="am-introgrid">
+    <div class="am-introtext">
     <div class="am-now-row am-intro">
-        <p class="am-bio">I’ve spent <strong>5+ years</strong> owning <strong>B2B and B2C products</strong> end to end: framing the problem, <strong>talking to users</strong>, prototyping and testing solutions and <strong>shipping</strong> them. I turn what users actually need into a <strong>prioritized roadmap</strong> with stakeholders. I’m <strong>trained in UX research and design</strong> (UX, visual and apparel) and as an <strong>accessibility</strong> advocate I build it in from day one. I measure success in <strong>business metrics</strong> and I still sweat the small details that make people smile.</p>
-        <span class="am-potato" aria-hidden="true"><img class="mv" src="./assets/potato-happy.webp" alt="" width="280" height="280" loading="lazy"><img class="st" src="./assets/potato-happy-still.webp" alt="" width="280" height="280" loading="lazy"></span>
+        <p class="am-bio">I’ve spent <strong>5+ years</strong> designing <strong>websites, apps and B2B products</strong> end to end, for clients at a consulting firm, at start-ups and in-house. I start by <strong>talking to users and stakeholders</strong>, untangle the content into <strong>site maps</strong> and <strong>wireframes</strong>, then bring it to life with <strong>polished UI</strong> and <strong>Figma design systems</strong> teams can reuse.</p>
+        <p class="am-bio">I love walking clients through the <strong>why behind a design</strong>, and I stay close to developers with <strong>UX QA</strong> so what launches matches what we designed. I’m <strong>trained in UX research and design</strong> (UX, visual and apparel) and as an <strong>accessibility</strong> advocate I build it in from day one. I measure success in <strong>business metrics</strong> and I still sweat the small details that make people smile.</p>
     </div>
     <section class="am-now" aria-label="Where I am now">
       <div class="am-now-row">
         <p class="am-bio">I’m <strong>from India</strong>. Two years ago, I packed up my whole life into two bags, took out an education loan and flew across the world for my <strong>Master’s at UMich</strong>, chasing a dream I’d held onto for years.</p>
       </div>
-      <div class="am-now-row">
+      <div class="am-climax">
+        <h2 class="am-climax-h">Every story has a climax. This is <span>mine.</span></h2>
         <p class="am-bio">The <strong>next few months are crucial</strong>: I either land the right role or head back home. I know the market is tough, so I’m giving it everything. Right now I’m on my <strong>winter arc</strong>, networking, reaching out to teams I admire, attending webinars and learning new skills: <strong>product management</strong>, <strong>AI strategy</strong> and <strong>Cloud</strong> fundamentals. I’m <strong>really good at what I do</strong> and I’m determined to make it here.</p>
-        <span class="am-potato" aria-hidden="true"><img class="mv" src="./assets/potato-writing.webp" alt="" width="280" height="280" loading="lazy"><img class="st" src="./assets/potato-writing-still.webp" alt="" width="280" height="280" loading="lazy"></span>
+        <div class="am-climax-foot">
+          <div class="am-climax-count">
+            {{ countdownEl }}
+            <div class="am-climax-when"><span class="am-climax-lbl">until May 7, 2027</span><span class="am-climax-sub">My EAD end date. An E-Verify employer unlocks 2 more years.</span></div>
+          </div>
+          <a class="am-climax-cta" href="/#testimonials">Don’t trust me? See what my managers, colleagues and professor say<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
       </div>
     </section>
+    </div>
+    </div>
     </div>
   </header>
 
@@ -244,7 +317,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
           <p class="sk-proof"><span aria-hidden="true">✦</span> {{ skill.proof }}</p>
         </div>
         </div>
-        <div class="sk-plot">{{ skillMap }}<p class="sk-hint">hover or tap to explore</p></div>
+        <div class="sk-plot">{{ skillMap }}</div>
       </div>
     </section>
 
@@ -334,7 +407,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
 </x-dc>
 <script type="text/x-dc" data-dc-script >
 const EXPERIENCE = [
-  { title: 'UX Designer', org: 'Cocoon Technologies', s: [2026, 7], e: null, kind: 'ux', when: 'Jul 2026 – Present', where: 'New York', logo: 'logo-cocoon',
+  { title: 'UX Designer', org: 'Cocoon Technologies', s: [2026, 7], e: null, kind: 'ux', when: 'Jul 2026 – Present', where: 'Remote', logo: 'logo-cocoon',
     desc: 'Designing high-stakes consumer flows (onboarding, live communication, notifications, consent and emergency contacts) where privacy, safety and accessibility all get a seat at the table.' },
   { title: 'Product Designer and Researcher', org: 'Haptiq', s: [2025, 6], e: [2026, 6], kind: 'ux', when: 'Jun 2025 – Jun 2026', where: 'New York', logo: 'logo-haptiq',
     desc: 'Turned tangled B2B workflows (service ticketing, pricing, product configuration, CMS and admin tools) into clear product direction, one interview and Figma variant at a time.' },
@@ -369,69 +442,71 @@ const NO_PHOTOS = ['logo-haptiq', 'logo-cocoon', 'logo-michigan-publishing', 'lo
 // Skills flower: five overlapping roles (clockwise from the top), the hybrid skill where each
 // neighbouring pair overlaps, me in the middle and accessibility as a ring around all of it.
 const SK_ROLES = [
-  { id: 'strat', l1: 'Product', l2: 'strategy', hat: 'PM hat', c: 'var(--lemon)', ink: '#8A5A00', tone: 'lemon',
-    kick: 'Overlaps with product management', title: 'Product strategy',
-    body: 'Framing the right problem before designing the solution, then tying the work to the metrics the business cares about.',
-    items: ['Problem framing', 'Prioritization', 'Success metrics & KPIs', 'Stakeholder workshops', 'Competitive analysis', 'Roadmap input'],
-    proof: 'At Haptiq I turned tangled B2B workflows into clear product direction.' },
+  { id: 'strat', l1: 'Strategy', l2: '& clients', hat: 'Strategist hat', c: 'var(--lemon)', ink: '#8A5A00', tone: 'lemon',
+    kick: 'Overlaps with client services', title: 'UX strategy & clients',
+    body: 'Framing the right problem with the client, mapping what the site needs to do, then presenting the why behind every design.',
+    items: ['Problem framing', 'Site maps & page inventories', 'Functionality notes', 'Client presentations', 'Design rationale', 'Sales proposals', 'Process improvement'],
+    proof: 'At Haptiq I presented concepts directly to clients and contributed to sales proposals and new services.' },
   { id: 'res', l1: 'UX', l2: 'research', hat: 'Researcher hat', c: 'var(--sky)', ink: '#1F6A8A', tone: 'sky',
     kick: 'Overlaps with UX research', title: 'UX research',
-    body: 'Getting real people into the room, from first interviews to synthesis that a whole team can act on.',
-    items: ['Stakeholder & user interviews', 'Surveys', 'Diary studies', 'Contextual inquiry', 'Journey mapping', 'Affinity mapping', '20+ research methods'],
+    body: 'Getting real people into the room, from first interviews to findings that turn into design decisions.',
+    items: ['Stakeholder interviews', 'User interviews', 'Usability testing', 'Personas', 'Journey mapping', 'Content audits', 'Research synthesis'],
     proof: 'M.S. in UX Research & Design, University of Michigan (GPA 4.0).' },
-  { id: 'ux', l1: 'Interaction', l2: 'design', hat: 'Designer hat', c: 'var(--pink-300)', ink: 'var(--pink-700)', tone: 'pink',
-    kick: 'My home base', title: 'Interaction & UX design',
-    body: 'Structuring how a product works: what goes where, how people move through it and what happens when things go wrong.',
-    items: ['Information architecture', 'User flows', 'Interaction design', 'Wireframing', 'Prototyping', 'Responsive web', 'Native mobile', 'Figma', 'FigJam', 'Miro'],
-    proof: 'Lead UX Designer at Transformative Learning Solutions, mentoring 5 designers.' },
+  { id: 'ux', l1: 'UX', l2: 'design', hat: 'Designer hat', c: 'var(--pink-300)', ink: 'var(--pink-700)', tone: 'pink',
+    kick: 'My home base', title: 'UX design',
+    body: 'Structuring how a website works: what goes where, how people move through it and what they need on each page.',
+    items: ['Information architecture', 'Site maps', 'Wireframing', 'Interactive prototyping', 'Responsive & mobile-first', 'Figma', 'FigJam'],
+    proof: 'Redesigned NCCI’s content-heavy website, from page inventory and site map to wireframes.' },
   { id: 'vis', l1: 'Visual', l2: 'design', hat: 'Visual hat', c: 'var(--tangerine)', ink: '#9A4F00', tone: 'tangerine',
     kick: 'Overlaps with visual & brand design', title: 'Visual design',
-    body: 'A graphic design and NIFT background means typography, colour and brand storytelling come built in, not bolted on.',
-    items: ['Typography', 'Colour & layout', 'Brand & identity', 'Illustration', 'Motion', 'Print & packaging', 'Photoshop', 'Illustrator', 'InDesign', 'After Effects'],
-    proof: 'Bachelor of Design, NIFT Delhi · Senior graphic designer at Blackberrys.' },
-  { id: 'build', l1: 'Front-end', l2: 'build', hat: 'Builder hat', c: 'var(--olivine)', ink: '#2F6B3A', tone: 'matcha',
-    kick: 'Overlaps with front-end development', title: 'Front-end build',
-    body: 'With AI coding tools I take ideas from Figma to working code myself, from quick prototypes to full websites.',
-    items: ['HTML/CSS', 'Claude (Code & Design)', 'Cursor', 'Figma Make', 'v0', 'Lovable', 'Base44', 'ChatGPT', 'Keeps experimenting ✦'],
-    proof: 'I designed and built this portfolio myself with Claude Code.' }
+    body: 'A graphic design and NIFT background means moodboards, typography and imagery come built in, not bolted on.',
+    items: ['Moodboards', 'Creative direction', 'Typography', 'Imagery & iconography', 'Illustration', 'Photoshop', 'Illustrator', 'InDesign', 'After Effects'],
+    proof: 'Set the creative direction for client websites at Haptiq and NCCI · Bachelor of Design, NIFT Delhi.' },
+  { id: 'build', l1: 'Build', l2: '& QA', hat: 'Builder hat', c: 'var(--olivine)', ink: '#2F6B3A', tone: 'matcha',
+    kick: 'Overlaps with development', title: 'Build & UX QA',
+    body: 'Staying close to developers after handoff and checking the build, so what launches matches what we designed.',
+    items: ['Functionality specs', 'Figma Dev Mode', 'UX QA', 'UAT', 'Storyblok', 'Shopify', 'WordPress (familiar)', 'HTML/CSS'],
+    proof: 'At Haptiq I ran ongoing UX QA with developers to fix implementation gaps before launch.' }
 ];
 const SK_OVERLAPS = [
   { id: 'disc', label: 'Discovery', a: 'strat', b: 'res', tone: 'sky',
     kick: 'Strategy × research', title: 'Discovery',
-    body: 'Turning what users say and do into opportunities worth pursuing and deciding which ones come first.',
-    items: ['Opportunity mapping', 'Jobs to be done', 'Evidence-based prioritization', 'Research roadmaps'],
-    proof: 'For Quora’s Poe, interviews and usability tests became product recommendations.' },
+    body: 'Starting every project by listening to stakeholders and users and auditing what already exists.',
+    items: ['Stakeholder interviews', 'Content audits', 'Page inventories', 'Competitive analysis'],
+    proof: 'At NCCI, stakeholder interviews and a content audit came before a single wireframe.' },
   { id: 'test', label: 'Test & iterate', a: 'res', b: 'ux', tone: 'pink',
     kick: 'Research × design', title: 'Test & iterate',
     body: 'Putting designs in front of people early and often and letting what breaks shape the next version.',
     items: ['Usability testing', 'Heuristic evaluation', 'Concept testing', 'Rapid iteration'],
-    proof: 'At Haptiq, one interview and one Figma variant at a time.' },
+    proof: 'At Cocoon, 100% of test participants preferred the new LARA app features.' },
   { id: 'sys', label: 'UI systems', a: 'ux', b: 'vis', tone: 'tangerine',
     kick: 'Design × visual', title: 'Design systems & UI',
-    body: 'Polished, high-fidelity UI built from reusable parts, so products stay consistent as they grow.',
-    items: ['High-fidelity UI', 'Design systems', 'Components & tokens', 'Microinteractions'],
-    proof: 'Squeezed 3–8 garment tags into one scalable system, cutting production costs by 62%.' },
-  { id: 'code', label: 'Design to code', a: 'vis', b: 'build', tone: 'matcha',
-    kick: 'Visual × build', title: 'Design to code',
-    body: 'Specs developers can actually build from, or skipping the handoff entirely and shipping the pixels myself.',
-    items: ['Dev handoff & specs', 'Coded prototypes', 'Responsive builds', 'Shipping websites solo'],
-    proof: 'Took a fintech product 0→1 side by side with Kandle’s founder and developers.' },
-  { id: 'exp', label: 'Experiments', a: 'build', b: 'strat', tone: 'lemon',
-    kick: 'Build × strategy', title: 'Experiments & CRO',
-    body: 'Shipping changes as tests and reading the numbers, so design decisions pay for themselves.',
-    items: ['A/B testing', 'Funnel analysis', 'Conversion (CRO)', 'GA4', 'Hotjar', 'Microsoft Clarity'],
-    proof: '+10.6% web conversion and +50% app conversion (~$100K impact) at Transformative Learning.' }
+    body: 'Polished UI built from reusable components and patterns, not one-off pages, so sites stay consistent as they grow.',
+    items: ['High-fidelity UI', 'Figma components & variants', 'Variables & tokens', 'UI style guides', 'Documentation'],
+    proof: 'Built reusable Figma design systems at Cocoon, Haptiq and Kandle.' },
+  { id: 'code', label: 'Handoff', a: 'vis', b: 'build', tone: 'matcha',
+    kick: 'Visual × build', title: 'Handoff to development',
+    body: 'Specs and modular components developers can build from, or skipping the handoff and shipping the pixels myself.',
+    items: ['Dev handoff & specs', 'Modular CMS components', 'Responsive builds', 'Shipping websites solo'],
+    proof: 'Built modular Shopify components for The Ayurveda Experience’s 1.5M+ users.' },
+  { id: 'exp', label: 'Data & CRO', a: 'build', b: 'strat', tone: 'lemon',
+    kick: 'Build × strategy', title: 'Data & CRO',
+    body: 'Reading the numbers and testing changes, so design decisions are backed by data and pay for themselves.',
+    items: ['A/B testing', 'Heatmaps & recordings', 'Conversion (CRO)', 'GA4', 'Hotjar', 'Microsoft Clarity'],
+    proof: '+10.6% website conversion and 25% less bounce among older users at The Ayurveda Experience.' }
 ];
 const SK_CENTER = { id: 'me', c: 'var(--brand)', ink: 'var(--pink-700)', tone: 'pink',
   kick: '', title: '',
-  body: 'I can frame the problem, research it, design it, make it beautiful and build it. Fewer handoffs and less lost in translation.',
-  items: ['Research', 'Strategy', 'UX & UI', 'Visual design', 'Front-end', 'Accessibility'],
-  proof: '5+ years across B2B, e-commerce and consumer products.' };
+  body: 'I can research it, structure it, make it beautiful, present it to clients and QA the build. Fewer handoffs and less lost in translation.',
+  items: ['Research', 'IA & UX', 'Visual design', 'Design systems', 'Client presentations', 'UX QA', 'Accessibility'],
+  proof: '5+ years across client consulting, start-ups and in-house teams.' };
 const SK_RING = { id: 'a11y', c: 'var(--mint)', ink: '#2C6B5C', tone: 'mint',
   kick: 'Wrapped around everything', title: 'Accessible by default',
-  body: 'Accessibility isn’t one petal. It runs through every role, from the first wireframe to the final line of code.',
-  items: ['WCAG 2.2 AA', 'Section 508', 'VPAT', 'VoiceOver, NVDA & TalkBack', 'Axe', 'Automated & manual audits'],
-  proof: 'Audited Michigan Publishing’s e-books against WCAG 2.2 AA and wrote the remediation roadmap.' };
+  body: 'Accessibility isn’t one petal. It runs through every role, from the first wireframe to the final QA pass.',
+  items: ['WCAG 2.2 AA', 'Inclusive design', 'Keyboard accessibility', 'VoiceOver, NVDA & TalkBack', 'Axe & WAVE', 'Google Lighthouse'],
+  proof: 'Raised NCCI’s Lighthouse accessibility score from 42 to 94 and audited Michigan Publishing against WCAG 2.2 AA.' };
+// Tour order: clockwise round the petals and the overlaps between them, then the ring and the centre
+const SK_TOUR = ['strat', 'disc', 'res', 'test', 'ux', 'sys', 'vis', 'code', 'build', 'exp', 'a11y', 'me'];
 const SK = { C: 240, D: 95, R: 120, RING: 226 };
 const skAt = (deg, r) => { const t = deg * Math.PI / 180; return [SK.C + r * Math.cos(t), SK.C + r * Math.sin(t)]; };
 
@@ -450,6 +525,24 @@ const SECTIONS = [
   { id: 'journey', label: 'education & experience' }
 ];
 
+// Flip-tile countdown to the end of May 7, 2027 (the EAD is valid through that day), in the visitor's time zone.
+// Its own component so the every-second tick doesn't re-render the whole page; a digit remounts (and flips) when it changes.
+const CD_END = new Date(2027, 4, 8);
+class AmCountdown extends React.Component {
+  state = { now: Date.now() };
+  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  render() {
+    const h = React.createElement, two = (n) => String(n).padStart(2, '0');
+    const t = Math.max(0, Math.floor((CD_END - this.state.now) / 1000));
+    const d = Math.floor(t / 86400), hr = Math.floor(t / 3600) % 24, mi = Math.floor(t / 60) % 60, se = t % 60;
+    const units = [['days', two(d)], ['hours', two(hr)], ['min', two(mi)], ['sec', two(se)]];
+    return h('span', { className: 'am-cd', role: 'timer', 'aria-label': `${d} days, ${hr} hours and ${mi} minutes until May 7, 2027` },
+      units.map(([k, v]) => h('span', { key: k, className: 'am-cd-u', 'aria-hidden': 'true' },
+        h('span', { className: 'am-cd-digits' }, v.split('').map((c, i) => h('span', { key: i + c, className: 'am-cd-d' }, c))),
+        h('span', { className: 'am-cd-k' }, k))));
+  }
+}
 class Component extends DCLogic {
   state = { copied: false, vw: 1200, sel: null, active: 'story' };
   componentDidMount() {
@@ -465,8 +558,30 @@ class Component extends DCLogic {
       if (cur !== this.state.active) this.setState({ active: cur });
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    // How I work: the diagram tours itself while it's on screen, until someone hovers or taps
+    this.skReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const how = document.getElementById('how');
+    if (how && !this.skReduced) {
+      this.skIO = new IntersectionObserver(([e]) => { this.skVisible = e.isIntersecting; if (e.isIntersecting && !this.skHeld) this.startTour(); else if (!e.isIntersecting) this.stopTour(); }, { threshold: 0.4 });
+      this.skIO.observe(how);
+    }
+  }
+  startTour() {
+    this.stopTour();
+    this.skT = setInterval(() => { const i = SK_TOUR.indexOf(this.state.skill || 'me'); this.setSkill(SK_TOUR[(i + 1) % SK_TOUR.length]); }, 3500);
+  }
+  stopTour() { clearInterval(this.skT); this.skT = null; }
+  // Someone is exploring: pause the tour, and pick it up again after `ms` (no ms = wait for them to leave)
+  holdTour(ms) {
+    this.skHeld = true; this.stopTour(); clearTimeout(this.skResume);
+    if (ms && !this.skReduced) this.skResume = setTimeout(() => { this.skHeld = false; if (this.skVisible) this.startTour(); }, ms);
+  }
+  setSkill(id) {
+    if (id === (this.state.skill || 'me')) return;
+    this.setState({ skill: id }, () => { const el = document.querySelector('.sk-detail'); if (!el) return; el.classList.remove('sk-in'); void el.offsetWidth; el.classList.add('sk-in'); });
   }
   componentWillUnmount() {
+    this.stopTour(); clearTimeout(this.skResume); this.skIO && this.skIO.disconnect();
     document.removeEventListener('keydown', this.onEsc); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); }
   fallbackCopy(t) { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
   axisY(n) { return 56 + (n - 1) * STEP + 16; }
@@ -504,8 +619,9 @@ class Component extends DCLogic {
     const fs = sm ? 15 : 14, ph = 26;
     const on = (r) => sel === r.id || sel === 'me' || SK_OVERLAPS.some(o => o.id === sel && (o.a === r.id || o.b === r.id));
     const hot = (id, label, kids) => h('g', { key: id, role: 'button', tabIndex: 0, 'aria-label': label, 'aria-pressed': sel === id,
-      onClick: () => this.setState({ skill: id }), onMouseEnter: () => this.setState({ skill: id }),
-      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState({ skill: id }); } } }, kids);
+      onClick: () => { this.holdTour(8000); this.setSkill(id); }, onMouseEnter: () => { this.holdTour(); this.setSkill(id); },
+      onFocus: () => { this.holdTour(); this.setSkill(id); },
+      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.holdTour(8000); this.setSkill(id); } } }, kids);
     const ringPath = `M ${SK.C - SK.RING} ${SK.C} a ${SK.RING} ${SK.RING} 0 1 1 ${SK.RING * 2} 0 a ${SK.RING} ${SK.RING} 0 1 1 ${-SK.RING * 2} 0`;
     const ringOn = sel === 'a11y';
     const kids = [
@@ -520,8 +636,8 @@ class Component extends DCLogic {
         return hot(r.id, `${r.l1} ${r.l2}`, [
           h('circle', { key: 'c', className: 'pt hit', cx, cy, r: SK.R, style: { fill: 'var(--pink-300)', fillOpacity: sel !== 'me' && lit ? 0.42 : 0.16 } }),
           h('text', { key: 't', textAnchor: 'middle', x: lx, y: ly - 7 }, [
-            h('tspan', { key: 1, className: 'rl', x: lx }, r.l1),
-            h('tspan', { key: 2, className: 'rl', x: lx, dy: sm ? 23 : 21 }, r.l2)
+            h('tspan', { key: 1, className: sel === r.id ? 'rl on' : 'rl', x: lx }, r.l1),
+            h('tspan', { key: 2, className: sel === r.id ? 'rl on' : 'rl', x: lx, dy: sm ? 23 : 21 }, r.l2)
           ])
         ]);
       }),
@@ -533,12 +649,12 @@ class Component extends DCLogic {
           h('text', { key: 't', className: cur ? 'ol on' : 'ol', x, y: y + fs * 0.36, textAnchor: 'middle', style: { fontSize: fs + 'px' } }, label)
         ]);
       }),
-      hot('me', 'You get all five roles together: end-to-end approach', [
+      hot('me', 'All you get: all five roles together, end-to-end', [
         h('circle', { key: 'c', className: 'hit', cx: SK.C, cy: SK.C, r: 44, style: { fill: 'transparent' } }),
-        h('text', { key: 't', className: 'me', x: SK.C, y: SK.C + 9, textAnchor: 'middle' }, 'you get')
+        h('text', { key: 't', className: 'me', x: SK.C, y: SK.C + 9, textAnchor: 'middle' }, 'All you get!')
       ])
     ];
-    return h('svg', { viewBox: '0 0 480 480', role: 'group', 'aria-label': 'Skills diagram: five overlapping roles' }, kids);
+    return h('svg', { viewBox: '0 0 480 480', role: 'group', 'aria-label': 'Skills diagram: five overlapping roles', onMouseLeave: () => this.holdTour(4000), onBlur: () => this.holdTour(4000) }, kids);
   }
   skill() {
     const id = this.state.skill || 'me';
@@ -548,6 +664,25 @@ class Component extends DCLogic {
     return id === 'a11y' ? SK_RING : SK_CENTER;
   }
   renderVals() {
+    if (!this.walkerEl) {
+      const img = (src, extra) => React.createElement('img', { src, className: extra && extra.animation.startsWith('alkaWalk ') ? 'am-walk-2' : 'am-walk-1', alt: extra && extra.animation.startsWith('alkaWalk ') ? '' : 'Illustrated Alka walking with a coffee', 'aria-hidden': extra && extra.animation.startsWith('alkaWalk ') ? 'true' : undefined, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', ...(extra || {}) } });
+      this.walkerEl = React.createElement(React.Fragment, null,
+        img('./assets/alka-walk-1.webp', { animation: 'alkaWalkA 1s steps(1,end) infinite' }),
+        img('./assets/alka-walk-2.webp', { animation: 'alkaWalk 1s steps(1,end) infinite' }));
+    }
+    if (!this.iconsEl) {
+      const SETS = [
+        [['milkis', 4, 10, 11, -9], ['figma', 74, 20, 22, 7], ['chatgpt', 6, 58, 12, -6], ['shopify', 78, 60, 16, 6], ['pill:5 years of\nexperience', -1, 36, 0, -3], ['pill:Led design\nteams', 101, 36, 0, 3]],
+        [['claude', 4, 14, 13, -8], ['twix', 70, 16, 26, 8], ['pigcasso', -6, 46, 28, -5], ['illustrator', 80, 60, 13, 6], ['pill:$1M+\nimpact', -1, 26, 0, -3], ['pill:15M+ users\nserved', 101, 36, 0, 3]],
+        [['photoshop', 4, 16, 14, -7], ['toast', 76, 14, 19, 6], ['accessibility', 6, 58, 12, -6], ['michigan', 64, 54, 42, 8], ['pill:4 GPA', -1, 38, 0, -3], ['pill:13+ companies\n& clients', 101, 30, 0, 3]]
+      ];
+      const HOLD = 3, DUR = SETS.length * HOLD;
+      this.iconsEl = React.createElement(React.Fragment, null, SETS.map((set, si) =>
+        React.createElement('div', { key: si, className: 'am-iconset', 'data-set': si, 'aria-hidden': 'true', style: { position: 'absolute', inset: 0, zIndex: 3, pointerEvents: 'none' } },
+          set.map(([n, x0, y, w0, r, ext], ii) => { if (n.startsWith('pill:')) return React.createElement('span', { key: n, style: x0 === -1 ? { position: 'absolute', right: '84%', top: y + '%', transform: 'rotate(' + r + 'deg)' } : x0 === 101 ? { position: 'absolute', left: '80%', top: y + '%', transform: 'rotate(' + r + 'deg)' } : x0 < 50 ? { position: 'absolute', left: (x0 + 5) + '%', top: y + '%', transform: 'rotate(' + r + 'deg)' } : { position: 'absolute', right: (100 - x0 - 12) + '%', top: y + '%', transform: 'rotate(' + r + 'deg)' } },
+            React.createElement('span', { style: { display: 'block', width: 'max-content', whiteSpace: 'pre-line', boxSizing: 'border-box', textAlign: 'center', padding: '5px 10px', borderRadius: 14, background: 'rgba(255,255,255,.62)', border: '1px solid rgba(59,29,42,.1)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', boxShadow: '0 4px 14px rgba(59,29,42,.08)', color: 'var(--ink-900)', font: '500 11px/1.2 var(--font-display)', opacity: 0, animation: 'iconSet ' + DUR + 's ease-out infinite', animationDelay: (si * HOLD) + 's' } }, n.slice(5))); const w = +(w0 * 0.7).toFixed(1), x = x0 < 50 ? x0 + 5 : x0 + 7; return React.createElement('span', { key: n, style: { position: 'absolute', left: x + '%', top: y + '%', width: w + '%', transform: 'rotate(' + r + 'deg)' } },
+            React.createElement('img', { src: './assets/icons/' + n + '.' + (ext || 'png'), alt: '', style: { display: 'block', width: '100%', height: 'auto', opacity: 0, filter: 'drop-shadow(0 6px 10px rgba(59,29,42,.18))', animation: 'iconSet ' + DUR + 's ease-out infinite', animationDelay: (si * HOLD) + 's' } })); }))));
+    }
     const s = this.state, mobile = s.vw < 768, side = s.vw >= 900;
     let j;
     return {
@@ -584,6 +719,9 @@ class Component extends DCLogic {
       },
       copyText: s.copied ? 'copied ✦' : 'copy', copyBg: s.copied ? 'var(--brand)' : 'var(--pink-100)', copyFg: s.copied ? 'var(--white)' : 'var(--pink-700)',
       heroJustify: 'flex-start', heroAlign: 'stretch', heroText: 'left',
+      // Countdown to the EAD end date (May 7, 2027), counted in whole days from today
+      countdownEl: this.cdEl || (this.cdEl = React.createElement(AmCountdown)),
+      walker: this.walkerEl, iconSets: this.iconsEl,
     };
   }
 }
