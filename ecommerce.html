@@ -103,9 +103,9 @@ body{margin:0}
 .hs-links b{display:inline-flex;align-items:center;height:26px;padding:0 13px;margin-left:10px;border-radius:999px;background:#FA4A7B;color:#fff;font:600 17px/1 "Fredoka",system-ui,sans-serif;box-sizing:border-box;border:2px solid #FA4A7B}
 .hs-burger{display:none;padding:10px;width:44px;height:44px;border-radius:999px;border:2px solid #FCC6D3;background:#fff;box-sizing:border-box}
 .hs-hero{position:relative;height:calc(100vh - 120px);min-height:560px;overflow:hidden}
-.hs-row{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31vw,430px);column-gap:clamp(32px,4vw,56px);align-items:start}
-.hs-pad{min-height:calc(100vh - 120px);display:flex;align-items:flex-start;padding:90px 0 48px;box-sizing:border-box}
-.hs-stack{padding-top:96px}
+.hs-row{position:relative;max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,680px) clamp(330px,min(34vw,50vh - 40px),490px);justify-content:center;column-gap:clamp(28px,3vw,44px);align-items:start}
+.hs-pad{min-height:calc(100vh - 120px);display:flex;align-items:center;padding:48px 0;box-sizing:border-box}
+.hs-stack{padding-top:var(--hero-top,96px)}
 .hs-card{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #FCC6D3}
 .hs-card i{display:block;flex:none;aspect-ratio:1/1;background:#FFE3EA}
 .hs-card b{display:block;height:14px;margin:22px 26px 0;border-radius:8px;background:#FFE3EA}
@@ -136,6 +136,9 @@ body{margin:0}
   // Hand over once React has rendered the real header + hero (and their images have loaded,
   // or had 3s to try). Until then the shell stays, so a slow network never shows a blank page.
   var shell = document.getElementById('hero-shell'), seen = 0;
+  // Start the first card level with the vertically centred headline (+6px: line box to cap height)
+  var pad = shell.querySelector('.hs-pad'), copy = shell.querySelector('.hs-copy');
+  document.documentElement.style.setProperty('--hero-top', Math.round(copy.getBoundingClientRect().top - pad.getBoundingClientRect().top + 6) + 'px');
   function swap() {
     var walk = document.querySelector('#dc-root .hx-card img'), nav = document.querySelector('#dc-root .sc-nav img');
     if (walk && nav && !seen) seen = Date.now();
@@ -168,9 +171,9 @@ a{color:var(--pink-700)}
 .hx-scr{font-size:.9em;color:var(--brand);margin-top:4px}.hx-scr>span{font:inherit !important}
 @media (min-width:768px){.hx-scr{font-size:.82em}}
 @media (min-width:768px) and (max-width:1023px){#top{--hx-pad:clamp(32px,5vw,48px)}.hx-copy{padding-top:64px}#hero-h{font-size:clamp(30px,4.2vw,40px) !important}}
-.hx-row{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31vw,430px);column-gap:clamp(32px,4vw,56px);align-items:start}
-.hx-copy{position:sticky;top:120px;min-height:calc(100vh - 120px);display:flex;align-items:flex-start;padding:90px 0 48px;box-sizing:border-box}
-.hx-stack{padding:96px 0 64px}
+.hx-row{position:relative;max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,680px) clamp(330px,min(34vw,50vh - 40px),490px);justify-content:center;column-gap:clamp(28px,3vw,44px);align-items:start}
+.hx-copy{position:sticky;top:120px;min-height:calc(100vh - 120px);display:flex;align-items:center;padding:48px 0;box-sizing:border-box}
+.hx-stack{padding:var(--hero-top,96px) 0 64px}
 .hx-item{margin-bottom:32px}
 .hx-item:last-child{margin-bottom:0}
 .hx-card{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;color:var(--ink-900);text-decoration:none;background:var(--white);box-shadow:0 0 0 2px var(--pink-200),0 24px 48px -28px rgba(59,29,42,.3);transition:box-shadow var(--dur-base)}
@@ -184,7 +187,7 @@ a{color:var(--pink-700)}
 .hx-body{flex:none;display:flex;flex-direction:column;gap:10px;padding:22px 26px 24px}
 .hx-meta{display:flex;justify-content:space-between;gap:20px;font:500 12px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-700)}
 .hx-meta span:first-child{min-width:0}.hx-meta span:last-child{flex:none}
-.hx-title{font:600 clamp(21px,1.8vw,25px)/1.2 var(--font-display);text-wrap:balance}
+.hx-title{font:600 clamp(21px,1.6vw,23px)/1.2 var(--font-display);text-wrap:wrap}
 .hx-desc{font-size:15px;line-height:1.5;color:var(--ink-700)}
 /* Scroll indicator: one dot per project beside the cards (desktop) or under the swipe row (phones/tablets); the current one stretches */
 .hx-copy{grid-column:1;grid-row:1}.hx-stack{grid-column:2;grid-row:1}
@@ -584,14 +587,14 @@ const PROJECTS = {
 const RESEARCH = [
   { org: 'UX research · Interaction design', year: '2025', href: '/frontier', badge: 'Travel · Airline', photo: __res('./assets/covers/frontier-cover.webp'), logo: './assets/frontier-logo.png', coverAlt: 'Laptop showing a redesigned Frontier fare picker comparing Basic, Economy and Business bundles', title: 'Making airline booking honest for travellers without losing upsell revenue', desc: 'As UX researcher and designer, I tested with 6 users and rebuilt the flow without hidden fees or pre-checked add-ons. Reported trust rose 65%.' },
   // Live site, not a case study: opens in a new tab and is hidden on mobile (the site is desktop-only)
-  { desktopOnly: true, external: true, org: 'Visual design · Micro-interactions · AI prototyping', orgOneLine: true, year: '2026', href: '/cafe-n', badge: 'New · Café · Live site ↗', photo: __res('./assets/covers/cafe-n-cover.jpg'), coverAlt: 'Laptop on a sunlit desk showing the Café N homepage with a teal chai cup and the headline A corner of South Asia, a home in Bradford', title: 'Bringing a brick-and-mortar café online in less than 24 hours', desc: 'As web designer, I turned the café’s existing brand into a live website with Claude, designing the layout, ordering flows and micro-animations.' }
+  { desktopOnly: true, external: true, org: 'Visual design · Micro-interactions · AI prototyping', orgOneLine: true, year: '2026', href: '/cafe-n', badge: 'New · Café · Live site ↗', photo: __res('./assets/covers/cafe-n-cover.jpg'), coverAlt: 'Laptop on a sunlit desk showing the Café N homepage with a teal chai cup and the headline A corner of South Asia, a home in Bradford', title: 'Bringing a brick-and-mortar café online in under 24 hours', desc: 'As web designer, I turned the café’s existing brand into a live website with Claude, designing the layout, ordering flows and micro-animations.' }
 ];
 const WORK = [
   // TODO: test figures in desc are placeholders until the prototype test is run
-  { first: true, org: 'Product strategy · Roadmap · UX research & design', orgOneLine: true, year: '2026', href: '/intech', badge: 'B2B · Industrial manufacturing', badgeMobile: 'B2B · Industrial', photo: __res('./assets/covers/intech-cover.jpg'), coverAlt: 'Engineer in a machining workshop at a laptop showing the redesigned InTech tooling store with filters, compatibility checks and a talk-to-a-specialist panel', title: 'Fixing industrial B2B buying today, with a roadmap to AI copilots', desc: 'As UX designer and product owner, I turned 21 interviews into a three-phase roadmap toward AI-assisted buying. In testing, 5 of 6 buyers found the right part without help, about 40% faster.' },
-  { first: true, org: 'CRO strategy · CX/UX & visual design · Team lead', orgOneLine: true, year: '2022–24', href: '/ayurveda', badge: 'E-commerce · Beauty & Wellness', badgeMobile: 'E-commerce', url: 'theayurvedaexperience.com', photo: __res('./assets/covers/tae-cover.webp'), logo: './assets/tae-logo.png', coverAlt: 'Hand holding a phone showing a Citrenis skin-buffing gelly launch email from The Ayurveda Experience', title: 'Helping shoppers buy with confidence to grow e-commerce conversion', desc: 'As UX designer, then UX manager of 5 designers, I redesigned landing pages, checkout and the app. Conversion rose 10.6% and WCAG compliance 35%.' },
+  { first: true, org: 'Product strategy · Roadmap · UX research & design', orgOneLine: true, year: '2026', href: '/intech', badge: 'B2B · Industrial manufacturing', badgeMobile: 'B2B · Industrial', photo: __res('./assets/covers/intech-cover.jpg'), coverAlt: 'Engineer in a machining workshop at a laptop showing the redesigned InTech tooling store with filters, compatibility checks and a talk-to-a-specialist panel', title: 'Fixing industrial B2B buying, with a roadmap to AI copilots', desc: 'As UX designer and product owner, I turned 21 interviews into a three-phase roadmap toward AI-assisted buying. In testing, 5 of 6 buyers found the right part without help, about 40% faster.' },
+  { first: true, org: 'CRO strategy · CX/UX & visual design · Team lead', orgOneLine: true, year: '2022–24', href: '/ayurveda', badge: 'E-commerce · Beauty & Wellness', badgeMobile: 'E-commerce', url: 'theayurvedaexperience.com', photo: __res('./assets/covers/tae-cover.webp'), logo: './assets/tae-logo.png', coverAlt: 'Hand holding a phone showing a Citrenis skin-buffing gelly launch email from The Ayurveda Experience', title: 'Helping shoppers buy with confidence to grow conversion', desc: 'As UX designer, then UX manager of 5 designers, I redesigned landing pages, checkout and the app. Conversion rose 10.6% and WCAG compliance 35%.' },
   { first: true, org: 'Mixed-method UX research', year: '2025', href: '/poe', badge: 'AI · Consumer tech', photo: __res('./assets/covers/poe-cover.webp'), logo: './assets/poe-logo.png', coverAlt: 'Person at a sunlit desk holding a phone showing the Poe app home screen, with lavender in a purple vase behind', title: 'Helping first-time users find their way in an AI app to reduce early drop-off', desc: 'As UX researcher, I ran heuristic and usability testing and led synthesis. Issues turned up in 60% of tasks and became prioritized fixes for onboarding and discovery.' },
-  { org: 'Website redesign · IA · Visual design', year: '3 months', href: '/ncci', badge: 'Nonprofit · Conservation', badgeMobile: 'Conservation', url: 'conservingcentralindia.org', photo: __res('./assets/covers/ncci-cover.webp'), coverAlt: 'Desktop monitor showing the redesigned NCCI homepage with a sunset over a central Indian lake and a Latest Updates section', title: 'Making conservation research easy to find and easy to publish', desc: 'As end-to-end designer, I rebuilt the navigation, visual system and page templates. Accessibility went from 42 to 94 and mobile speed from 31 to 86 on Lighthouse.' },
+  { org: 'Website redesign · IA · Visual design', year: '2022', href: '/ncci', badge: 'Nonprofit · Conservation', badgeMobile: 'Conservation', url: 'conservingcentralindia.org', photo: __res('./assets/covers/ncci-cover.webp'), coverAlt: 'Desktop monitor showing the redesigned NCCI homepage with a sunset over a central Indian lake and a Latest Updates section', title: 'Making conservation research easy to find and easy to publish', desc: 'As end-to-end designer, I rebuilt the navigation, visual system and page templates. Accessibility went from 42 to 94 and mobile speed from 31 to 86 on Lighthouse.' },
 ];
 const VISUAL_WORK = [
   { org: 'Visual design · Graphic design · Merchandise', year: '2022', href: 'https://canva.link/86hqehcb306thvz', badge: 'Fashion · Streetwear', cover: __res('./assets/covers/trendgully-cover.webp'), coverPos: 'center 70%', coverAlt: 'Black sweatshirt with a FREEDOM streetwear graphic of a winged statue', title: 'Turning streetwear trends into graphics people want to wear', desc: 'As associate graphic designer, I turned fashion forecasts and client briefs into apparel graphics that sell.' },
@@ -648,6 +651,12 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onProg);
     const st = this.stackRef.current; if (st) st.addEventListener('scroll', this.onProg, { passive: true });
     this.updateProg(); this.timers.prog = setTimeout(this.onProg, 800);
+    // Keep the first card level with the vertically centred headline (+6px: line box to cap height)
+    const copy = st && st.parentElement.querySelector('.hx-copy'), copyIn = copy && copy.querySelector('.hx-copyin');
+    if (copyIn) {
+      this.heroRo = new ResizeObserver(() => document.documentElement.style.setProperty('--hero-top', Math.round(copyIn.getBoundingClientRect().top - copy.getBoundingClientRect().top + 6) + 'px'));
+      this.heroRo.observe(copy); this.heroRo.observe(copyIn);
+    }
     if (location.hash === '#projects' || location.hash === '#work') this.landOnWork();
     else if (location.hash === '#testimonials') this.landOnWork('testimonials');
   }
@@ -693,7 +702,7 @@ class Component extends DCLogic {
     Object.values(this.timers).forEach(t => { clearInterval(t); clearTimeout(t); });
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener('scroll', this.onProg); window.removeEventListener('resize', this.onProg);
-    this.io && this.io.disconnect();
+    this.io && this.io.disconnect(); this.heroRo && this.heroRo.disconnect();
   }
   goStory(i) {
     return this.setState({ story: i });
@@ -758,7 +767,7 @@ class Component extends DCLogic {
       },
       copyText: this.state.copied ? 'copied ✦' : 'copy', copyBg: this.state.copied ? 'var(--brand)' : 'var(--pink-100)', copyFg: this.state.copied ? 'var(--white)' : 'var(--pink-700)',
       fullW: { width: '100%' }, rootRef: this.rootRef, heroRef: this.heroRef, stackRef: this.stackRef,
-      heroCards: HERO_LIST.map(h => [...WORK, ...RESEARCH, ...VISUAL_WORK].find(p => p.href === h)).filter(p => p && !(mobile && p.desktopOnly)).map((p, i) => ({ href: p.href, target: (p.external || /^https?:/.test(p.href)) ? '_blank' : '_self', photo: p.photo || p.cover, coverPos: p.coverPos || 'center', coverAlt: p.coverAlt, badge: (mobile && p.badgeMobile) || p.badge, org: p.org, year: p.year, title: p.title, desc: p.desc, tone: HERO_TONES[p.href] || 'var(--pink-100)', loading: i ? 'lazy' : 'eager', cta: p.external ? 'Visit live site' : 'Read case study' })),
+      heroCards: HERO_LIST.map(h => [...WORK, ...RESEARCH, ...VISUAL_WORK].find(p => p.href === h)).filter(p => p && !(mobile && p.desktopOnly)).map((p, i) => ({ href: p.href, target: (p.external || /^https?:/.test(p.href)) ? '_blank' : '_self', photo: p.photo || p.cover, coverPos: p.coverPos || 'center', coverAlt: p.coverAlt, badge: (mobile && p.badgeMobile) || p.badge, org: p.org, year: p.year, title: p.title.replace(/-/g, '-\u2060').replace(/ (\S+)$/, '\u00a0$1') /* no breaks at hyphens, no single word on the last line */, desc: p.desc, tone: HERO_TONES[p.href] || 'var(--pink-100)', loading: i ? 'lazy' : 'eager', cta: p.external ? 'Visit live site' : 'Read case study' })),
       navLinks: mobile ? [{ key: 'work', label: 'work' }, { key: 'resume', label: 'about me' }]
         : [{ key: 'work', label: 'work' }, { key: 'resume', label: 'about me' }, { key: 'playground', label: 'playground' }],
       navActive: s.section === 'work' ? 'work' : null,

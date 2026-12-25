@@ -15,9 +15,7 @@ process.chdir(dirname(fileURLToPath(import.meta.url)));
 
 // ---------- Source strings shared by every role (must match index.html / about.html) ----------
 const HOME_H1_LINE1 = 'UX Strategist &amp; Visual Storyteller.';
-const HOME_H1_LINE2A = 'Thoughtful by research. ';
-const HOME_H1_LINE2B = 'Intentional by design.';
-const HOME_POINTS = '<li><strong>5 years</strong> designing websites, apps and B2B products for clients, start-ups and in-house teams</li><li><strong>Discovery to launch:</strong> interviews, content audits, site maps and wireframes, then polished responsive UI</li><li><strong>Figma design systems</strong> and reusable CMS components (Storyblok, Shopify) that teams keep using</li><li><strong>Presenting the why</strong> behind a design to clients, then UX QA so what launches matches what we designed</li><li><strong>$1M+</strong> in business impact, from lifting conversion to cutting costs</li>';
+const HOME_POINTS = '<li><strong>5 years</strong> designing websites, apps and B2B products for clients and in-house teams, with <strong>$1M+</strong> in business impact</li><li><strong>UX strategy:</strong> interviews, site maps, wireframes and testing that give every design decision a clear why</li><li><strong>Visual design:</strong> typography, brand identity, polished UI and design systems, crafted in Figma and Adobe Creative Suite</li>';
 const HOME_LISTS = "leadProjects: this.mapWork(WORK.filter(p => p.lead), mobile), firstProjects: this.mapWork(WORK.filter(p => p.first && !p.lead), mobile), projects: this.mapWork(WORK.filter(p => !p.lead && !p.first), mobile), visualWork: VISUAL_WORK.map(v => ({ ...v, coverPos: v.coverPos || 'center' })),";
 const ABOUT_H1 = '>UX/UI Designer</span></h1>';
 const ABOUT_BIO = /<div class="am-now-row am-intro">[\s\S]*?<section class="am-now"[\s\S]*?<\/section>/g;
@@ -154,9 +152,11 @@ for (const r of ROLES) {
   const s = (from, to, n) => { h = swap(h, from, to, n, `${r.slug}.html`); };
   s('<title>Alka Mahapatra</title>', headTags(r, 'Alka Mahapatra'), 1);
   // Hero: the static first-paint shell and the live React hero both carry the copy
-  s(HOME_H1_LINE1, r.h1[0], 2);
-  s(HOME_H1_LINE2A, r.h1[1], 2);
-  s(HOME_H1_LINE2B, r.h1[2], 2);
+  // Role headlines are longer than the main one, so they need a wider text column to clear the cards
+  s('grid-template-columns:minmax(0,580px)', 'grid-template-columns:minmax(0,680px)', 2);
+  // The main home page has a one-line headline; role pages add a second line (static shell, then real hero)
+  s(`<h1><span>${HOME_H1_LINE1}</span></h1>`, `<h1><span>${r.h1[0]}</span><span class="hx-scr">${r.h1[1]}<em>${r.h1[2]}</em></span></h1>`, 1);
+  s(`<span style="display:block">${HOME_H1_LINE1}</span></h1>`, `<span style="display:block">${r.h1[0]}</span><span class="hx-scr" style="display:block">${r.h1[1]}<span style="font:400 1.1em/1 var(--font-script);color:var(--brand)">${r.h1[2]}</span></span></h1>`, 1);
   // Role pages keep the plain second line with only the end in script
   s('<span class="hx-scr"', '<span', 2);
   if (r.points) s(HOME_POINTS, r.points.map(p => `<li>${p}</li>`).join(''), 2);
