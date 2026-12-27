@@ -158,7 +158,7 @@ fi
 echo "done: pages renamed and links updated"
 
 # Version the shared nav script so browsers fetch nav changes instead of a cached copy (bump when site-chrome.js changes).
-CHROME_V=2026-12-18
+CHROME_V=2026-12-27
 sed -i '' -E "s#site-chrome\.js(\?v=[0-9-]+)?\"#site-chrome.js?v=$CHROME_V\"#g" *.html
 
 # Rebuild role-specific home/about pages (/ecommerce etc.) from the fresh index.html and about.html.
