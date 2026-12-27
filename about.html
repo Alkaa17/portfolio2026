@@ -79,8 +79,8 @@ h1,h2,h3,h4{text-wrap-style:balance}
 .am-now{display:flex;flex-direction:column;gap:16px}
 .am-now-row{display:flex;align-items:center;gap:28px}
 .am-now-row .am-bio{flex:1 1 0;min-width:0}
-.am-climax{clear:both;display:flex;flex-direction:column;margin-top:12px;padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px);border-radius:28px;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200)}
-@media (min-width:761px){.am-storycol .am-climax{margin-top:24px}}
+.am-climax{clear:both;display:flex;flex-direction:column;margin-top:28px;padding:clamp(18px,2.2vw,28px) clamp(20px,3.4vw,44px);border-radius:28px;background:var(--pink-50);box-shadow:0 0 0 2px var(--pink-200)}
+@media (min-width:761px){.am-storycol .am-climax{margin-top:44px}}
 .am-climax-top{display:flex;flex-direction:column;align-items:center;text-align:center}
 .am-climax-h{margin:0 0 24px;font:600 clamp(24px,2.6vw,32px)/1.2 var(--font-display);color:var(--ink-900);text-wrap:balance}
 .am-climax-h span{font:400 1.1em/1 var(--font-script);color:var(--brand)}
@@ -119,7 +119,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
 .am-storycol .am-now{grid-column:1 / -1;grid-row:3;margin-top:-4px}
 .am-storycol .am-introtext>:first-child{grid-column:1;grid-row:2}
 .am-walker{grid-column:2;grid-row:1 / span 2;align-self:start;padding:0 32px 0 48px}
-.am-walker-fig{position:relative;width:clamp(198px,23.76vw,356px);aspect-ratio:1080/1350}
+.am-walker-fig{position:relative;width:clamp(218px,26.14vw,392px);aspect-ratio:1080/1350}
 @media (min-width:761px){
 .am-storycol{display:flow-root !important}
 .am-walker{float:right;margin:0 0 12px clamp(24px,4vw,48px);padding:0 32px 0 24px}
@@ -127,7 +127,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
 .am-introgrid{margin-top:20px}
 .am-intro .am-bio+.am-bio,.am-storycol .am-now,.am-storycol .am-now-row+.am-now-row{margin-top:16px}
 }
-@media (max-width:760px){.am-storycol{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.am-storycol h1>span{white-space:nowrap !important}.am-walker{grid-column:1;grid-row:3;justify-self:center;padding:8px 48px}.am-walker-fig{width:min(73.3vw,297px)}.am-storycol .am-now{grid-row:4;margin-top:0}}
+@media (max-width:760px){.am-storycol{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.am-storycol h1>span{white-space:nowrap !important}.am-walker{grid-column:1;grid-row:3;justify-self:center;padding:8px 48px}.am-walker-fig{width:min(80.6vw,327px)}.am-storycol .am-now{grid-row:4;margin-top:0}}
 @keyframes alkaWalk{0%{opacity:0}50%{opacity:1}}
 @keyframes alkaWalkA{0%{opacity:1}50%{opacity:0}}
 @keyframes iconSet{0%{opacity:0;transform:scale(.3)}8%{opacity:1;transform:scale(.9)}26%{opacity:1;transform:scale(1.08)}33.33%,100%{opacity:0;transform:scale(1.14)}}
@@ -263,7 +263,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
       <div style="display:flex;align-items:center;justify-content:{{ heroJustify }};gap:14px;width:100%">
         <h1 style="margin:0;font:600 min(clamp(32px,3.8vw,40px),calc((100vw - 102px) / 13.8))/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink-900);min-width:0">I am a <span style="font:400 1.05em/1 var(--font-script);color:var(--brand);white-space:nowrap">UX/UI Designer</span></h1>
       </div>
-      <p class="am-facts" style="margin:0;display:flex;flex-wrap:wrap;justify-content:{{ heroJustify }};gap:6px 10px;font:500 13px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)"><span>Jersey City, NJ</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Available immediately</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Open to relocation</span><span class="am-br" aria-hidden="true"></span><span>EAD valid through May 7, 2027</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span class="am-tip" tabindex="0" aria-describedby="am-tip-opt">STEM OPT eligible<span class="am-tip-box" id="am-tip-opt" role="tooltip">2 more years of work authorization with an E-Verify employer</span></span></p>
+      <p class="am-facts" style="margin:0;display:flex;flex-wrap:wrap;justify-content:{{ heroJustify }};gap:1px 10px;font:500 13px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)"><span>Jersey City, NJ</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Available immediately</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span>Open to relocation</span><span class="am-br" aria-hidden="true"></span><span>EAD valid through May 7, 2027</span><span aria-hidden="true" style="color:var(--pink-400)">✦</span><span class="am-tip" tabindex="0" aria-describedby="am-tip-opt">STEM OPT eligible<span class="am-tip-box" id="am-tip-opt" role="tooltip">2 more years of work authorization with an E-Verify employer</span></span></p>
     </div>
     <div class="am-introgrid">
     <div class="am-introtext">
@@ -685,7 +685,7 @@ class Component extends DCLogic {
         isStory: x.id === 'story', isHow: x.id === 'how', isJourney: x.id === 'journey',
         go: (e) => { e.preventDefault(); const el = document.getElementById(x.id); if (el) window.scrollTo({ top: x.id === SECTIONS[0].id ? 0 : el.getBoundingClientRect().top + window.scrollY - (side ? 150 : 236), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }; }),
       navFlex: side ? '0 0 96px' : '1 1 100%', navTop: side ? '150px' : '112px', navDir: side ? 'column' : 'row',
-      colBasis: side ? '0px' : '100%', mainPadT: side ? 'clamp(56px,7vw,96px)' : '32px',
+      colBasis: side ? '0px' : '100%', mainPadT: side ? '56px' : '32px',
       journey: (j = this.journey()), axisY: this.axisY(j.length) + 'px', cur: j.find(x => x.on) || j[j.length - 1], journeyV: this.journeyV(j),
       years: Array.from({ length: T1 - T0 }, (_, i) => ({ label: String(T0 + i), left: (i * 100 / (T1 - T0)) + '%' })), nowLeft: ((pos(NOW) - T0) / (T1 - T0) * 100) + '%',
       kinds: Object.values(KINDS),
