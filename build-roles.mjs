@@ -157,6 +157,8 @@ for (const r of ROLES) {
   // The main home page has a one-line headline; role pages add a second line (static shell, then real hero)
   s(`<h1><span>${HOME_H1_LINE1}</span></h1>`, `<h1><span>${r.h1[0]}</span><span class="hx-scr">${r.h1[1]}<em>${r.h1[2]}</em></span></h1>`, 1);
   s(`<span style="display:block">${HOME_H1_LINE1}</span></h1>`, `<span style="display:block">${r.h1[0]}</span><span class="hx-scr" style="display:block">${r.h1[1]}<span style="font:400 1.1em/1 var(--font-script);color:var(--brand)">${r.h1[2]}</span></span></h1>`, 1);
+  // ...which leaves little room for the "limited edition!" jet, so that stays on the main home page only
+  s(/<!-- le-jet: [\s\S]*?<!-- \/le-jet -->\n/g, '', 1);
   // Role pages keep the plain second line with only the end in script
   s('<span class="hx-scr"', '<span', 2);
   if (r.points) s(HOME_POINTS, r.points.map(p => `<li>${p}</li>`).join(''), 2);

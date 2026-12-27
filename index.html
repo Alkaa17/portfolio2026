@@ -146,6 +146,96 @@ body{margin:0}
   requestAnimationFrame(swap);
 })();
 </script>
+<!-- le-jet: desktop-only small propeller plane that glides in from the left under the university badges, towing a white "Limited Edition: Hire before someone else does!" banner, slowing so the banner can be read, then leaves quickly behind the project cards and off the right edge. Takes off once the real hero has replaced #hero-shell. -->
+<style>
+#le-jet{display:none}
+@media (min-width:1280px) and (min-height:620px){#le-jet{display:block}}
+@media print{#le-jet{display:none}}
+/* Cards sit above the jet (45) and below the nav (50), so it passes behind them */
+@media (min-width:1280px){.hx-stack{position:relative;z-index:46}}
+/* Same sticky behaviour as .hx-copy, so the jet stays with the pinned copy while the cards scroll (the script matches the height to the hero) */
+#le-jet{position:absolute;top:120px;left:0;right:0;height:calc(100vh - 120px);z-index:45;pointer-events:none}
+/* --band: space under the badges. --u: 1/56 of the banner height. --card/--gap: copies of the .hx-row columns, to stop short of the cards */
+.lj-sky{--band:calc(50vh - 260px);--u:calc(clamp(30px,var(--band)*.5,38px)/56);--card:clamp(330px,min(34vw,50vh - 40px),490px);--gap:clamp(28px,3vw,44px);position:sticky;top:120px;height:calc(100vh - 120px);overflow:hidden}
+.lj-fly{position:absolute;right:calc(50% - 250px + var(--gap)/2 + var(--card)/2);top:calc(50% + 200px + clamp(6px,var(--band)*.22,40px));visibility:hidden}
+/* One 10s flight: 5.5s in, 4.5s out. The two curves in ljFly meet at the same speed, so it eases through the middle without stopping */
+.lj-go .lj-fly{visibility:visible;animation:ljFly 10s linear 1 both}
+.lj-bob{display:flex;align-items:center;transform-origin:80% 50%}
+.lj-go .lj-bob{animation:ljBob 10s ease-in-out 1}
+.lj-bob svg{display:block;flex:none;height:calc(var(--u)*72);width:calc(var(--u)*136.8);overflow:visible;transform:scaleX(-1)}
+.lj-flag{position:relative;flex:none;width:calc(var(--u)*660);height:calc(var(--u)*56)}
+.lj-flag>i{position:absolute;top:0;height:100%;overflow:hidden}
+.lj-flag u,.lj-flag b{position:absolute;top:0;height:100%;width:calc(var(--u)*660);text-decoration:none}
+/* u is the pink outline, b the white cloth set 2px inside it */
+.lj-flag u{background:#FA4A7B;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,calc(var(--u)*20) 50%)}
+.lj-flag b{left:0;box-sizing:border-box;padding-left:calc(var(--u)*16);display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#D6085D;font:600 calc(var(--u)*27.5)/1 "Fredoka",system-ui,sans-serif;background:linear-gradient(90deg,#FFE3EA,#fff 16%,#fff 32%,#FFEDF2 46%,#fff 60%,#fff 80%,#FFE3EA) #fff;clip-path:polygon(3.5px 2px,calc(100% - 2px) 2px,calc(100% - 2px) calc(100% - 2px),3.5px calc(100% - 2px),calc(var(--u)*20 + 2.5px) 50%)}
+.lj-flag b::after{content:"";position:absolute;left:0;right:0;top:5px;bottom:5px;border:dashed #FCA5B5;border-width:1px 0}
+.lj-prop{transform-origin:13px 51px}
+.lj-disc{opacity:0}
+.lj-go .lj-disc{opacity:.16}
+@keyframes ljFly{0%{transform:translateX(-58vw);animation-timing-function:cubic-bezier(.3,.45,.6,.8)}55%{transform:none;animation-timing-function:cubic-bezier(.4,.095,.75,.55)}100%{transform:translateX(100vw)}}
+@keyframes ljBob{0%,33.4%,66.7%,100%{transform:translateY(6%) rotate(-.7deg)}16.7%,50%,83.4%{transform:translateY(-6%) rotate(.7deg)}}
+@media (prefers-reduced-motion:reduce){.lj-go .lj-fly,.lj-go .lj-bob{animation:none!important}.lj-go .lj-disc{opacity:0}}
+</style>
+<div id="le-jet" aria-hidden="true"><div class="lj-sky"><div class="lj-fly"><div class="lj-bob"><div class="lj-flag"></div><svg viewBox="0 0 190 100" fill="none" stroke="#3B1D2A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M164 48L190 10M164 52L190 90" stroke-width="2"/>
+<path d="M128 44L146 14Q148 10 153 10H160Q164 10 163 15L158 46Z" fill="#FA4A7B"/>
+<path d="M54 68L48 84"/><circle cx="47" cy="87" r="6.500" fill="#3B1D2A"/><circle cx="47" cy="87" r="1.500" fill="#fff" stroke="none"/>
+<path d="M60 35L70 20Q72 17 77 17H92Q97 17 100 21L110 36Z" fill="#72C1E2"/><path d="M84 17V34"/>
+<path d="M22 44Q22 36 32 35L62 33H104L158 43Q164 45 162 50Q160 54 152 56L104 68Q90 71 60 70L34 68Q22 67 22 58Z" fill="#fff"/>
+<path d="M44 48H156" stroke="#FA4A7B" stroke-width="4" stroke-linecap="butt"/>
+<path d="M22 44Q22 36 32 35L43 34.200V68.800L34 68Q22 67 22 58Z" fill="#FA4A7B"/>
+<path d="M138 46H160L168 55Q169 58 165 58H152Z" fill="#fff"/>
+<path d="M56 56H98L116 77Q119 82 113 82H100Q95 82 92 79Z" fill="#fff"/>
+<ellipse class="lj-disc" cx="13" cy="51" rx="8" ry="30" fill="#3B1D2A" stroke="none"/>
+<ellipse class="lj-prop" cx="13" cy="51" rx="3.600" ry="29" fill="#3B1D2A" stroke="none"/>
+<path d="M22 44Q10 45 8 51Q10 57 22 58Z" fill="#FA4A7B"/>
+</svg></div></div></div></div>
+<script>
+(function () {
+  // The banner is cut into thin upright strips; each rides the same wave a little later than its neighbour, so it ripples like cloth.
+  var flag = document.querySelector('.lj-flag'), N = 66, W = 660, H = 56, w = W / N, FRAMES = 24;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, moves = [];
+  function pose(x, t) {
+    var k = 2 * Math.PI / 210, a = k * (W - x) - 2 * Math.PI * t, amp = 1 + 5 * (W - x) / W; // grows away from the jet
+    return 'translateY(' + (amp * Math.sin(a) / H * 100).toFixed(2) + '%) skewY(' + (-Math.atan(amp * k * Math.cos(a)) * 180 / Math.PI).toFixed(2) + 'deg)';
+  }
+  for (var i = 0; i < N; i++) {
+    var x = i * w, s = document.createElement('i'), u = document.createElement('u'), b = document.createElement('b');
+    s.style.left = 'calc(var(--u)*' + x + ')';
+    s.style.width = 'calc(var(--u)*' + w + ' + ' + (i < N - 1 ? 2 : 0) + 'px)';
+    u.style.left = 'calc(var(--u)*' + -x + ')';
+    b.innerHTML = '<span>Limited Edition: Hire before someone else does!</span>';
+    s.style.transform = pose(x + w / 2, 0);
+    u.appendChild(b); s.appendChild(u); flag.appendChild(s);
+    if (!still && s.animate) {
+      var f = [];
+      for (var j = 0; j <= FRAMES; j++) f.push({ transform: pose(x + w / 2, j / FRAMES) });
+      moves.push([s, f, 950]);
+    }
+  }
+  // Propeller seen from the side: a blade turning about the nose looks like it shrinks and flips
+  var prop = document.querySelector('.lj-prop');
+  if (!still && prop.animate) {
+    var spin = [];
+    for (var q = 0; q <= 16; q++) spin.push({ transform: 'scaleY(' + Math.cos(q * Math.PI / 8).toFixed(3) + ')' });
+    moves.push([prop, spin, 380]);
+  }
+  // Once the real hero is in (and the shell gone), match the jet's track to the hero's height so both unpin together, then take off
+  var jet = document.getElementById('le-jet');
+  (function track() {
+    var hero = document.querySelector('#dc-root #top');
+    if (!hero || document.getElementById('hero-shell')) return requestAnimationFrame(track);
+    var ro = new ResizeObserver(function () { jet.style.height = hero.offsetHeight + 'px'; });
+    ro.observe(hero);
+    jet.classList.add('lj-go');
+    // Ripple and propeller keep a steady beat for the whole flight
+    moves.forEach(function (m) { m[0].animate(m[1], { duration: m[2], iterations: 10000 / m[2] }); });
+    jet.addEventListener('animationend', function (e) { if (e.animationName === 'ljFly') { ro.disconnect(); jet.remove(); } });
+  })();
+})();
+</script>
+<!-- /le-jet -->
 <!-- /hero-shell -->
 <x-dc>
 <helmet>
