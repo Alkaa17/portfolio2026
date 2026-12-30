@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 process.chdir(dirname(fileURLToPath(import.meta.url)));
 
 // ---------- Source strings shared by every role (must match index.html / about.html) ----------
-const HOME_H1_LINE1 = 'UX Strategist &amp; Visual Storyteller.';
+const HOME_H1_LINE1 = 'UX Strategist &amp; Visual Storyteller';
 const HOME_POINTS = '<li><strong>5 years</strong> designing websites, apps and B2B products for clients and in-house teams, with <strong>$1M+</strong> in business impact</li><li><strong>UX strategy:</strong> interviews, site maps, wireframes and testing that give every design decision a clear why</li><li><strong>Visual design:</strong> typography, brand identity, polished UI and design systems, crafted in Figma and Adobe Creative Suite</li>';
 const HOME_LISTS = "leadProjects: this.mapWork(WORK.filter(p => p.lead), mobile), firstProjects: this.mapWork(WORK.filter(p => p.first && !p.lead), mobile), projects: this.mapWork(WORK.filter(p => !p.lead && !p.first), mobile), visualWork: VISUAL_WORK.map(v => ({ ...v, coverPos: v.coverPos || 'center' })),";
 const ABOUT_H1 = '>UX/UI Designer</span></h1>';
