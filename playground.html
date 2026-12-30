@@ -101,13 +101,13 @@ h1,h2,h3,h4{text-wrap-style:balance}
   <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:112px">
     <section id="books" aria-labelledby="shelf-h" style="display:flex;flex-direction:column;gap:32px;scroll-margin-top:150px">
       <div id="shelf-h">
-        <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Books" title="books that" script="shaped me" align="center" hint-size="100%,80px"></x-import>
+        <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" title="books that" script="shaped me" align="center" hint-size="100%,80px"></x-import>
       </div>
       <x-import component-from-global-scope="am-bookshelf" from="./bookshelf.js" hint-size="100%,300px"></x-import>
     </section>
     <section id="photos" aria-labelledby="photo-h" style="display:flex;flex-direction:column;gap:40px;scroll-margin-top:150px">
       <div id="photo-h">
-        <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Photography" title="through my" script="lens" align="center" hint-size="100%,80px"></x-import>
+        <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" title="through my" script="lens" align="center" hint-size="100%,80px"></x-import>
       </div>
       <div style="display:grid;grid-template-columns:repeat({{ photoCols }},minmax(0,1fr));gap:36px 28px">
         <sc-for list="{{ photos }}" as="p" hint-placeholder-count="6">
@@ -120,7 +120,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
     </section>
     <section id="paintings" aria-labelledby="paint-h" style="display:flex;flex-direction:column;gap:40px;scroll-margin-top:150px">
       <div id="paint-h">
-        <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Art and Craft" title="things I have" script="made" align="center" hint-size="100%,80px"></x-import>
+        <x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" title="things I have" script="made" align="center" hint-size="100%,80px"></x-import>
       </div>
       <div style="display:grid;grid-template-columns:repeat({{ artCols }},minmax(0,1fr));grid-auto-flow:dense;gap:32px;align-items:start">
         <sc-for list="{{ paintings }}" as="p" hint-placeholder-count="10">
