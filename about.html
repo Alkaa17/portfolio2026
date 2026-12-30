@@ -192,7 +192,6 @@ h1,h2,h3,h4{text-wrap-style:balance}
 .sk-plot .me{font:400 30px/1 var(--font-script);fill:var(--brand-deep)}
 .sk-plot .ring{font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;fill:var(--ink-500)}
 .sk-detail{display:flex;flex-direction:column;gap:14px;min-width:0}
-.sk-kick{margin:0;font:500 13px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pink-700)}
 .sk-tt h2,.sk-detail h3{margin:0;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display)}
 .sk-body{margin:0;font-size:17px;line-height:1.6;color:var(--ink-700)}
 .sk-tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -295,11 +294,11 @@ h1,h2,h3,h4{text-wrap-style:balance}
       <div class="sk-card">
         <div class="sk-text">
         <sc-if value="{{ skillHead }}" hint-placeholder-val="{{ true }}">
-          <div class="sk-head sk-tt"><p class="sk-kick">How I work</p><h2>End-to-end approach</h2></div>
+          <div class="sk-head sk-tt"><h2>End-to-end approach</h2></div>
         </sc-if>
         <div class="sk-detail" aria-live="polite">
           <sc-if value="{{ skill.title }}" hint-placeholder-val="{{ false }}">
-            <div class="sk-tt"><p class="sk-kick">{{ skill.kick }}</p><h3>{{ skill.title }}</h3></div>
+            <div class="sk-tt"><h3>{{ skill.title }}</h3></div>
           </sc-if>
           <p class="sk-body">{{ skill.body }}</p>
           <div class="sk-tags">
@@ -315,7 +314,7 @@ h1,h2,h3,h4{text-wrap-style:balance}
     </section>
 
     <section aria-labelledby="jr-h" id="journey" style="display:flex;flex-direction:column;gap:22px">
-      <div id="jr-h"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Education &amp; experience" title="my" script="journey" size="m" hint-size="100%,60px"></x-import></div>
+      <div id="jr-h"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" title="my" script="journey" size="m" hint-size="100%,60px"></x-import></div>
       <div class="g-top">
         <ul class="g-legend" aria-label="Legend">
           <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="3">
@@ -436,65 +435,65 @@ const NO_PHOTOS = ['logo-haptiq', 'logo-cocoon', 'logo-michigan-publishing', 'lo
 // neighbouring pair overlaps, me in the middle and accessibility as a ring around all of it.
 const SK_ROLES = [
   { id: 'strat', l1: 'Strategy', l2: '& clients', hat: 'Strategist hat', c: 'var(--lemon)', ink: '#8A5A00', tone: 'lemon',
-    kick: 'Overlaps with client services', title: 'UX strategy & clients',
+    title: 'UX strategy & clients',
     body: 'Framing the right problem with the client, mapping what the site needs to do, then presenting the why behind every design.',
     items: ['Problem framing', 'Site maps & page inventories', 'Functionality notes', 'Client presentations', 'Design rationale', 'Sales proposals', 'Process improvement'],
     proof: 'At Haptiq I presented concepts directly to clients and contributed to sales proposals and new services.' },
   { id: 'res', l1: 'UX', l2: 'research', hat: 'Researcher hat', c: 'var(--sky)', ink: '#1F6A8A', tone: 'sky',
-    kick: 'Overlaps with UX research', title: 'UX research',
+    title: 'UX research',
     body: 'Getting real people into the room, from first interviews to findings that turn into design decisions.',
     items: ['Stakeholder interviews', 'User interviews', 'Usability testing', 'Personas', 'Journey mapping', 'Content audits', 'Research synthesis'],
     proof: 'M.S. in UX Research & Design, University of Michigan (GPA 4.0).' },
   { id: 'ux', l1: 'UX', l2: 'design', hat: 'Designer hat', c: 'var(--pink-300)', ink: 'var(--pink-700)', tone: 'pink',
-    kick: 'My home base', title: 'UX design',
+    title: 'UX design',
     body: 'Structuring how a website works: what goes where, how people move through it and what they need on each page.',
     items: ['Information architecture', 'Site maps', 'Wireframing', 'Interactive prototyping', 'Responsive & mobile-first', 'Figma', 'FigJam'],
     proof: 'Redesigned NCCI’s content-heavy website, from page inventory and site map to wireframes.' },
   { id: 'vis', l1: 'Visual', l2: 'design', hat: 'Visual hat', c: 'var(--tangerine)', ink: '#9A4F00', tone: 'tangerine',
-    kick: 'Overlaps with visual & brand design', title: 'Visual design',
+    title: 'Visual design',
     body: 'A graphic design and NIFT background means moodboards, typography and imagery come built in, not bolted on.',
     items: ['Moodboards', 'Creative direction', 'Typography', 'Imagery & iconography', 'Illustration', 'Photoshop', 'Illustrator', 'InDesign', 'After Effects'],
     proof: 'Set the creative direction for client websites at Haptiq and NCCI · Bachelor of Design, NIFT Delhi.' },
   { id: 'build', l1: 'Build', l2: '& QA', hat: 'Builder hat', c: 'var(--olivine)', ink: '#2F6B3A', tone: 'matcha',
-    kick: 'Overlaps with development', title: 'Build & UX QA',
+    title: 'Build & UX QA',
     body: 'Staying close to developers after handoff and checking the build, so what launches matches what we designed.',
     items: ['Functionality specs', 'Figma Dev Mode', 'UX QA', 'UAT', 'Storyblok', 'Shopify', 'WordPress (familiar)', 'HTML/CSS'],
     proof: 'At Haptiq I ran ongoing UX QA with developers to fix implementation gaps before launch.' }
 ];
 const SK_OVERLAPS = [
   { id: 'disc', label: 'Discovery', a: 'strat', b: 'res', tone: 'sky',
-    kick: 'Strategy × research', title: 'Discovery',
+    title: 'Discovery',
     body: 'Starting every project by listening to stakeholders and users and auditing what already exists.',
     items: ['Stakeholder interviews', 'Content audits', 'Page inventories', 'Competitive analysis'],
     proof: 'At NCCI, stakeholder interviews and a content audit came before a single wireframe.' },
   { id: 'test', label: 'Test & iterate', a: 'res', b: 'ux', tone: 'pink',
-    kick: 'Research × design', title: 'Test & iterate',
+    title: 'Test & iterate',
     body: 'Putting designs in front of people early and often and letting what breaks shape the next version.',
     items: ['Usability testing', 'Heuristic evaluation', 'Concept testing', 'Rapid iteration'],
     proof: 'At Cocoon, 100% of test participants preferred the new LARA app features.' },
   { id: 'sys', label: 'UI systems', a: 'ux', b: 'vis', tone: 'tangerine',
-    kick: 'Design × visual', title: 'Design systems & UI',
+    title: 'Design systems & UI',
     body: 'Polished UI built from reusable components and patterns, not one-off pages, so sites stay consistent as they grow.',
     items: ['High-fidelity UI', 'Figma components & variants', 'Variables & tokens', 'UI style guides', 'Documentation'],
     proof: 'Built reusable Figma design systems at Cocoon, Haptiq and Kandle.' },
   { id: 'code', label: 'Handoff', a: 'vis', b: 'build', tone: 'matcha',
-    kick: 'Visual × build', title: 'Handoff to development',
+    title: 'Handoff to development',
     body: 'Specs and modular components developers can build from, or skipping the handoff and shipping the pixels myself.',
     items: ['Dev handoff & specs', 'Modular CMS components', 'Responsive builds', 'Shipping websites solo'],
     proof: 'Built modular Shopify components for The Ayurveda Experience’s 1.5M+ users.' },
   { id: 'exp', label: 'Data & CRO', a: 'build', b: 'strat', tone: 'lemon',
-    kick: 'Build × strategy', title: 'Data & CRO',
+    title: 'Data & CRO',
     body: 'Reading the numbers and testing changes, so design decisions are backed by data and pay for themselves.',
     items: ['A/B testing', 'Heatmaps & recordings', 'Conversion (CRO)', 'GA4', 'Hotjar', 'Microsoft Clarity'],
     proof: '+10.6% website conversion and 25% less bounce among older users at The Ayurveda Experience.' }
 ];
 const SK_CENTER = { id: 'me', c: 'var(--brand)', ink: 'var(--pink-700)', tone: 'pink',
-  kick: '', title: '',
+  title: '',
   body: 'I can research it, structure it, make it beautiful, present it to clients and QA the build. Fewer handoffs and less lost in translation.',
   items: ['Research', 'IA & UX', 'Visual design', 'Design systems', 'Client presentations', 'UX QA', 'Accessibility'],
   proof: '5+ years across client consulting, start-ups and in-house teams.' };
 const SK_RING = { id: 'a11y', c: 'var(--mint)', ink: '#2C6B5C', tone: 'mint',
-  kick: 'Wrapped around everything', title: 'Accessible by default',
+  title: 'Accessible by default',
   body: 'Accessibility isn’t one petal. It runs through every role, from the first wireframe to the final QA pass.',
   items: ['WCAG 2.2 AA', 'Inclusive design', 'Keyboard accessibility', 'VoiceOver, NVDA & TalkBack', 'Axe & WAVE', 'Google Lighthouse'],
   proof: 'Raised NCCI’s Lighthouse accessibility score from 42 to 94 and audited Michigan Publishing against WCAG 2.2 AA.' };

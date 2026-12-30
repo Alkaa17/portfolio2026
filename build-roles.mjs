@@ -202,7 +202,7 @@ for (const r of ROLES) {
         </li>`).join('');
     const html = `
     <section aria-labelledby="sx-h" id="how" style="display:flex;flex-direction:column;gap:22px">
-      <div id="sx-h"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" eyebrow="Skills" title="what I" script="bring" size="m" hint-size="100%,60px"></x-import></div>
+      <div id="sx-h"><x-import component-from-global-scope="PinkWhimsyDesignSystem_dd5f68.SectionHeading" style="{{ fullW }}" title="what I" script="bring" size="m" hint-size="100%,60px"></x-import></div>
       <ul class="sx-grid">${cards}
       </ul>
       <p class="sx-a11y"><strong>Accessible by default</strong>${r.aboutA11y.map(a => `<span aria-hidden="true">✦</span>${a}`).join('')}</p>
